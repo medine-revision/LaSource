@@ -410,3 +410,18 @@ body.noaudio [data-say]{cursor:auto}
 .fc-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--shine-a,120deg),rgba(255,255,255,var(--shine,0)),transparent 60%)}
 @media (prefers-reduced-motion:reduce){.fc.lift{animation:none}}
 .fc{perspective:1200px}
+
+/* Cartes stylées : dégradés vifs (bleus La Source devant, émeraude derrière), texte blanc, halo de lumière */
+.fc-face{border:0;color:#fff;box-shadow:0 22px 40px -22px rgba(10,30,70,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.fc-face::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.16),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(0,0,0,.18),transparent 60%)}
+.fc-front.fc-kp{background:linear-gradient(140deg,#1d3f86 0%,#2563c9 50%,#5cb6f5 100%)}
+.fc-front.fc-kg{background:linear-gradient(140deg,#14427a 0%,#0e7fa3 50%,#3cc9dc 100%)}
+.fc-back{background:linear-gradient(140deg,#0b3d2e 0%,#0f7a55 50%,#3fd19a 100%)!important;box-shadow:0 22px 40px -22px rgba(8,70,45,.8),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.fc-face .fc-top,.fc-back .fc-top{color:rgba(255,255,255,.85)}
+.fc-face .fc-main,.fc-back .fc-main,.fc-back .fc-ex{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.fc-back .fc-tr{color:rgba(255,255,255,.88)}
+.fc-face .fc-top>span:first-child{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;backdrop-filter:blur(2px)}
+.fc-back .fc-ex b{color:#fff}
+.fc-face>*{position:relative}
+.fc-face .fc-top{position:absolute}

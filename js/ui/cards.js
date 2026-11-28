@@ -51,7 +51,7 @@ function fcShow(){
  app.innerHTML=`<div class="bar"><i style="width:${FC.i/FC.deck.length*100}%"></i></div>
  <div class="qhead"><span>Carte ${FC.i+1} / ${FC.deck.length}</span><span class="tag">✓ ${FC.known} · ↺ ${FC.again}</span></div>
  <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte">
-  <div class="fc-in" id="fcin"><div class="fc-face fc-front">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
+  <div class="fc-in" id="fcin"><div class="fc-face fc-front fc-k${c.kind}">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
  </div></div>
  <p class="hint fc-hint" id="fchint">Fais glisser la carte pour la retourner, ou touche-la · <span class="ar" lang="ar">اِقْلِبِ الْبِطاقَةَ</span></p>
  <div class="actions fc-act"><button class="btn ghost" id="fcagain" type="button">↺ À revoir</button><button class="btn" id="fcok" type="button">✓ Je savais</button></div>
