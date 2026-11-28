@@ -42,33 +42,36 @@ function wireProfile(){
  const o=$('#out');if(o)o.onclick=logout;
 }
 function heroCard(){
- const hr=new Date().getHours();const hi=hr<18?'Salam':'Bonsoir';
- return `<section class="hero"><p class="hi">${hi}${ME?' '+esc(ME.name):''}</p><h2>Leçon ${S.from===S.to?S.to:S.from+' à '+S.to}</h2><p class="sub2">${fmtPrompt(D.find(L=>L.n===S.to).s)}</p>
+ const hr=new Date().getHours();const hi=hr<18?'Salam':'Bonsoir';const ln=n=>arDigits(n);
+ return `<section class="hero"><p class="hi"><span class="ar" lang="ar">السَّلامُ عَلَيْكُمْ</span> · ${hi}${ME?' '+esc(ME.name):''}</p><h2>Leçon ${S.from===S.to?S.to:S.from+' à '+S.to}</h2><p class="ar hero-ar" lang="ar">${S.from===S.to?'الدَّرْسُ '+ln(S.to):'مِنَ الدَّرْسِ '+ln(S.from)+' إِلَى الدَّرْسِ '+ln(S.to)}</p><p class="sub2">${fmtPrompt(D.find(L=>L.n===S.to).s)}</p>
  <div class="dots" role="group" aria-label="Choisir la dernière leçon étudiée">${D.map(L=>`<button type="button" data-d="${L.n}" class="${L.n>=S.from&&L.n<=S.to?'in':L.n<S.from?'past':''}" aria-label="Jusqu'à la leçon ${L.n}" title="Leçon ${L.n}"></button>`).join('')}</div>
  <div class="dots-l"><span>Leçon 1</span><span>Touche un point pour choisir</span><span>23</span></div></section>`;
 }
+/* Accueil bilingue : l'arabe en grand, le français à côté / dessous pour comprendre. */
+const lbl=(fr,ar,cls='lbl')=>`<div class="${cls} bil"><span>${fr}</span><span class="ar" lang="ar">${ar}</span></div>`;
+const bi=(ar,fr)=>`<span class="ar bia" lang="ar">${ar}</span><small>${fr}</small>`;
 function homeView(){
  const P=pool();const c={w:0,p:0,g:0,f:0};P.forEach(i=>c[i.type]++);
  const genN=withGram()?Math.max(20,c.g*2):0;
  const last=D.find(L=>L.n===S.to);
  app.innerHTML=heroCard()+`<section class="card">
- <h2>Jusqu'où as-tu étudié ?</h2>
- ${seg('pick',[['lesson','Par leçon'],['page','Page précise']])}
- ${S.pick==='page'?`<div class="lbl">Jusqu'à la page du livre</div>
+ <h2 class="bil"><span>Jusqu'où as-tu étudié ?</span><span class="ar" lang="ar">إِلىٰ أَيْنَ وَصَلْتَ ؟</span></h2>
+ ${seg('pick',[['lesson',bi('حَسَبَ الدَّرْسِ','Par leçon')],['page',bi('صَفْحَةٌ مُحَدَّدَةٌ','Page précise')]],'bis')}
+ ${S.pick==='page'?`${lbl('Jusqu\'à la page du livre','إِلَى الصَّفْحَةِ')}
  <div class="stepper"><button type="button" id="pm" aria-label="Page précédente">−</button><input type="number" id="page" inputmode="numeric" min="${BOOK.min}" max="${BOOK.max}" step="1" placeholder="ex. 45" value="${S.page||''}" aria-label="Page du livre"><button type="button" id="pp" aria-label="Page suivante">+</button><button type="button" id="pok" class="btn" disabled>Valider</button></div>
  <p class="hint" id="pgprev" style="margin-top:6px">${S.page?`Page ${S.page} → jusqu'à la leçon ${S.to}`:'Choisis une page puis appuie sur Valider.'}</p>`
- :`<div class="row"><div><div class="lbl">De la leçon</div>${lessonBtn('from',S.from)}</div>
- <div><div class="lbl">Jusqu'à la leçon</div>${lessonBtn('to',S.to)}</div></div>`}
+ :`<div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div>
+ <div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>`}
  <p class="hint">Rien après la leçon ${S.to} n'apparaîtra dans les questions.</p>
- <div class="lbl">Difficulté</div>${seg('diff',[['easy','Facile<small>6 choix</small>'],['medium','Moyen<small>glisser-déposer</small>'],['hard','Difficile<small>tu écris, tout en arabe</small>']],'diff')}
+ ${lbl('Difficulté','الْمُسْتَوىٰ')}${seg('diff',[['easy',bi('سَهْلٌ','Facile · 6 choix')],['medium',bi('مُتَوَسِّطٌ','Moyen · glisser-déposer')],['hard',bi('صَعْبٌ','Difficile · tout en arabe')]],'diff bis')}
  <p class="hint">${{easy:'Choix multiple, en français et en arabe.',medium:'Réponses en arabe, consignes en arabe, phrases à trous.',hard:'100 % arabe : consignes, questions et explications. Tu écris la réponse.'}[S.diff]||''}</p>
- <div class="lbl">Que réviser ?</div>${seg('what',[['all','Vocabulaire + grammaire'],['vocab','Vocabulaire'],['gram','Grammaire']],'what')}
- ${S.what!=='gram'?`<div class="sublbl">Dans le vocabulaire :</div>${seg('vsub',[['both','Mots et phrases'],['words','Mots'],['phrases','Phrases']],'sub')}
- ${S.diff==='easy'?`<div class="lbl">Sens de traduction</div>${seg('dir',[['both','Les deux'],['ar-fr','Arabe → Français'],['fr-ar','Français → Arabe']])}`:''}`:''}
- <div class="lbl">Nombre de questions</div>${seg('count',[[10,'10'],[20,'20'],[40,'40'],[80,'80'],[999,'Tout']])}
- <label class="sw"><input type="checkbox" id="har" ${S.har?'checked':''}> Afficher les voyelles (harakāt) — décoche pour plus de difficulté</label>
+ ${lbl('Que réviser ?','ماذا تُراجِعُ ؟')}${seg('what',[['all',bi('الْمُفْرَداتُ وَالْقَواعِدُ','Vocabulaire + grammaire')],['vocab',bi('الْمُفْرَداتُ','Vocabulaire')],['gram',bi('الْقَواعِدُ','Grammaire')]],'what bis')}
+ ${S.what!=='gram'?`${lbl('Dans le vocabulaire :','فِي الْمُفْرَداتِ :','sublbl')}${seg('vsub',[['both',bi('الْكَلِماتُ وَالْجُمَلُ','Mots et phrases')],['words',bi('الْكَلِماتُ','Mots')],['phrases',bi('الْجُمَلُ','Phrases')]],'sub bis')}
+ ${S.diff==='easy'?`${lbl('Sens de traduction','اتِّجاهُ التَّرْجَمَةِ')}${seg('dir',[['both',bi('الاِتِّجاهانِ','Les deux')],['ar-fr',bi('مِنَ الْعَرَبِيَّةِ','Arabe → Français')],['fr-ar',bi('إِلَى الْعَرَبِيَّةِ','Français → Arabe')]],'bis')}`:''}`:''}
+ ${lbl('Nombre de questions','عَدَدُ الأَسْئِلَةِ')}${seg('count',[[10,'10'],[20,'20'],[40,'40'],[80,'80'],[999,bi('الْكُلُّ','Tout')]],'bis')}
+ <label class="sw"><input type="checkbox" id="har" ${S.har?'checked':''}> <span>Afficher les voyelles (<span class="ar" lang="ar">الْحَرَكاتُ</span>) — décoche pour plus de difficulté</span></label>
  <div class="counts"><span class="pill">${c.w} mots</span><span class="pill">${c.p} phrases</span><span class="pill">${c.g+genN} questions de grammaire${genN?' (dont '+genN+' générées à chaque série)':''}</span>${c.f?`<span class="pill">${c.f} pluriels / formes</span>`:''}</div>
- <button class="go" id="go" ${P.length||genN?'':'disabled'}>Commencer</button>
+ <button class="go" id="go" ${P.length||genN?'':'disabled'}><span class="ar" lang="ar">اِبْدَأْ</span> · Commencer</button>
  </section>`+profileCard();
  wireProfile();
  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.to=+b.dataset.d;S.page=null;if(S.from>S.to)S.from=S.to;save();homeView()});

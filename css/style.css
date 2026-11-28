@@ -340,3 +340,24 @@ details.ew .why{margin-top:4px}
 .why b.ar{font-size:20px;display:block;text-align:right}
 .fb>.muted.ar,.fb>b.ar{display:block;text-align:right}
 .why .btn .ar{font-size:16px}
+
+/* Accueil bilingue : arabe + français */
+.bil{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bil .ar{font-size:17px;font-weight:600;color:var(--ink);line-height:1.8}
+h2.bil{flex-wrap:wrap}
+h2.bil .ar{font-size:20px}
+.seg.bis button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 10px;line-height:1.2}
+.seg.bis button .bia{font-size:19px;line-height:1.7;font-weight:700}
+.seg.bis button small{font-size:12px;opacity:.85;font-weight:500}
+.seg.diff.bis button{align-items:flex-start}
+.seg button .bia{display:block}
+.hero .hero-ar{margin:0 0 2px;font-size:20px;opacity:.95;line-height:1.8}
+.hero .hi .ar{font-size:16px}
+.lpick .lt b .ar{font-size:15px;font-weight:600;opacity:.85}
+.go .ar{font-size:22px}
+[role=tab] .tabar{display:block;font-size:13px;line-height:1.5;font-weight:500;opacity:.8}
+.sw .ar{font-size:17px}
+.row .bil{flex-wrap:wrap;justify-content:flex-start;gap:2px 8px}
+.row .bil .ar{font-size:15px}
+.row .bil{display:block}
+.row .bil>span{display:block}
