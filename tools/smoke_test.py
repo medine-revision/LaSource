@@ -3,7 +3,7 @@
 Usage :  python3 tools/smoke_test.py            (teste ./index.html)
          python3 tools/smoke_test.py URL        (teste une autre adresse)
 
-Vérifie : aucune erreur JavaScript, 4 niveaux joués jusqu'au bout, onglet « Mes erreurs » (avec explication),
+Vérifie : aucune erreur JavaScript, 4 niveaux joués jusqu'au bout, onglet « Mes erreurs » (avec explication), cartes mémoire,
 cours, fenêtre « Revoir la leçon », mode nuit, choix de page, 6 choix par QCM,
 aucune réponse qui déborde, et aucune question semblable dans les 40 dernières.
 Nécessite : pip install playwright + un Chrome/Chromium (CHROME=/chemin/vers/chrome).
@@ -56,6 +56,14 @@ async def main():
             await pg.click('#again')
         rep = sum(1 for i, k in enumerate(seen) if k in seen[max(0, i - 40):i])
         if rep: problems.append(f'{rep} question(s) répétée(s) dans une fenêtre de 40')
+        # Cartes mémoire : ouvrir, retourner, « Je savais » / « À revoir »
+        await pg.click('#tab-cards'); await pg.wait_for_timeout(200)
+        await pg.click('#fcgo'); await pg.wait_for_timeout(200)
+        for k in range(4):
+            await pg.click('#fc'); await pg.wait_for_timeout(120)
+            await pg.click('#fcok' if k % 2 else '#fcagain'); await pg.wait_for_timeout(80)
+        if not await pg.query_selector('#fc'): problems.append('Cartes : la carte ne s\'affiche pas')
+        await pg.click('#fcquit')
         await pg.click('#tab-err'); await pg.wait_for_timeout(200)
         if await pg.evaluate("document.querySelectorAll('.errc').length") < 1: problems.append('Mes erreurs : liste vide')
         await pg.click('details.ew > summary'); await pg.wait_for_timeout(150)

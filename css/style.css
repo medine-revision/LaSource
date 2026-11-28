@@ -368,3 +368,27 @@ h2.bil .ar{font-size:20px}
 .lhead .lar{text-align:right;font-size:18px;line-height:1.7;color:var(--ink)}
 .lhead .lmeta{grid-column:1/-1;font-size:13px}
 details.sec>summary .sar{font-size:16px;font-weight:600;margin-inline-start:4px;white-space:nowrap}
+
+/* Onglet Cartes (flash cards) : la carte tourne dans le sens de l'endroit touché */
+nav{gap:4px}
+nav button{padding:10px 4px;font-size:14px}
+.fc-wrap{perspective:1200px;margin:6px 0 12px}
+.fc{position:relative;min-height:330px;cursor:pointer;outline:none;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.fc:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.fc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;text-align:center;overflow:auto;padding-top:40px;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(10,20,40,.5)}
+.fc-front{background:linear-gradient(160deg,var(--card),light-dark(#e8f1fc,#1c2a46))}
+.fc-back{background:linear-gradient(160deg,light-dark(#eaf5ee,#173226),var(--card));transform:rotateY(180deg)}
+.fc-top{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:600}
+.fc-top .ar{font-size:15px}
+.fc-main{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink);max-width:100%}
+.fc-main.ar{font-size:32px;line-height:2}
+.fc-rule{font-size:19px}
+.fc-tr{font-size:14px;color:var(--mut);font-style:italic}
+.fc-ex{font-size:14px;line-height:1.55;color:var(--ink);text-align:start;max-width:100%}
+.fc-ex .ar{font-size:19px}
+.fc-hint{text-align:center}
+
+.fc-act .btn{flex:1}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.seg.fcw button:first-child{grid-column:auto}

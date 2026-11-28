@@ -3,7 +3,7 @@
 /* ---------- onglets ---------- */
 /* view = onglet actif. Chaque onglet a un bouton #tab-<nom> dans index.html et une vue (fonction qui remplit #app). */
 let view='train';
-const TABS={train:()=>homeView(),err:()=>errorsView(),cours:()=>cours()};
+const TABS={train:()=>homeView(),cards:()=>cardsView(),err:()=>errorsView(),cours:()=>cours()};
 function selectTab(v){view=v;Object.keys(TABS).forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x===v))}
 function tab(v){selectTab(v);window.scrollTo(0,0);Q=[];render()}
 function render(){TABS[view]()}
@@ -24,7 +24,7 @@ function pickLesson(which){
  const {sh}=openPanel(`<div style="flex:1"><b>${which==='from'?'De la leçon':'Jusqu\'à la leçon'}</b><div class="muted">Touche une leçon pour la choisir</div></div>`,
   `<div class="llist">${D.map(L=>`<button type="button" class="lrow${L.n===cur?' on':''}" data-pick="${L.n}"><span class="num">${L.n}</span><span class="lt"><b>${fmtPrompt(L.s)}</b><small>Pages ${L.p}–${pageEnd(L)}</small></span></button>`).join('')}</div>`,
   (e,close)=>{const b=e.target.closest('[data-pick]');if(!b)return;const n=+b.dataset.pick;
-   if(which==='from'){S.from=n;if(S.to<n)S.to=n}else{S.to=n;if(S.from>n)S.from=n}S.page=null;save();close();homeView()});
+   if(which==='from'){S.from=n;if(S.to<n)S.to=n}else{S.to=n;if(S.from>n)S.from=n}S.page=null;save();close();render()});
  const on=sh.querySelector('.lrow.on');if(on)on.scrollIntoView({block:'center'});
 }
 const seg=(key,opts,cls='')=>`<div class="seg ${cls}" data-key="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(S[key])===String(v)}">${l}</button>`).join('')}</div>`;

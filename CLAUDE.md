@@ -39,6 +39,7 @@
 16. **Onglet « Mes erreurs »** (remplace l'ancien Historique ; `errorsView` dans `js/ui/errors.js`) : chaque faute est gardée sur l'appareil (`m1err:<profil>`, max 300) avec question, réponse donnée, bonne réponse et explication (`whyHTML`) ; réussie plus tard → retirée ; bouton « Réviser mes erreurs ».
 16 bis. **Accueil bilingue** : chaque titre de réglage = français + arabe (`lbl(fr, ar)`), chaque bouton = arabe en grand + français en petit (`bi(ar, fr)`, classe de seg `bis`), onglets avec l'arabe en petit (index.html), carte Salam avec « السَّلامُ عَلَيْكُمْ » et « مِنَ الدَّرْسِ … إِلَى الدَّرْسِ … », bouton « اِبْدَأْ · Commencer ». ⚠ Ne pas utiliser la classe `.bar` (= barre de progression) : le texte arabe des boutons utilise `.bia`.
 16 ter. **Cours bilingue** : chaque leçon affiche le titre **français à gauche** (`L.tf`, sans arabe, `TITLE_FR`) et le titre **arabe à droite** (`L.ta`, `TITLE_AR`), dans `js/data/toc.js` ; les infos (pages, mots, règles) dessous. Rubriques aussi bilingues : Dans le livre / فِي الْكِتابِ, Résumé / الْخُلاصَةُ, Grammaire / الْقَواعِدُ, Vocabulaire / الْمُفْرَداتُ, Phrases / أَمْثِلَةٌ. `L.t` (titre mixte) reste utilisé ailleurs.
+16 quater. **Onglet « Cartes » (flash cards)** (`js/ui/cards.js`) : on choisit les leçons (mêmes `S.from`/`S.to`, via `pickLesson` qui appelle `render()`), le **côté visible** (`S.fcSide` = `ar` / `fr`) et le **type** (`S.fcWhat` = `all` / `w` mots / `p` phrases à traduire / `g` règles : exemple arabe → retrouver la règle). Toucher la carte la **retourne dans le sens de l'endroit touché** (gauche/droite → axe Y, haut/bas → axe X ; clavier : espace, flèches) ; animation 3D CSS (`.fc-in`, `backface-visibility`), coupée si `prefers-reduced-motion`. « ✓ Je savais » → carte suivante ; « ↺ À revoir » → la carte revient à la fin du paquet. Rien n'est noté dans « Mes erreurs ». L'onglet « Mes erreurs » s'appelle « Erreurs » dans la barre (place).
 17. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
 
 ## 3. Arborescence
@@ -62,6 +63,7 @@ js/quiz/dnd.js          Glisser-déposer des tuiles
 js/quiz/session.js      Tirage (draw), affichage (show), correction (done), résultat (finish), fitOpts
 js/ui/cours.js          Onglet Cours (« Dans le livre », résumé, grammaire, vocabulaire), « Revoir la leçon », « Pourquoi ? »
 js/ui/errors.js         Onglet « Mes erreurs » (errorsView)
+js/ui/cards.js          Onglet « Cartes » (flash cards : fcDeck, cardsView, fcShow, fcEnd)
 js/main.js              APP_VERSION + démarrage
 tools/check_data.mjs    Vérifie le contenu (format, doublons, résumés manquants)
 tools/smoke_test.py     Test navigateur complet (3 niveaux, 160 questions, pas d'erreur)
@@ -73,9 +75,9 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 ## 4. Architecture JavaScript (important)
 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
-- **Ordre obligatoire** : data (lessons → toc → summaries → arabic) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
+- **Ordre obligatoire** : data (lessons → toc → summaries → arabic) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → cards → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
 - **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()`, `errorsView()` et `cours()`.
-- **Onglets** : `TABS = {train, err, cours}` (home.js) ↔ boutons `#tab-train`, `#tab-err`, `#tab-cours` dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
+- **Onglets** : `TABS = {train, cards, err, cours}` (home.js) ↔ boutons `#tab-train`, `#tab-cards`, `#tab-err`, `#tab-cours` dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
 - **Fenêtres** (liste des leçons, Revoir la leçon) : toujours via `openPanel(entête, contenu, onClick)` (utils.js) — fermeture ✕ / Échap / clic à côté déjà gérée.
 - **Rendu** : chaque vue reconstruit `#app.innerHTML` (template strings). Toujours passer les textes par `esc()` ; l'arabe affiché passe par `showAr()` (respecte la case voyelles) **sauf** dans le Cours/explications/grammaire (texte brut avec harakāt).
 - `fmtPrompt(texte)` entoure automatiquement les morceaux arabes d'un `<span class="ar">` (bon sens d'écriture + bonne police) dans un texte français.
@@ -85,11 +87,12 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 |---|---|---|
 | `D`, `SUM`, `BOOK`, `TOC` | data | contenu brut ; `TOC` complète `D` (`p`, `pe`, `toc`) |
 | `ITEMS` | items.js | toutes les questions : `{id,type,L,…}` — type `w` mot, `p` phrase, `f` forme, `g` grammaire |
-| `S` | state.js | réglages : `pick` (`lesson`/`page`), `from,to`, `what,vsub` → `mode` (via `syncMode`), `dir,diff,count,har,kb,pckb`, `page` (page choisie à l'accueil), `cpage` (dernière page cherchée dans le Cours), `ed` (`'fr'` = pages de la version française) |
+| `S` | state.js | réglages : `pick` (`lesson`/`page`), `from,to`, `what,vsub` → `mode` (via `syncMode`), `dir,diff,count,har,kb,pckb`, `fcSide,fcWhat` (cartes), `page` (page choisie à l'accueil), `cpage` (dernière page cherchée dans le Cours), `ed` (`'fr'` = pages de la version française) |
 | `ME` / `GP` / `CUR()` | state.js | profil avec prénom (`null` si aucun) / profil invité / profil utilisé (`ME||GP`) |
 | `DB` | state.js | base claude.ai (`null` sur GitHub Pages) |
 | `Q, qi, score, errs, streak` | session.js | série en cours |
-| `view`, `TABS` | home.js | onglet actif : `train` / `err` / `cours` |
+| `view`, `TABS` | home.js | onglet actif : `train` / `cards` / `err` / `cours` |
+| `FC` | cards.js | paquet de cartes en cours `{deck,i,known,again,flipped,axis,angle}` (`null` = écran de réglages) |
 
 ### Cycle d'une série
 `homeView()` → clic **Commencer** → `start(pool())` → `draw()` (tirage) → `build(item)` pour chaque question → `show()` → réponse → `done(q,res,user)` (feedback + « Pourquoi ? » si erreur) → `next()` → `finish()` (anneau de score, « À revoir », « Refaire mes erreurs »). À chaque réponse, `logMistake()` ajoute la faute à « Mes erreurs » ou l'en retire si elle est réussie.
@@ -167,6 +170,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `ui/theme-audio.js` | `theme`, `applyTheme()`, `showAr()`, `speak()`, `sayBtn()`, `loadVoices()` (ajoute/retire la classe `noar` sur body) |
 | `ui/home.js` | `view`, `TABS`, `selectTab(v)`, `tab(v)`, `render()`, `trainOn(liste)`, `inRange(item)`, `HAS_W/HAS_P/HAS_G`, `withGram()`, `pool()` (items filtrés par leçons + « Que réviser ? »), `lbl(fr,ar,classe)`, `bi(ar,fr)` (libellés bilingues), `lessonBtn(id,n)`, `pickLesson('from'|'to')` (fenêtre liste des leçons), `seg(clé,options,classe)` (boutons de choix), `profileCard()` (lien discret / « Profil : … · changer »), `wireProfile()`, `heroCard()` (carte Salam), `homeView()` |
 | `ui/errors.js` | `errorsView()` (onglet « Mes erreurs » : cartes question / ta réponse / bonne réponse / « Voir l'explication », boutons « Réviser mes erreurs » et « Effacer la liste ») |
+| `ui/cards.js` | `FC`, `fcDeck()` (cartes mots / phrases / règles pour S.from…S.to, côté `S.fcSide`), `FC_KIND`, `cardsView()` (réglages), `fcFace(carte,dos)`, `fcShow()` (carte + retournement selon l'endroit touché), `fcEnd()` |
 | `data/arabic.js` | `AR_ASK` (consignes [arabe, français]), `KIND_AR`, `AR_OK`/`AR_BAD`/`AR_NEAR`/`AR_ANS`/`AR_WHY`/`AR_FULL`, `arDigits(n)`, `TOPIC_AR` + `topicAr(it)` |
 | `quiz/build.js` | `LVL`, `PARTICLES`, `bank()`/`BANK`, `clozeOf`, `cloze(it)`, `hasCloze`, `formOf(it)`, `hardOK(it)`, `arabicVocabQ(it,niveau)`, `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()` (= `S.diff` ; chaque question porte `q.lvl`), `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
@@ -244,5 +248,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v21 | Accueil bilingue arabe + français (titres, boutons, onglets, carte Salam, Commencer) |
 | v22 | Nombre de questions : 10 / 20 / 40 / Tout (80 retiré, ancien réglage → 40) |
 | v23 | Cours : titres de leçon français à gauche / arabe à droite, rubriques bilingues |
+| v24 | Onglet **Cartes** (flash cards) : mots, phrases à traduire, règles à reconnaître ; arabe ou français d'abord ; la carte se retourne dans le sens touché |
 
 Ajouter une ligne ici à chaque évolution importante.
