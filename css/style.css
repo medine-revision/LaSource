@@ -425,3 +425,9 @@ body.noaudio [data-say]{cursor:auto}
 .fc-back .fc-ex b{color:#fff}
 .fc-face>*{position:relative}
 .fc-face .fc-top{position:absolute}
+
+/* Cartes : nouveaux types (grammaire générée, pluriel) et voyelles au dos en Difficile */
+.fc-front.fc-kq{background:linear-gradient(140deg,#2b2f86 0%,#3f5fd0 50%,#6fa8f7 100%)}
+.fc-front.fc-kf{background:linear-gradient(140deg,#1c4a7a 0%,#2f7fc1 50%,#7ccaf0 100%)}
+.fc-full{font-size:24px;line-height:2;color:#fff;opacity:.95}
+.fc-exar{font-size:19px;line-height:1.9;color:#fff}
