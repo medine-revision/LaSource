@@ -303,3 +303,14 @@ html{scroll-padding-top:12px}
 .lrow .ar,.lpick .ar{font-size:1.15em}
 
 .bookbtn{display:flex;align-items:center;justify-content:center;margin-top:12px;text-decoration:none;width:100%}
+
+/* « Que réviser ? » : sous-choix du vocabulaire, visuellement rattaché */
+.sublbl{font-size:13px;color:var(--mut);margin:10px 0 6px 12px;font-weight:600}
+.seg.sub{margin-inline-start:12px;padding-inline-start:10px;border-inline-start:3px solid var(--tile2)}
+.seg.sub button{min-height:40px;font-size:14px}
+
+/* « Aucune de ces réponses » : toujours en dernier, style discret en italique */
+.opt.none .ot{font-style:italic;color:var(--mut)}
+.opt.none.ok .ot,.opt.none.bad .ot{color:inherit}
+.seg.what{display:grid;grid-template-columns:1fr 1fr}
+.seg.what button:first-child{grid-column:1/-1}

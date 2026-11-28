@@ -19,7 +19,7 @@ function draw(pool,n){
 function markSeen(it){const k=simKey(it);let r=LS.get(recKey(),[]).filter(x=>x!==k);r.push(k);if(r.length>RECENT_N)r=r.slice(-RECENT_N);LS.set(recKey(),r)}
 function start(P,list){
  let items=list;
- if(!items){let pp=P;if(S.mode==='mix'||S.mode==='grammar'){const sg=P.filter(i=>i.type==='g').length;pp=P.concat(genQ(Math.max(20,sg*2)))}items=draw(pp,S.count)}
+ if(!items){let pp=P;if(withGram()){const sg=P.filter(i=>i.type==='g').length;pp=P.concat(genQ(Math.max(20,sg*2)))}items=draw(pp,S.count)}
  Q=items.map(build);qi=0;score=0;errs=[];nAns=0;streak=0;show();
 }
 function rec(it,ok){if(it.gen)return;const st=STATS();const s=st[it.id]||{r:0,w:0};ok?s.r++:s.w++;st[it.id]=s}
@@ -35,7 +35,7 @@ function show(){
  answered=false;window.scrollTo(0,0);markSeen(Q[qi].it);const q=Q[qi];const pct=qi/Q.length*100;
  const long=q.pAr&&q.prompt.length>24;
  let body='';
- if(q.kind==='qcm')body=`<div class="opts ${q.six?'six':''}">${q.opts.map((o,i)=>`<button class="opt ${q.oAr?'ar':''}" data-i="${i}"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${esc(q.oAr?(q.keepHar?o:showAr(o)):o.split('/').join(' / '))}</span></button>`).join('')}</div>`;
+ if(q.kind==='qcm')body=`<div class="opts ${q.six?'six':''}">${q.opts.map((o,i)=>`<button class="opt ${q.oAr&&o!==NONE?'ar':''}${o===NONE?' none':''}" data-i="${i}"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${esc(o===NONE?o:q.oAr?(q.keepHar?o:showAr(o)):o.split('/').join(' / '))}</span></button>`).join('')}</div>`;
  else if(q.kind==='write')body=`<form class="ans" id="f"><input type="text" id="inp" class="${q.oAr?'ar':''}" dir="${q.oAr?'rtl':'ltr'}" lang="${q.oAr?'ar':'fr'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${q.oAr&&S.kb&&isTouch?'inputmode="none"':''} placeholder="${q.oAr?'اُكْتُبْ هُنا':'Ta réponse…'}"><button class="btn">OK</button></form>
   ${q.oAr?`<div class="kbbar"><label><input type="checkbox" id="kbon" ${S.kb?'checked':''}> Clavier arabe à l'écran</label>${isTouch?'':`<label><input type="checkbox" id="pckb" ${S.pckb?'checked':''}> Clavier du PC → arabe</label>`}</div>${kbHTML()}`:''}`;
  else body=`<div class="tiles ${q.oAr?'rtl':''}" id="dst"></div><div class="tiles pool ${q.oAr?'rtl':''}" id="src"></div><div class="actions"><button class="btn ghost" id="clr" type="button">Effacer</button><button class="btn" id="val" type="button">Valider</button></div>`;
@@ -72,10 +72,11 @@ function done(q,res,user){
  const qc=app.querySelector('.qcard');if(qc){qc.classList.remove('win','shake');void qc.offsetWidth;qc.classList.add(ok?'win':'shake');
   if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const b=document.createElement('div');b.className='burst';const C=['#4fa6ee','#f3d98b','#ffffff','#1b5296'];
    b.innerHTML=Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,r=70+Math.random()*60;return `<i style="background:${C[i%4]};--x:${Math.cos(a)*r|0}px;--y:${Math.sin(a)*r|0}px;--r:${Math.random()*360|0}deg"></i>`}).join('');qc.appendChild(b);setTimeout(()=>b.remove(),1000)}}
- const sol=q.oAr?`<div class="sol ar">${esc(q.keepHar?q.ans:showAr(q.ans))}</div>`:`<div class="sol">${esc(q.ans.split('/').join(' / '))}</div>`;
+ const A=q.real||q.ans;/* bonne réponse « réelle » (même quand « Aucune » était juste) */
+ const sol=(q.real?`<div class="ex" style="margin:2px 0 4px">Aucune des réponses proposées n'était juste. La bonne réponse est :</div>`:'')+(q.oAr?`<div class="sol ar">${esc(q.keepHar?A:showAr(A))}</div>`:`<div class="sol">${esc(A.split('/').join(' / '))}</div>`);
  const msg=ok?pick(['Correct !','Bravo !','Parfait !','Excellent !','Bien joué !']):res===.5?'Presque… vérifie l\'orthographe':'Pas tout à fait';
  const showSol=!ok||q.kind!=='qcm'||q.it.type==='p';
- $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${msg}</b>${showSol?`<span class="muted">Réponse attendue :</span>${sol}`:''}${q.oAr?sayBtn(stripH(q.ans)):''}${ok&&q.ex?`<div class="ex">${fmtPrompt(q.ex)}</div>`:''}</div>${ok?'':whyHTML(q)}
+ $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${msg}</b>${showSol||q.real?`${q.real?'':'<span class="muted">Réponse attendue :</span>'}${sol}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok&&q.ex?`<div class="ex">${fmtPrompt(q.ex)}</div>`:''}</div>${ok?'':whyHTML(q)}
  <div class="actions">${!ok&&q.kind==='write'?'<button class="btn ghost" id="ovr">J\'avais juste</button>':''}<button class="btn" id="nx">${qi+1<Q.length?'Suivant':'Voir le résultat'}</button></div>`;
  if(ok)score++;else errs.push({q,user});
  rec(q.it,ok);
@@ -93,7 +94,7 @@ function finish(){window.scrollTo(0,0);
  const head=pct>=90?'Excellent, ma shā\' Allāh !':pct>=70?'Très bien !':pct>=50?'Pas mal, continue !':'Courage, ça va venir !';
  app.innerHTML=`<section class="card rescard"><svg class="ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><text x="60" y="70" text-anchor="middle" id="pc">0%</text></svg><h2>${head}</h2><p>${score} bonne${score>1?'s':''} réponse${score>1?'s':''} sur ${nAns}. Enregistré dans ton historique.</p>
  <div class="actions"><button class="btn" id="again">Nouvelle série</button>${errs.length?'<button class="btn ghost" id="redo">Refaire mes erreurs</button>':''}</div></section>
- ${errs.length?`<section class="card"><h2>À revoir</h2>${errs.map(({q,user})=>`<div class="err"><span class="muted">${q.it.type==='g'?fmtPrompt(q.prompt):esc(q.ask)}</span>${q.it.type!=='g'?`<span class="${q.pAr?'ar':''}">${esc(q.pAr?showAr(q.prompt):q.prompt)}</span>`:''}<span class="${q.oAr?'ar':''}" style="color:var(--ok)">${esc(q.oAr?showAr(q.ans):q.ans)}</span>${user?`<span class="muted">Ta réponse : ${esc(user)}</span>`:''}</div>`).join('')}</section>`:''}`;
+ ${errs.length?`<section class="card"><h2>À revoir</h2>${errs.map(({q,user})=>`<div class="err"><span class="muted">${q.it.type==='g'?fmtPrompt(q.prompt):esc(q.ask)}</span>${q.it.type!=='g'?`<span class="${q.pAr?'ar':''}">${esc(q.pAr?showAr(q.prompt):q.prompt)}</span>`:''}<span class="${q.oAr?'ar':''}" style="color:var(--ok)">${esc(q.oAr?showAr(q.real||q.ans):(q.real||q.ans))}</span>${user?`<span class="muted">Ta réponse : ${esc(user)}</span>`:''}</div>`).join('')}</section>`:''}`;
  $('#again').onclick=()=>{window.scrollTo(0,0);homeView()};
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const pr=app.querySelector('.ring .pr');if(pr)pr.style.strokeDashoffset=326.7*(1-pct/100)}));
  {const el=$('#pc'),t0=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=t=>{const k=red?1:Math.min(1,(t-t0)/1100);el.textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}

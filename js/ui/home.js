@@ -7,7 +7,9 @@ function render(){view==='train'?homeView():view==='hist'?historyView():cours()}
 $('#tab-train').onclick=()=>tab('train');$('#tab-hist').onclick=()=>tab('hist');$('#tab-cours').onclick=()=>tab('cours');
 
 const inRange=it=>it.L>=S.from&&it.L<=S.to;
-function pool(){const m=S.mode;return ITEMS.filter(it=>inRange(it)&&(m==='mix'||(m==='words'&&it.type==='w')||(m==='phrases'&&it.type==='p')||(m==='grammar'&&(it.type==='g'||it.type==='f'))))}
+const HAS_W=['mix','words','vocab','mix-words'],HAS_P=['mix','phrases','vocab','mix-phrases'],HAS_G=['mix','grammar','mix-words','mix-phrases'];
+const withGram=()=>HAS_G.includes(S.mode);
+function pool(){const m=S.mode;return ITEMS.filter(it=>inRange(it)&&(it.type==='w'?HAS_W.includes(m):it.type==='p'?HAS_P.includes(m):HAS_G.includes(m)))}
 /* Choix de leçon : un bouton qui montre numéro + titre court, et une liste en fenêtre avec TOUS les titres visibles. */
 const lessonBtn=(id,n)=>{const L=D.find(x=>x.n===n);return `<button type="button" class="lpick" id="${id}" aria-haspopup="dialog"><span class="num">${n}</span><span class="lt"><b>Leçon ${n}</b><small>${fmtPrompt(L.s)}</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`};
 function pickLesson(which){
@@ -26,7 +28,7 @@ function pickLesson(which){
 }
 const seg=(key,opts,cls='')=>`<div class="seg ${cls}" data-key="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(S[key])===String(v)}">${l}</button>`).join('')}</div>`;
 const DIFF={mix:'Mélangé',easy:'Facile',medium:'Moyen',hard:'Difficile'};
-const MODE={mix:'Tout',words:'Mots',phrases:'Phrases',grammar:'Grammaire'};
+const MODE={mix:'Vocabulaire + grammaire',vocab:'Vocabulaire',words:'Mots',phrases:'Phrases',grammar:'Grammaire','mix-words':'Mots + grammaire','mix-phrases':'Phrases + grammaire'};
 
 /* Prénom FACULTATIF et discret : utile seulement si plusieurs personnes partagent l'appareil. */
 function profileCard(){
@@ -48,7 +50,7 @@ function heroCard(){
 }
 function homeView(){
  const P=pool();const c={w:0,p:0,g:0,f:0};P.forEach(i=>c[i.type]++);
- const genN=(S.mode==='mix'||S.mode==='grammar')?Math.max(20,c.g*2):0;
+ const genN=withGram()?Math.max(20,c.g*2):0;
  const last=D.find(L=>L.n===S.to);
  app.innerHTML=heroCard()+`<section class="card">
  <h2>Jusqu'où as-tu étudié ?</h2>
@@ -61,8 +63,9 @@ function homeView(){
  <div><div class="lbl">Jusqu'à la leçon</div>${lessonBtn('to',S.to)}</div></div>`}
  <p class="hint">Rien après la leçon ${S.to} n'apparaîtra dans les questions.</p>
  <div class="lbl">Difficulté</div>${seg('diff',[['mix','Mélangé<small>un peu de tout</small>'],['easy','Facile<small>6 choix</small>'],['medium','Moyen<small>glisser-déposer</small>'],['hard','Difficile<small>tu écris toi-même</small>']],'diff')}
- <div class="lbl">Que réviser ?</div>${seg('mode',[['mix','Tout mélangé'],['words','Mots'],['phrases','Phrases'],['grammar','Grammaire']])}
- <div class="lbl">Sens de traduction</div>${seg('dir',[['both','Les deux'],['ar-fr','Arabe → Français'],['fr-ar','Français → Arabe']])}
+ <div class="lbl">Que réviser ?</div>${seg('what',[['all','Vocabulaire + grammaire'],['vocab','Vocabulaire'],['gram','Grammaire']],'what')}
+ ${S.what!=='gram'?`<div class="sublbl">Dans le vocabulaire :</div>${seg('vsub',[['both','Mots et phrases'],['words','Mots'],['phrases','Phrases']],'sub')}
+ <div class="lbl">Sens de traduction</div>${seg('dir',[['both','Les deux'],['ar-fr','Arabe → Français'],['fr-ar','Français → Arabe']])}`:''}
  <div class="lbl">Nombre de questions</div>${seg('count',[[10,'10'],[20,'20'],[40,'40'],[80,'80'],[999,'Tout']])}
  <label class="sw"><input type="checkbox" id="har" ${S.har?'checked':''}> Afficher les voyelles (harakāt) — décoche pour plus de difficulté</label>
  <div class="counts"><span class="pill">${c.w} mots</span><span class="pill">${c.p} phrases</span><span class="pill">${c.g+genN} questions de grammaire${genN?' (dont '+genN+' générées à chaque série)':''}</span>${c.f?`<span class="pill">${c.f} pluriels / formes</span>`:''}</div>
@@ -84,7 +87,7 @@ function homeView(){
  pg.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?1:-1)}else if(e.key==='Enter'){e.preventDefault();apply()}});
  $('#pm').onclick=()=>bump(-1);$('#pp').onclick=()=>bump(1);ok.onclick=apply;
  }
- app.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.key;S[k]=k==='count'?+b.dataset.v:b.dataset.v;save();homeView()});
+ app.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.key;S[k]=k==='count'?+b.dataset.v:b.dataset.v;syncMode();save();homeView()});
  $('#har').onchange=e=>{S.har=e.target.checked;save()};
  $('#go').onclick=()=>start(P);
 }

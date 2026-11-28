@@ -49,7 +49,18 @@ function fillOpts(ok,bad,n,pool){
  return res;
 }
 function levelFor(){if(S.diff!=='mix')return S.diff;const r=Math.random();return r<.3?'easy':r<.65?'medium':'hard'}
-function build(it){
+/* Niveau Facile : la 6e réponse est toujours « Aucune de ces réponses ».
+   Environ 1 fois sur 15 (au hasard), la bonne réponse est retirée : c'est alors « Aucune » qui est juste. */
+const NONE='Aucune de ces réponses';
+function addNone(q){
+ if(!q.opts||q.opts.length<6)return q;
+ const bad=q.opts.filter(o=>o!==q.ans);
+ if(rnd(15)===0){q.real=q.ans;q.ans=NONE;q.opts=shuf(bad.slice(0,5)).concat(NONE)}
+ else q.opts=shuf([q.ans,...bad.slice(0,4)]).concat(NONE);
+ q.none=true;return q;
+}
+function build(it){const q=buildQ(it);const easy=q.lv==='Facile · 6 choix'||(it.type==='g'&&(S.diff==='easy'||S.diff==='mix'));return q.kind==='qcm'&&easy?addNone(q):q}
+function buildQ(it){
  if(it.type==='g'){const oAr=/[؀-ۿ]/.test(it.ok)&&!/[a-zé]/i.test(it.ok);
   const near=ITEMS.filter(o=>o.type==='g'&&!o.gen&&o.id!==it.id&&o.L<=Math.max(S.to,it.L)).sort((a,b)=>Math.abs(a.L-it.L)-Math.abs(b.L-it.L));
   const isA=x=>/[\u0600-\u06FF]/.test(x)&&!/[a-zé]/i.test(x);

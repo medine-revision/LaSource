@@ -3,6 +3,12 @@
 /* ---------- état, profils ---------- */
 const S=Object.assign({pick:'lesson',from:1,to:3,mode:'mix',dir:'both',diff:'mix',count:20,har:true,kb:true,pckb:true},LS.get('m1set',{}));
 if(S.fmt)delete S.fmt;
+/* « Que réviser ? » : S.what = all | vocab | gram ; S.vsub (dans le vocabulaire) = both | words | phrases.
+   S.mode (code utilisé par pool(), la session et l'historique) en est déduit par syncMode(). */
+if(!S.what){S.what=S.mode==='grammar'?'gram':(S.mode==='words'||S.mode==='phrases')?'vocab':'all';S.vsub=(S.mode==='words'||S.mode==='phrases')?S.mode:'both'}
+if(!S.vsub)S.vsub='both';
+function syncMode(){S.mode=S.what==='gram'?'grammar':S.what==='vocab'?(S.vsub==='both'?'vocab':S.vsub):(S.vsub==='both'?'mix':'mix-'+S.vsub)}
+syncMode();
 const save=()=>LS.set('m1set',S);
 let DB=null,dbState='wait';
 let ME=null; // {name,key,stats,hist}
