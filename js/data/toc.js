@@ -28,7 +28,11 @@ const TOC={
 22:[162,166,[["Notion de verbe défectueux (قالَ)",162],["L'interdit de tanwīn (complément 1)",163],["Nouveaux schèmes du pluriel irrégulier (فَعالِلُ et فَعالِيلُ)",165]]],
 23:[167,171,[["L'interdit de tanwīn (complément 2)",167],["Le verbe défectueux (هاتِ)",168]]]
 };
-D.forEach(L=>{const T=TOC[L.n];if(T){L.p=T[0];L.pe=T[1];L.toc=T[2]}});
+/* Titre ARABE de chaque leçon (affiché à droite du titre français dans le Cours). À faire relire. */
+const TITLE_AR={1:'اسْمُ الإِشارَةِ وَالاِسْتِفْهامُ',2:'اسْمُ الإِشارَةِ (ذٰلِكَ)',3:'التَّعْرِيفُ وَالْجُمْلَةُ الاِسْمِيَّةُ',4:'حُرُوفُ الْجَرِّ',5:'الإِضافَةُ',6:'الْمُؤَنَّثُ',7:'اسْمُ الإِشارَةِ (تِلْكَ)',8:'الْبَدَلُ وَظَرْفُ الْمَكانِ',9:'النَّعْتُ',10:'الضَّمائِرُ الْمُتَّصِلَةُ',11:'ضَمِيرُ الْمُتَكَلِّمِ',12:'الْجُمْلَةُ الْفِعْلِيَّةُ',13:'الْجَمْعُ',14:'نَحْنُ وَأَنْتُمْ وَالنِّسْبَةُ',15:'أَنْتُنَّ وَمَتىٰ وَقَبْلَ',16:'جَمْعُ غَيْرِ الْعاقِلِ',17:'مُراجَعَةُ الدَّرْسِ ١٦',18:'الْمُثَنّى',19:'الْعَدَدُ (الْمُذَكَّرُ)',20:'الْعَدَدُ (الْمُؤَنَّثُ)',21:'مُراجَعَةٌ عامَّةٌ',22:'قالَ وَالْمَمْنُوعُ مِنَ الصَّرْفِ',23:'الْمَمْنُوعُ مِنَ الصَّرْفِ'};
+/* Titre FRANÇAIS sans arabe (à gauche, en face du titre arabe, dans le Cours). */
+const TITLE_FR={1:'Le démonstratif et les questions',2:'Le démonstratif éloigné',3:"L'article et la phrase nominale",4:'Les prépositions',5:"L'annexion (iḍāfa)",6:'Le féminin',7:'Le démonstratif féminin éloigné',8:"L'apposé et les adverbes de lieu",9:'Le qualificatif (adjectif)',10:'Les pronoms suffixés',11:'Le pronom « mon / ma »',12:'La phrase verbale',13:'Le pluriel',14:'« Nous », « vous » et la nisba',15:'« Vous » au féminin, « quand ? »',16:'Le pluriel des non-humains',17:'Révision de la leçon 16',18:'Le duel',19:'Le nombre (masculin)',20:'Le nombre (féminin)',21:'Révision générale',22:'Le verbe « dire » et les diptotes',23:'Les diptotes (suite)'};
+D.forEach(L=>{const T=TOC[L.n];if(T){L.p=T[0];L.pe=T[1];L.toc=T[2]}L.ta=TITLE_AR[L.n]||'';L.tf=TITLE_FR[L.n]||L.t});
 /* Dernière page d'une leçon, et leçon qui contient une page (pages hors leçon → leçon d'avant). */
 const pageEnd=L=>L.pe||((D.find(x=>x.n===L.n+1)||{p:BOOK.max+1}).p-1);
 const lessonOfPage=p=>{let L=D[0];D.forEach(x=>{if(x.p<=p)L=x});return L};

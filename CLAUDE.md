@@ -38,6 +38,7 @@
 15. **La grammaire suit aussi le niveau** (`gramQ`) : Facile = 6 choix (+ Aucune) ; Moyen = tuiles de mots (plusieurs mots) ou tuiles « lettre + voyelle » (un mot), avec les mauvaises variantes comme pièges ; Difficile = écrire, et si une mauvaise réponse ne diffère que par les voyelles, il faut écrire les voyelles de fin (`gStrictPos`/`gCheck`, l'article ال compte). Réponse en français (rare) = choix multiple. Harakāt toujours visibles (`keepHar`, aussi dans les tuiles).
 16. **Onglet « Mes erreurs »** (remplace l'ancien Historique ; `errorsView` dans `js/ui/errors.js`) : chaque faute est gardée sur l'appareil (`m1err:<profil>`, max 300) avec question, réponse donnée, bonne réponse et explication (`whyHTML`) ; réussie plus tard → retirée ; bouton « Réviser mes erreurs ».
 16 bis. **Accueil bilingue** : chaque titre de réglage = français + arabe (`lbl(fr, ar)`), chaque bouton = arabe en grand + français en petit (`bi(ar, fr)`, classe de seg `bis`), onglets avec l'arabe en petit (index.html), carte Salam avec « السَّلامُ عَلَيْكُمْ » et « مِنَ الدَّرْسِ … إِلَى الدَّرْسِ … », bouton « اِبْدَأْ · Commencer ». ⚠ Ne pas utiliser la classe `.bar` (= barre de progression) : le texte arabe des boutons utilise `.bia`.
+16 ter. **Cours bilingue** : chaque leçon affiche le titre **français à gauche** (`L.tf`, sans arabe, `TITLE_FR`) et le titre **arabe à droite** (`L.ta`, `TITLE_AR`), dans `js/data/toc.js` ; les infos (pages, mots, règles) dessous. Rubriques aussi bilingues : Dans le livre / فِي الْكِتابِ, Résumé / الْخُلاصَةُ, Grammaire / الْقَواعِدُ, Vocabulaire / الْمُفْرَداتُ, Phrases / أَمْثِلَةٌ. `L.t` (titre mixte) reste utilisé ailleurs.
 17. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
 
 ## 3. Arborescence
@@ -171,7 +172,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
 | `quiz/dnd.js` | `dnd(q)` → `{get(),clear()}` (pointer events, tap = ajouter/retirer) |
 | `quiz/session.js` | `Q`,`qi`,`score`,`errs`,`answered`,`nAns`,`streak`, `RECENT_N`, `recKey`, `simKey`, `draw(pool,n)`, `markSeen(it)`, `start(P,liste?)`, `rec(it,ok)`, `fitOpts()`, `show()`, `fmtPrompt(txt)`, `done(q,res,saisie)`, `next()`, `finish()` |
-| `data/toc.js` | `BOOK {min,max,ed}`, `TOC` (pages FR + sommaire par leçon), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)` (leçon qui contient la page) |
+| `data/toc.js` | `BOOK {min,max,ed}`, `TITLE_AR`/`TITLE_FR` (→ `L.ta`/`L.tf`), `TOC` (pages FR + sommaire par leçon), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)` (leçon qui contient la page) |
 | `ui/cours.js` | `CH` (chevron SVG), `BOOK_URL`/`BOOK_OFFSET`/`bookLink(L)` (bouton livre caché tant que vide), `lessonBody(L,grammaireOuverte)` (« Dans le livre » + résumé + grammaire + vocabulaire + phrases), `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, « Dans le livre » et grammaire dépliés), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `arMode(q)`, `ruleAr(it)`, `exHTML(q)` (petite explication après une bonne réponse), `FORM_AR`, `whyHTML(q)` (arabe d'abord en Moyen/Difficile) |
 | `main.js` | `APP_VERSION`, démarrage (connexion DB, profil mémorisé `m1me`) |
 
@@ -242,5 +243,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v20 | « Mélangé » supprimé ; Moyen plus arabe (consignes arabes, phrases à trous) ; **Difficile 100 % arabe** ; explications arabe d'abord + français dessous |
 | v21 | Accueil bilingue arabe + français (titres, boutons, onglets, carte Salam, Commencer) |
 | v22 | Nombre de questions : 10 / 20 / 40 / Tout (80 retiré, ancien réglage → 40) |
+| v23 | Cours : titres de leçon français à gauche / arabe à droite, rubriques bilingues |
 
 Ajouter une ligne ici à chaque évolution importante.

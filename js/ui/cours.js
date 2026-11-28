@@ -5,13 +5,13 @@ const CH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="cu
 function lessonBody(L,openGram){
  const W=ITEMS.filter(i=>i.L===L.n);const words=W.filter(i=>i.type==='w'),ph=W.filter(i=>i.type==='p'),fo=W.filter(i=>i.type==='f');
  const [intro,...pts]=(SUM[L.n]||'').split('|');
- return `${L.toc&&L.toc.length?`<details class="sec toc"><summary>Dans le livre <small>pages ${L.p}–${pageEnd(L)} · ${L.toc.length} point${L.toc.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in"><ul>${L.toc.map(([t,pg])=>`<li><span>${fmtPrompt(t)}</span><span class="pg">p. ${pg}</span></li>`).join('')}</ul></div></details>`:''}<div class="res"><h3>Résumé</h3><p>${esc(intro)}</p>${pts.length?`<ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}</div>
-  <details class="sec" ${openGram?'open':''}><summary>1. Grammaire <small>${L.g.length} règle${L.g.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in">
+ return `${L.toc&&L.toc.length?`<details class="sec toc"><summary>Dans le livre <span class="ar sar" lang="ar">فِي الْكِتابِ</span> <small>pages ${L.p}–${pageEnd(L)} · ${L.toc.length} point${L.toc.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in"><ul>${L.toc.map(([t,pg])=>`<li><span>${fmtPrompt(t)}</span><span class="pg">p. ${pg}</span></li>`).join('')}</ul></div></details>`:''}<div class="res"><h3 class="bil"><span>Résumé</span><span class="ar" lang="ar">الْخُلاصَةُ</span></h3><p>${esc(intro)}</p>${pts.length?`<ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}</div>
+  <details class="sec" ${openGram?'open':''}><summary>1. Grammaire <span class="ar sar" lang="ar">الْقَواعِدُ</span> <small>${L.g.length} règle${L.g.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in">
   ${L.g.map(([t,d,ex])=>`<div class="rule"><h3>${fmtPrompt(t)}</h3><p>${d}</p>${ex.map(([a,f])=>`<div class="exl"><span class="ar" data-say="${esc(stripH(a))}">${esc((a))}</span><span>${esc(f)}</span></div>`).join('')}</div>`).join('')}</div></details>
-  <details class="sec"><summary>2. Vocabulaire <small>${words.length} mots${fo.length?' · '+fo.length+' formes':''}</small><span class="c">${CH}</span></summary><div class="in">
+  <details class="sec"><summary>2. Vocabulaire <span class="ar sar" lang="ar">الْمُفْرَداتُ</span> <small>${words.length} mots${fo.length?' · '+fo.length+' formes':''}</small><span class="c">${CH}</span></summary><div class="in">
   ${words.length?`<table class="v">${words.map(w=>`<tr><td>${esc(w.fr.split('/').join(', '))}</td><td class="ar" data-say="${esc(stripH(w.ar))}">${esc((w.ar))}</td></tr>`).join('')}</table>`:''}
   ${fo.length?`<div class="sub">Pluriels, duels et féminins</div><table class="v">${fo.map(w=>`<tr><td>${esc(w.fr)} <span class="muted">(${KIND[w.kind].toLowerCase()})</span></td><td class="ar" data-say="${esc(stripH(w.form))}">${esc((w.base))} ← ${esc((w.form))}</td></tr>`).join('')}</table>`:''}</div></details>
-  ${ph.length?`<details class="sec"><summary>3. Phrases d'exemple <small>${ph.length} phrases</small><span class="c">${CH}</span></summary><div class="in"><table class="v">${ph.map(w=>`<tr><td>${esc(w.fr)}</td><td class="ar" data-say="${esc(stripH(w.ar))}">${esc((w.ar))}</td></tr>`).join('')}</table></div></details>`:''}`;
+  ${ph.length?`<details class="sec"><summary>3. Phrases d'exemple <span class="ar sar" lang="ar">أَمْثِلَةٌ</span> <small>${ph.length} phrases</small><span class="c">${CH}</span></summary><div class="in"><table class="v">${ph.map(w=>`<tr><td>${esc(w.fr)}</td><td class="ar" data-say="${esc(stripH(w.ar))}">${esc((w.ar))}</td></tr>`).join('')}</table></div></details>`:''}`;
 }
 /* Lien vers le livre (PDF) hébergé par La Source, accès réservé aux élèves (ex. Google Drive partagé).
    Vide = bouton caché. Page PDF = page imprimée + BOOK_OFFSET (à ajuster selon le PDF de la version française). */
@@ -25,7 +25,7 @@ function cours(){
  <p class="hint" id="cpinfo" style="margin-bottom:0">Pages du livre en version française (${BOOK.min} à ${BOOK.max}).</p></section>
  <p class="muted" style="margin:0 2px 10px">Les 23 leçons du Tome 1. Ouvre une leçon pour voir son résumé, sa grammaire et son vocabulaire.<span class="sayhint"> Touche un mot arabe pour l'entendre.</span></p>`+D.map(L=>{
   const nw=ITEMS.filter(i=>i.L===L.n&&i.type==='w').length;const mine=L.n>=S.from&&L.n<=S.to;
-  return `<details class="les${mine?' mine':''}" id="les-${L.n}"><summary><span class="num">${L.n}</span><span><b>${fmtPrompt(L.t)}</b><br><span class="muted">Pages ${L.p}–${pageEnd(L)} · ${nw} mots · ${L.g.length} règle${L.g.length>1?'s':''}</span></span><span class="c">${CH}</span></summary><div class="body">
+  return `<details class="les${mine?' mine':''}" id="les-${L.n}"><summary><span class="num">${L.n}</span><span class="lhead"><b class="lfr">${esc(L.tf)}</b><b class="ar lar" lang="ar">${esc(L.ta)}</b><span class="muted lmeta">Pages ${L.p}–${pageEnd(L)} · ${nw} mots · ${L.g.length} règle${L.g.length>1?'s':''}</span></span><span class="c">${CH}</span></summary><div class="body">
   ${lessonBody(L,false)}
   ${bookLink(L)}
   <button class="btn lesgo" type="button" data-les="${L.n}">S'entraîner sur cette leçon</button>
@@ -45,7 +45,7 @@ function cours(){
 /* Fenêtre « Revoir la leçon » (depuis une explication ou « Mes erreurs ») : leçon complète, grammaire ouverte. */
 function openSheet(n){
  const L=D.find(x=>x.n===n);if(!L)return;
- openPanel(`<span class="num">${L.n}</span><div style="flex:1"><b>${fmtPrompt(L.t)}</b><div class="muted">Leçon ${L.n} · pages ${L.p}–${pageEnd(L)}</div></div>`,lessonBody(L,true));
+ openPanel(`<span class="num">${L.n}</span><div style="flex:1"><b>${esc(L.tf)}</b><div class="muted">Leçon ${L.n} · pages ${L.p}–${pageEnd(L)}</div></div><span class="ar lar" lang="ar" style="max-width:40%;text-align:right;font-size:17px;font-weight:600">${esc(L.ta)}</span>`,lessonBody(L,true));
 }
 
 /* ---------- explications ---------- */
