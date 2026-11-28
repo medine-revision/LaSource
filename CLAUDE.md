@@ -78,7 +78,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
 - **Ordre obligatoire** : data (lessons → toc → summaries → arabic) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → cards → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
 - **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()`, `errorsView()` et `cours()`.
-- **Onglets** : `TABS = {train, cards, err, cours}` (home.js) ↔ boutons `#tab-train`, `#tab-cards`, `#tab-err`, `#tab-cours` dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
+- **Onglets** : `TABS = {train, cards, cours, err}` (home.js) ↔ boutons `#tab-train`, `#tab-cards`, `#tab-cours`, `#tab-err` (ordre voulu par l'utilisateur : Erreurs **en dernier**) dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
 - **Fenêtres** (liste des leçons, Revoir la leçon) : toujours via `openPanel(entête, contenu, onClick)` (utils.js) — fermeture ✕ / Échap / clic à côté déjà gérée.
 - **Rendu** : chaque vue reconstruit `#app.innerHTML` (template strings). Toujours passer les textes par `esc()` ; l'arabe affiché passe par `showAr()` (respecte la case voyelles) **sauf** dans le Cours/explications/grammaire (texte brut avec harakāt).
 - `fmtPrompt(texte)` entoure automatiquement les morceaux arabes d'un `<span class="ar">` (bon sens d'écriture + bonne police) dans un texte français.
@@ -254,5 +254,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v26 | Cartes plus stylées : dégradés vifs (bleu phrases, turquoise règles, émeraude réponse), texte blanc, halo |
 | v27 | Cartes : 3 niveaux (Facile / Moyen / Difficile : sans voyelles, pluriels brisés, grammaire en arabe) |
 | v28 | Cartes : Moyen sans voyelles ; Difficile = mots difficiles, phrases longues, formes à trouver |
+| v29 | Onglets : S'entraîner · Cartes · Cours · Erreurs (Erreurs en dernier) | ; Page précise : message clair (« Pour l'instant : jusqu'à la leçon N… Tu peux choisir n'importe quelle page de 1 à 171 ») au lieu de « Rien après la leçon 6 »
 
 Ajouter une ligne ici à chaque évolution importante.
