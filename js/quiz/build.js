@@ -48,7 +48,40 @@ function fillOpts(ok,bad,n,pool){
  shuf(pool||[]).forEach(add);
  return res;
 }
-function levelFor(){if(S.diff!=='mix')return S.diff;const r=Math.random();return r<.3?'easy':r<.65?'medium':'hard'}
+function levelFor(){return ['easy','medium','hard'].includes(S.diff)?S.diff:'easy'}
+const LVL={easy:'Facile · 6 choix',medium:'Moyen',hard:'Difficile'};
+/* ---------- phrases à trous (Moyen / Difficile : exercices sans français) ----------
+   BANK = toutes les phrases arabes du livre (phrases des leçons + exemples des règles), avec leur leçon et leur traduction.
+   cloze(it) choisit une phrase (jamais d'une leçon après S.to) où le mot apparaît, et le remplace par un trou.
+   Le trou garde l'article : « الـ…… » ; indice = 1re lettre + nombre de lettres. */
+const PARTICLES=new Set(['هذا','هذه','ذلك','تلك','في','على','علي','من','الي','الى','ما','هل','ا','و','هو','هي','انا','انت','لا','نعم','يا','عند','مع','ان','لكن','ذا','هنا','هناك','كم','اين','كيف','متي','الذي','التي','هم','هن','نحن','انتم','بعد','قبل','تحت','فوق','امام','خلف','كل','اي','ايضا','جدا','ام']);
+let BANK=null;
+function bank(){if(BANK)return BANK;BANK=[];
+ for(const L of D){for(const it of ITEMS.filter(i=>i.type==='p'&&i.L===L.n))BANK.push({L:L.n,ar:it.ar,fr:it.fr});
+  for(const g of L.g||[])for(const [ar,fr] of g[2]||[])if(isArOnly(ar)&&ar.trim().split(/\s+/).length>=2)BANK.push({L:L.n,ar,fr})}
+ return BANK}
+const clean=t=>t.replace(/[.،؟!?,:«»()]/g,'');
+function clozeOf(sent,idx){/* trou sur le mot n° idx de la phrase */
+ const toks=sent.ar.split(/\s+/);const raw=clean(toks[idx]);const m=raw.match(/^(ال|الْ)/);const pre=m?'الـ':'';
+ const core=m?raw.slice(m[0].length):raw;const letters=[...stripH(core).replace(/ـ/g,'')];if(letters.length<2)return null;
+ const key=nAr(raw);/* le même mot répété dans la phrase est aussi caché (sinon la réponse est visible) */
+ const shown=toks.map((t,i)=>i===idx||nAr(clean(t))===key?t.replace(clean(t),pre+'……'):t).join(' ');
+ return {shown,core,hint:letters[0]+'ـ'+' _'.repeat(letters.length-1),full:sent.ar,fr:sent.fr,pre}}
+function cloze(it){
+ if(it.type==='p'){const toks=it.ar.split(/\s+/);const isPart=k=>PARTICLES.has(k)||/^[اوف]/.test(k)&&PARTICLES.has(k.slice(1));
+  const cand=toks.map((t,i)=>i).filter(i=>{const k=nAr(clean(toks[i])).replace(/^ال/,'');return k.length>=3&&!isPart(k)&&!isPart(nAr(clean(toks[i])))});
+  if(!cand.length)return null;return clozeOf({ar:it.ar,fr:it.fr},pick(cand))}
+ if(it.type!=='w'||/\s/.test(it.ar.trim()))return null;
+ const k=nAr(it.ar);if(k.length<2||PARTICLES.has(k))return null;
+ const opts=[];for(const b of bank()){if(b.L>S.to)continue;const toks=b.ar.split(/\s+/);if(toks.length<2)continue;
+  toks.forEach((t,i)=>{const x=nAr(clean(t));if(x===k||x==='ال'+k)opts.push([b,i])})}
+ if(!opts.length)return null;/* de préférence une phrase où le mot n'apparaît qu'une fois */
+ const once=opts.filter(([b])=>b.ar.split(/\s+/).filter(t=>{const x=nAr(clean(t));return x===k||x==='ال'+k}).length===1);
+ const [b,i]=pick(once.length?once:opts);return clozeOf(b,i)}
+const hasCloze=it=>!!cloze(it);
+const formOf=it=>ITEMS.find(f=>f.type==='f'&&f.base===it.ar&&f.L<=S.to);
+/* Le niveau Difficile n'utilise que des questions qui peuvent être posées entièrement en arabe. */
+function hardOK(it){if(it.type==='f')return true;if(it.type==='g')return !!it.qa;if(it.type==='p')return hasCloze(it);return hasCloze(it)||!!formOf(it)}
 /* Niveau Facile : la 6e réponse est toujours « Aucune de ces réponses ».
    Environ 1 fois sur 15 (au hasard), la bonne réponse est retirée : c'est alors « Aucune » qui est juste. */
 const NONE='Aucune de ces réponses';
@@ -59,7 +92,7 @@ function addNone(q){
  else q.opts=shuf([q.ans,...bad.slice(0,4)]).concat(NONE);
  q.none=true;return q;
 }
-function build(it){const q=buildQ(it);return q.kind==='qcm'&&q.lv==='Facile · 6 choix'?addNone(q):q}
+function build(it){const q=buildQ(it);q.lvl=q.lvl||levelFor();return q.kind==='qcm'&&q.lvl==='easy'?addNone(q):q}
 /* ---------- grammaire : un vrai niveau Moyen et Difficile ----------
    Moyen : réponse arabe de plusieurs mots → tuiles de mots (avec les mauvaises variantes) ; un seul mot → tuiles « lettre + voyelle ».
    Difficile : écrire la réponse ; si une mauvaise réponse ne diffère que par les voyelles, il faut écrire ces voyelles (voir gCheck).
@@ -85,34 +118,48 @@ function gCheck(q,user){
 }
 function gramQ(it,lv){
  if(lv==='easy'||!isArOnly(it.ok))return null;
- const base={it,ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.q,pAr:false,ans:gNorm(it.ok),target:'ar',oAr:true,keepHar:true,ex:it.ex,exact:true};
+ const base={it,ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.qa||it.q,pAr:!!it.qa,sub:it.qa&&lv==='medium'?it.q:'',ans:gNorm(it.ok),target:'ar',oAr:true,keepHar:true,ex:it.ex,exact:true,lvl:lv};
  const ok=gWords(it.ok);
  if(lv==='medium'){
   if(ok.length>1){const own=new Set(ok),extra=[];for(const b of shuf(it.bad.filter(isArOnly)))for(const w of gWords(b))if(!own.has(w)){own.add(w);extra.push(w)}
-   return {...base,kind:'build',lv:'Moyen',ask:base.ask+' · remets les mots dans l\'ordre',toks:shuf(ok.concat(extra.slice(0,4)).map((t,i)=>({t,i})))}}
+   return {...base,kind:'build',lv:'Moyen',askAr:AR_ASK.gramTiles[0],askFr:AR_ASK.gramTiles[1],toks:shuf(ok.concat(extra.slice(0,4)).map((t,i)=>({t,i})))}}
   const cl=clusters(ok[0]);const own=new Set(cl),extra=[];
   for(const b of it.bad.filter(isArOnly))for(const c of clusters(gWords(b)[0]||''))if(!own.has(c)){own.add(c);extra.push(c)}
-  return {...base,kind:'letters',lv:'Moyen',ask:base.ask+' · forme le mot',toks:shuf(cl.concat(shuf(extra).slice(0,4)).map((t,i)=>({t,i})))};
+  return {...base,kind:'letters',lv:'Moyen',askAr:AR_ASK.gramLetters[0],askFr:AR_ASK.gramLetters[1],toks:shuf(cl.concat(shuf(extra).slice(0,4)).map((t,i)=>({t,i})))};
  }
  const strict=gStrictPos(it);const need=Object.keys(strict).length;
- return {...base,kind:'write',lv:'Difficile',strict,ask:base.ask+(need?' · écris-la avec les voyelles de fin':' · écris la réponse')};
+ const A=need?AR_ASK.gramWriteH:AR_ASK.gramWrite;
+ return {...base,kind:'write',lv:'Difficile',strict,askAr:A[0],askFr:'',sub:''};
+}
+/* Moyen : une fois sur deux, phrase à trous (lettres à remettre) ; Difficile : phrase à trous à écrire, sinon une forme (pluriel…) à écrire. */
+function arabicVocabQ(it,lv){
+ if(lv==='medium'&&rnd(2)===0)return null;
+ const c=cloze(it);
+ if(c){const q={it,kind:lv==='hard'?'write':'letters',cloze:c,prompt:c.shown,pAr:true,hint:c.hint,ans:c.core,target:'ar',oAr:true,lv:LVL[lv],lvl:lv,
+   askAr:(lv==='hard'?AR_ASK.cloze:AR_ASK.clozeTiles)[0],askFr:lv==='medium'?AR_ASK.clozeTiles[1]:'',ask:''};
+  if(q.kind==='letters')q.toks=letterToks(c.core);return q}
+ if(lv==='hard'){const f=formOf(it);if(f){const q={it:f,kind:'write',prompt:f.base,pAr:true,ans:f.form,target:'ar',oAr:true,lv:LVL[lv],lvl:lv,askAr:'اُكْتُبْ '+KIND_AR[f.kind],askFr:'',ask:''};return q}}
+ return null;
 }
 function buildQ(it){
  if(it.type==='g'){const lvG=levelFor();const gq=gramQ(it,lvG);if(gq)return gq;const oAr=/[؀-ۿ]/.test(it.ok)&&!/[a-zé]/i.test(it.ok);
   const near=ITEMS.filter(o=>o.type==='g'&&!o.gen&&o.id!==it.id&&o.L<=Math.max(S.to,it.L)).sort((a,b)=>Math.abs(a.L-it.L)-Math.abs(b.L-it.L));
    const pool=near.flatMap(o=>[o.ok,...o.bad]).filter(x=>oAr?isArOnly(x)&&x.split(' ').length===it.ok.split(' ').length:!isArOnly(x)).slice(0,30);
   const opts=shuf([it.ok,...fillOpts(it.ok,it.bad,5,pool)]);
-  return{it,kind:'qcm',ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.q,pAr:false,ans:it.ok,opts,six:opts.every(o=>o.length<26),oAr,keepHar:true,ex:it.ex,lv:lvG==='easy'?'Facile · 6 choix':'Choix multiple'}}
+  return{it,kind:'qcm',ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.q,pAr:false,ans:it.ok,opts,six:opts.every(o=>o.length<26),oAr,keepHar:true,ex:it.ex,lvl:lvG,lv:lvG==='easy'?'Facile · 6 choix':'Choix multiple'}}
  const lv=levelFor();
  if(it.type==='f'){
   const fmt=lv==='easy'?'qcm':lv==='medium'?'letters':'write';
-  const q={it,kind:fmt,ask:`${KIND[it.kind]} de ce mot (${it.fr}) ?`,prompt:it.base,pAr:true,ans:it.form,target:'ar',oAr:true,lv:{easy:'Facile · 6 choix',medium:'Moyen',hard:'Difficile'}[lv]};
+  const q={it,kind:fmt,ask:`${KIND[it.kind]} de ce mot (${it.fr}) ?`,prompt:it.base,pAr:true,ans:it.form,target:'ar',oAr:true,lv:LVL[lv],lvl:lv};
+  if(lv!=='easy'){q.askAr=(lv==='medium'?'رَتِّبِ الْحُرُوفَ لِتَكْتُبَ ':'اُكْتُبْ ')+KIND_AR[it.kind];q.askFr=lv==='medium'?q.ask:''}
   if(fmt==='qcm'){q.opts=shuf([it.form,...fillOpts(it.form,fakeForms(it),5,[])]);q.six=true;q.keepHar=true}if(fmt==='letters')q.toks=letterToks(it.form);return q;
  }
- const d=dirPick();const src=d==='ar-fr'?'ar':'fr',tgt=d==='ar-fr'?'fr':'ar';
+ if(lv!=='easy'){const cq=arabicVocabQ(it,lv);if(cq)return cq}
+ const d=lv==='easy'?dirPick():'fr-ar';const src=d==='ar-fr'?'ar':'fr',tgt=d==='ar-fr'?'fr':'ar';
  let fmt=lv==='easy'?'qcm':lv==='hard'?'write':(it.type==='p'?'build':tgt==='ar'?'letters':'qcm6');
  const ask=(it.type==='w'?'Traduis ce mot':'Traduis cette phrase')+(tgt==='ar'?' en arabe':' en français');
- const q={it,kind:fmt,ask,prompt:it[src],pAr:src==='ar',ans:it[tgt],target:tgt,oAr:tgt==='ar',lv:{easy:'Facile · 6 choix',medium:'Moyen',hard:'Difficile'}[lv]};
+ const q={it,kind:fmt,ask,prompt:it[src],pAr:src==='ar',ans:it[tgt],target:tgt,oAr:tgt==='ar',lv:LVL[lv],lvl:lv};
+ if(lv==='medium'){const A=it.type==='p'?AR_ASK.phraseTiles:AR_ASK.wordTiles;q.askAr=A[0];q.askFr=A[1]}
  if(fmt==='qcm'){q.opts=shuf([it[tgt],...distract(it,tgt,5)]);q.six=q.opts.every(o=>o.length<26)}
  if(fmt==='qcm6'){q.kind='qcm';q.opts=shuf([it[tgt],...distract(it,tgt,5)]);q.six=q.opts.every(o=>o.length<26)}
  if(fmt==='letters')q.toks=letterToks(it[tgt]);
@@ -133,6 +180,7 @@ function check(q,user){
   if(alts.includes(u)||homo.includes(u))return 1;return alts.some(a=>a.length>4&&sim(a,u)>=.85)?.5:0;
  }
  const u=nAr(user);if(!u)return 0;const a=nAr(q.ans);
+ if(q.cloze){const st=x=>x.replace(/^ال/,'');return st(u)===st(a)?1:lev(st(u),st(a))===1&&a.length>4?.5:0}
  const strip=x=>x.split(' ').map(w=>w.replace(/^(و?)ال/,'$1')).join(' ');
  if(u===a||strip(u)===strip(a))return 1;
  if(q.it.type==='p'){const s=sim(u,a);return s>=.92?1:s>=.75?.5:0}

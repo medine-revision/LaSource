@@ -330,3 +330,13 @@ details.ew .why{margin-top:4px}
 .toc li:last-child{border-bottom:0}
 .toc .pg{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .toc .ar{font-size:20px}
+
+/* Moyen / Difficile : consignes et explications en arabe */
+.ask.askar{font-family:"Noto Naskh Arabic","Scheherazade New","Segoe UI",Arial,sans-serif;font-size:20px;line-height:1.9;text-align:right;color:var(--ink);font-weight:600}
+.askfr{font-size:13px;color:var(--mut);margin-top:2px}
+.hintar{text-align:center;font-size:24px;letter-spacing:2px;color:var(--mut);margin:4px 0 8px;line-height:2}
+.exar{font-size:20px;line-height:2;text-align:right;margin:6px 0 2px}
+.exfr{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.why b.ar{font-size:20px;display:block;text-align:right}
+.fb>.muted.ar,.fb>b.ar{display:block;text-align:right}
+.why .btn .ar{font-size:16px}

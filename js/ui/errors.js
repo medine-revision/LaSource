@@ -11,11 +11,11 @@ function errorsView(){
  <div class="actions"><button class="btn" id="drill">Réviser mes erreurs</button></div>`:`<p class="muted" style="margin:0">Aucune erreur pour l'instant. Tes fautes apparaîtront ici, avec l'explication, pour que tu puisses les revoir.</p>`}
  </section>
  ${M.map((e,n)=>`<section class="card errc"><div class="errh"><span class="tag">${{w:'Mot',p:'Phrase',g:'Grammaire',f:'Forme'}[e.type]||''} · Leçon ${e.L}</span><span class="muted">${fmt(e.t)}</span></div>
-  <div class="muted">${esc(e.ask)}</div>
+  <div class="muted" dir="auto">${esc(e.ask)}</div>
   <div class="eq ${e.pAr?'ar':''}">${e.pAr?arTxt(e.prompt,e.keepHar):fmtPrompt(e.prompt)}</div>
   ${e.user?`<div class="eu"><span class="muted">Ta réponse :</span> <span class="${e.oAr&&/[\u0600-\u06FF]/.test(e.user)?'ar':''}">${e.oAr?arTxt(e.user,e.keepHar):esc(e.user)}</span></div>`:''}
   <div class="ea"><span class="muted">Bonne réponse :</span> <span class="${e.oAr?'ar':''}">${e.oAr?arTxt(e.ans,e.keepHar):esc(e.ans.split('/').join(' / '))}</span></div>
-  <details class="ew"><summary>Voir l'explication</summary>${(()=>{const it=e.it||ITEMS.find(i=>i.id===e.id);return it?whyHTML({it}):''})()}</details>
+  <details class="ew"><summary>Voir l'explication</summary>${(()=>{const it=e.it||ITEMS.find(i=>i.id===e.id);return it?whyHTML({it,lvl:e.lvl,cloze:e.cz}):''})()}</details>
  </section>`).join('')}
  ${M.length?`<section class="card"><button class="btn ghost" id="wipe">Effacer la liste</button></section>`:''}`;
  const dr=$('#drill');if(dr)dr.onclick=()=>trainOn(shuf(its).slice(0,S.count));

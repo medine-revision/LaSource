@@ -14,7 +14,8 @@ function trainOn(list){selectTab('train');start(null,list)}
 const inRange=it=>it.L>=S.from&&it.L<=S.to;
 const HAS_W=['mix','words','vocab','mix-words'],HAS_P=['mix','phrases','vocab','mix-phrases'],HAS_G=['mix','grammar','mix-words','mix-phrases'];
 const withGram=()=>HAS_G.includes(S.mode);
-function pool(){const m=S.mode;return ITEMS.filter(it=>inRange(it)&&(it.type==='w'?HAS_W.includes(m):it.type==='p'?HAS_P.includes(m):HAS_G.includes(m)))}
+/* En Difficile, seulement les questions qui peuvent être posées 100 % en arabe (hardOK, build.js). */
+function pool(){const m=S.mode;return ITEMS.filter(it=>inRange(it)&&(it.type==='w'?HAS_W.includes(m):it.type==='p'?HAS_P.includes(m):HAS_G.includes(m))&&(S.diff!=='hard'||hardOK(it)))}
 /* Choix de leçon : un bouton qui montre numéro + titre court, et une liste en fenêtre avec TOUS les titres visibles. */
 const lessonBtn=(id,n)=>{const L=D.find(x=>x.n===n);return `<button type="button" class="lpick" id="${id}" aria-haspopup="dialog"><span class="num">${n}</span><span class="lt"><b>Leçon ${n}</b><small>${fmtPrompt(L.s)}</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`};
 /* Liste des 23 leçons en fenêtre, pour « De la leçon » / « Jusqu'à la leçon » (titres courts + pages visibles avant de choisir). */
@@ -59,14 +60,15 @@ function homeView(){
  :`<div class="row"><div><div class="lbl">De la leçon</div>${lessonBtn('from',S.from)}</div>
  <div><div class="lbl">Jusqu'à la leçon</div>${lessonBtn('to',S.to)}</div></div>`}
  <p class="hint">Rien après la leçon ${S.to} n'apparaîtra dans les questions.</p>
- <div class="lbl">Difficulté</div>${seg('diff',[['mix','Mélangé<small>un peu de tout</small>'],['easy','Facile<small>6 choix</small>'],['medium','Moyen<small>glisser-déposer</small>'],['hard','Difficile<small>tu écris toi-même</small>']],'diff')}
+ <div class="lbl">Difficulté</div>${seg('diff',[['easy','Facile<small>6 choix</small>'],['medium','Moyen<small>glisser-déposer</small>'],['hard','Difficile<small>tu écris, tout en arabe</small>']],'diff')}
+ <p class="hint">${{easy:'Choix multiple, en français et en arabe.',medium:'Réponses en arabe, consignes en arabe, phrases à trous.',hard:'100 % arabe : consignes, questions et explications. Tu écris la réponse.'}[S.diff]||''}</p>
  <div class="lbl">Que réviser ?</div>${seg('what',[['all','Vocabulaire + grammaire'],['vocab','Vocabulaire'],['gram','Grammaire']],'what')}
  ${S.what!=='gram'?`<div class="sublbl">Dans le vocabulaire :</div>${seg('vsub',[['both','Mots et phrases'],['words','Mots'],['phrases','Phrases']],'sub')}
- <div class="lbl">Sens de traduction</div>${seg('dir',[['both','Les deux'],['ar-fr','Arabe → Français'],['fr-ar','Français → Arabe']])}`:''}
+ ${S.diff==='easy'?`<div class="lbl">Sens de traduction</div>${seg('dir',[['both','Les deux'],['ar-fr','Arabe → Français'],['fr-ar','Français → Arabe']])}`:''}`:''}
  <div class="lbl">Nombre de questions</div>${seg('count',[[10,'10'],[20,'20'],[40,'40'],[80,'80'],[999,'Tout']])}
  <label class="sw"><input type="checkbox" id="har" ${S.har?'checked':''}> Afficher les voyelles (harakāt) — décoche pour plus de difficulté</label>
  <div class="counts"><span class="pill">${c.w} mots</span><span class="pill">${c.p} phrases</span><span class="pill">${c.g+genN} questions de grammaire${genN?' (dont '+genN+' générées à chaque série)':''}</span>${c.f?`<span class="pill">${c.f} pluriels / formes</span>`:''}</div>
- <button class="go" id="go" ${P.length?'':'disabled'}>Commencer</button>
+ <button class="go" id="go" ${P.length||genN?'':'disabled'}>Commencer</button>
  </section>`+profileCard();
  wireProfile();
  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.to=+b.dataset.d;S.page=null;if(S.from>S.to)S.from=S.to;save();homeView()});

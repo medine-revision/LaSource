@@ -20,7 +20,12 @@
 2. **Ne jamais montrer de contenu au-delà de la leçon choisie** dans les questions (filtre `S.from`…`S.to`). L'onglet **Cours**, lui, montre **toujours les 23 leçons**.
 3. **Tirage 100 % aléatoire** + **aucune question semblable aux 40 dernières** (voir §6).
 4. **Choix multiple = 6 réponses**, avec des pièges proches (voyelle finale, ال, mots qui se ressemblent).
-5. **Trois niveaux** : Facile (6 choix), Moyen (glisser-déposer mots/lettres), Difficile (écrire), + Mélangé. Dans chaque liste de choix, l'option « tout / mélangé » est **en premier**.
+5. **Trois niveaux seulement** : Facile (6 choix), Moyen (glisser-déposer), Difficile (écrire). **« Mélangé » a été supprimé** à la demande de l'utilisateur (« pas logique ») ; un ancien réglage `mix` devient `easy`. Dans les autres listes (Que réviser…), l'option « tout » reste **en premier**.
+5 bis. **Le site sert à apprendre l'arabe** : plus le niveau monte, plus il y a d'arabe.
+   - **Facile** : choix multiple, français et arabe, sens de traduction au choix.
+   - **Moyen** : réponses toujours en arabe (« Sens de traduction » caché, FR→AR), consignes en arabe (`askAr`) avec le français en petit (`askFr`), et une fois sur deux une **phrase à trous** (lettres du mot manquant à remettre). Grammaire générée : question en arabe (`qa`) + français en petit (`sub`).
+   - **Difficile = 100 % arabe** : consignes, questions et explications en arabe, réponse écrite. Mots / phrases → **phrase à trous** (`cloze`, indice = 1re lettre + nombre de lettres) ; sinon pluriel/duel/féminin à écrire ; formes `f` → « اُكْتُبِ الْجَمْعَ » ; grammaire → seulement les questions générées (qui ont `qa`). `hardOK(it)` filtre le pool ; les questions de grammaire écrites à la main (prompt en français) ne sortent pas en Difficile.
+   - **Explications** (« Pourquoi ? » et petite explication après une bonne réponse) en Moyen/Difficile : **arabe d'abord, français en petit dessous** (choix de l'utilisateur). Questions générées → `exa` ; questions écrites à la main → `topicAr(it)` (règle arabe choisie par mots-clés, `TOPIC_AR`) ; formes → `FORM_AR` ; phrase à trous → phrase complète + traduction.
 6. **Harakāt toujours visibles** dans le Cours, les résumés, les explications et les options de grammaire. La case « Afficher les voyelles » ne concerne **que** les questions de mots/phrases du quiz.
 7. **Lisibilité de l'arabe** : police Noto Naskh Arabic, jamais sous 23 px dans les réponses, interligne ≈ 1.9–2 (sinon les voyelles sont coupées).
 8. **Aucun texte ne doit déborder** d'un bouton : `fitOpts()` réduit la taille puis passe à la ligne.
@@ -42,6 +47,7 @@ css/style.css           Tout le style (variables de couleurs light-dark en haut)
 js/data/lessons.js      CONTENU : const D = [ …23 leçons… ]      → voir docs/CONTENU.md
 js/data/toc.js          CONTENU : pages et sommaire de la version française (BOOK, TOC)
 js/data/summaries.js    CONTENU : const SUM = { 1:"…|…", … }      (résumés du Cours)
+js/data/arabic.js       CONTENU : textes arabes (consignes AR_ASK, KIND_AR, messages, règles TOPIC_AR + topicAr)
 js/core/utils.js        $, LS (localStorage sûr), nAr/nFr (normalisation), rnd/shuf/pick, lev/sim, esc, isArOnly, openPanel (fenêtres)
 js/core/items.js        D → ITEMS (liste plate de toutes les questions), KIND
 js/core/generators.js   Générateur de questions de grammaire (GENS, genQ) + catégories de noms
@@ -56,7 +62,7 @@ js/ui/cours.js          Onglet Cours (« Dans le livre », résumé, grammaire, 
 js/ui/errors.js         Onglet « Mes erreurs » (errorsView)
 js/main.js              APP_VERSION + démarrage
 tools/check_data.mjs    Vérifie le contenu (format, doublons, résumés manquants)
-tools/smoke_test.py     Test navigateur complet (4 niveaux, 160 questions, pas d'erreur)
+tools/smoke_test.py     Test navigateur complet (3 niveaux, 160 questions, pas d'erreur)
 tools/bump_version.py   Met à jour ?v= et APP_VERSION (à lancer avant chaque push)
 tools/build_single.py   Assemble tout en un seul fichier dist/medine-revision.html
 docs/CONTENU.md         Format exact des données + comment ajouter/corriger du contenu
@@ -65,7 +71,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 ## 4. Architecture JavaScript (important)
 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
-- **Ordre obligatoire** : data (lessons → toc → summaries) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
+- **Ordre obligatoire** : data (lessons → toc → summaries → arabic) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
 - **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()`, `errorsView()` et `cours()`.
 - **Onglets** : `TABS = {train, err, cours}` (home.js) ↔ boutons `#tab-train`, `#tab-err`, `#tab-cours` dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
 - **Fenêtres** (liste des leçons, Revoir la leçon) : toujours via `openPanel(entête, contenu, onClick)` (utils.js) — fermeture ✕ / Échap / clic à côté déjà gérée.
@@ -90,10 +96,12 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 | Item | Facile | Moyen | Difficile |
 |---|---|---|---|
-| Mot `w` | QCM 6 (sens au hasard ou choisi) | FR→AR : lettres à remettre ; AR→FR : QCM 6 | écrire |
-| Phrase `p` | QCM 6 | tuiles de mots (+ pièges) | écrire (tolérance par similarité) |
-| Forme `f` (pluriel/duel/féminin) | QCM 6 | lettres | écrire |
-| Grammaire `g` | QCM 6 (+ « Aucune ») | tuiles de mots / lettres+voyelles | écrire (voyelles de fin si elles font la différence) |
+| Mot `w` | QCM 6 (sens au hasard ou choisi) | 1 fois sur 2 phrase à trous (lettres), sinon FR→AR lettres | phrase à trous à écrire (sinon pluriel/féminin à écrire) |
+| Phrase `p` | QCM 6 | 1 fois sur 2 phrase à trous (lettres), sinon FR→AR tuiles de mots | phrase à trous à écrire |
+| Forme `f` (pluriel/duel/féminin) | QCM 6 | lettres (consigne arabe) | écrire (consigne arabe) |
+| Grammaire `g` | QCM 6 (+ « Aucune ») | tuiles de mots / lettres+voyelles (question arabe si générée) | écrire, question en arabe, **générées seulement** (voyelles de fin si elles font la différence) |
+
+- **Phrases à trous** (`build.js`) : `BANK` = phrases des leçons + exemples des règles (jamais d'une leçon après `S.to`). `cloze(it)` choisit une phrase contenant le mot (de préférence une seule fois ; si répété, toutes les occurrences sont cachées), garde « الـ » devant le trou, indice `q.hint`. `PARTICLES` = petits mots jamais mis en trou. Vérification : `check` avec `q.cloze` (sans voyelles, ال facultatif).
 
 - **Pièges** : `distract()` (mots/phrases ressemblants, jamais de traduction qui se chevauche ni d'homographe), `fakeForms()` (faux pluriels/duels), `mutations()` (change la voyelle finale, ajoute/enlève ال), `fillOpts()` complète toujours à 5 mauvaises réponses.
 - **Vérification écrite** (`check`) : normalisation sans voyelles ; ال optionnel ; français sans accents/articles, alternatives séparées par `/` ; homographes acceptés si voyelles masquées ; « presque » (0.5) = compté faux mais bouton « J'avais juste ».
@@ -152,24 +160,25 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 |---|---|
 | `core/utils.js` | `$` (querySelector), `app` (#app), `LS.get/set` (localStorage protégé par try/catch), `HAR` (regex harakāt), `stripH`, `nAr` (arabe normalisé : sans voyelles, أإآ→ا, ة→ه, ى→ي, sans ponctuation), `nFr` (français normalisé : minuscules, sans accents ni articles), `esc` (échappement HTML), `rnd`/`shuf`/`pick` (hasard crypto), `lev`/`sim` (similarité 0–1), `isArOnly(txt)`, `openPanel(entête,contenu,onClick)` → `{sh,close}` |
 | `core/items.js` | `ITEMS` (id `w5-3` = leçon 5, ligne 3 ; préfixes `w` `p` `f` `g`), `KIND` (pl/du/fe → libellé) |
-| `core/generators.js` | morphologie : `stem` (retire tanwīn/voyelle finale), `tStem` (ة→ت), `nom`/`gen`/`genI`/`accI`, `def`/`defN`/`defG` (ajout de ال avec lettres solaires) ; listes `FEM`, `ADJ` [masc, fém, fr, leçon], `COL`, `NOTN` (exclus), `OWN`, `CAT`/`CATS`/`catOf`/`isOpen`, `ADJOK`/`adjFits`/`pairNA`, `ADJBASE`, `NUM_M`/`NUM_F`, `PRON`, `VERB`, `SUF`/`withSuf`, `nouns()`, `mk()` (valide une question générée), `GENS` (liste des générateurs `{min,f(N)}`), `genQ(n)` |
+| `core/generators.js` | morphologie : `stem` (retire tanwīn/voyelle finale), `tStem` (ة→ت), `nom`/`gen`/`genI`/`accI`, `def`/`defN`/`defG` (ajout de ال avec lettres solaires) ; listes `FEM`, `ADJ` [masc, fém, fr, leçon], `COL`, `NOTN` (exclus), `OWN`, `CAT`/`CATS`/`catOf`/`isOpen`, `ADJOK`/`adjFits`/`pairNA`, `ADJBASE`, `NUM_M`/`NUM_F`, `PRON`, `VERB`, `SUF`/`withSuf`, `nouns()`, `mk(q,ok,bad,ex,L,code,{q,ex})` (valide une question générée ; le dernier objet = question et explication **en arabe** → `qa`, `exa`), `SUF_PRON`, `GENS` (liste des générateurs `{min,f(N)}`), `genQ(n)` |
 | `core/state.js` | `S`, `syncMode()`, `save()`, `DB`, `dbState`, `ME`, `GP`, `CUR()`, `keyOf(nom)`, `STATS()`, `persist()` (local + DB), `login(nom)`, `logout()`, `KNOWN`/`loadNames()` (prénoms connus), `errLS()`/`MISTAKES()`/`errKey(it)`/`logMistake(q,saisie,juste)` (« Mes erreurs ») |
 | `ui/theme-audio.js` | `theme`, `applyTheme()`, `showAr()`, `speak()`, `sayBtn()`, `loadVoices()` (ajoute/retire la classe `noar` sur body) |
 | `ui/home.js` | `view`, `TABS`, `selectTab(v)`, `tab(v)`, `render()`, `trainOn(liste)`, `inRange(item)`, `HAS_W/HAS_P/HAS_G`, `withGram()`, `pool()` (items filtrés par leçons + « Que réviser ? »), `lessonBtn(id,n)`, `pickLesson('from'|'to')` (fenêtre liste des leçons), `seg(clé,options,classe)` (boutons de choix), `profileCard()` (lien discret / « Profil : … · changer »), `wireProfile()`, `heroCard()` (carte Salam), `homeView()` |
 | `ui/errors.js` | `errorsView()` (onglet « Mes erreurs » : cartes question / ta réponse / bonne réponse / « Voir l'explication », boutons « Réviser mes erreurs » et « Effacer la liste ») |
-| `quiz/build.js` | `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()` (Mélangé → niveau au hasard), `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
+| `data/arabic.js` | `AR_ASK` (consignes [arabe, français]), `KIND_AR`, `AR_OK`/`AR_BAD`/`AR_NEAR`/`AR_ANS`/`AR_WHY`/`AR_FULL`, `arDigits(n)`, `TOPIC_AR` + `topicAr(it)` |
+| `quiz/build.js` | `LVL`, `PARTICLES`, `bank()`/`BANK`, `clozeOf`, `cloze(it)`, `hasCloze`, `formOf(it)`, `hardOK(it)`, `arabicVocabQ(it,niveau)`, `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()` (= `S.diff` ; chaque question porte `q.lvl`), `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
 | `quiz/dnd.js` | `dnd(q)` → `{get(),clear()}` (pointer events, tap = ajouter/retirer) |
 | `quiz/session.js` | `Q`,`qi`,`score`,`errs`,`answered`,`nAns`,`streak`, `RECENT_N`, `recKey`, `simKey`, `draw(pool,n)`, `markSeen(it)`, `start(P,liste?)`, `rec(it,ok)`, `fitOpts()`, `show()`, `fmtPrompt(txt)`, `done(q,res,saisie)`, `next()`, `finish()` |
 | `data/toc.js` | `BOOK {min,max,ed}`, `TOC` (pages FR + sommaire par leçon), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)` (leçon qui contient la page) |
-| `ui/cours.js` | `CH` (chevron SVG), `BOOK_URL`/`BOOK_OFFSET`/`bookLink(L)` (bouton livre caché tant que vide), `lessonBody(L,grammaireOuverte)` (« Dans le livre » + résumé + grammaire + vocabulaire + phrases), `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, « Dans le livre » et grammaire dépliés), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `whyHTML(q)` |
+| `ui/cours.js` | `CH` (chevron SVG), `BOOK_URL`/`BOOK_OFFSET`/`bookLink(L)` (bouton livre caché tant que vide), `lessonBody(L,grammaireOuverte)` (« Dans le livre » + résumé + grammaire + vocabulaire + phrases), `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, « Dans le livre » et grammaire dépliés), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `arMode(q)`, `ruleAr(it)`, `exHTML(q)` (petite explication après une bonne réponse), `FORM_AR`, `whyHTML(q)` (arabe d'abord en Moyen/Difficile) |
 | `main.js` | `APP_VERSION`, démarrage (connexion DB, profil mémorisé `m1me`) |
 
 ## 12. Recettes (comment faire…)
 
 **Corriger / ajouter du vocabulaire** → `js/data/lessons.js` (format dans docs/CONTENU.md). Si c'est un nom, l'ajouter à la bonne catégorie de `CAT` (generators.js) pour que les phrases générées restent logiques.
 
-**Ajouter un générateur de grammaire** → dans `GENS` (generators.js) : `{min:LEÇON, f(N){ … return mk(question, bonne, [mauvaises…], explication, leçon, 'code') }}`. Retourner `null` si impossible. ≥ 3 mauvaises réponses (complétées à 5 par `fillOpts`). Tester avec un `window.__gen=(to,n)=>{S.to=to;S.from=1;return genQ(n)}` temporaire dans une copie de test.
+**Ajouter un générateur de grammaire** → dans `GENS` (generators.js) : `{min:LEÇON, f(N){ … return mk(question, bonne, [mauvaises…], explication, leçon, 'code', {q:'question en arabe', ex:'explication en arabe'}) }}` — **toujours** donner la version arabe, sinon la question n'apparaît pas en Difficile. Retourner `null` si impossible. ≥ 3 mauvaises réponses (complétées à 5 par `fillOpts`). Tester avec un `window.__gen=(to,n)=>{S.to=to;S.from=1;return genQ(n)}` temporaire dans une copie de test.
 
 **Corriger une page du livre** → `js/data/toc.js` (`TOC[n] = [début, fin, sommaire]`). Rien d'autre à changer.
 
@@ -229,5 +238,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v17 | Grammaire en Moyen (tuiles) et Difficile (écrire, voyelles de fin) ; onglet « Mes erreurs » avec explications |
 | v18 | Pages et titres de la **version française** (table des matières), sommaire « Dans le livre » dans le Cours |
 | v19 | Refactorisation : `openPanel` (fenêtres), `TABS`/`trainOn` (onglets), `pageEnd`/`lessonOfPage` dans toc.js, onglet erreurs dans `js/ui/errors.js`, code mort retiré (`MODE`, `DIFF`) ; README et docs à jour |
+| v20 | « Mélangé » supprimé ; Moyen plus arabe (consignes arabes, phrases à trous) ; **Difficile 100 % arabe** ; explications arabe d'abord + français dessous |
 
 Ajouter une ligne ici à chaque évolution importante.

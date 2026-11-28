@@ -7,7 +7,7 @@ Site gratuit de révision du **Tome 1 de Médine** (vocabulaire + grammaire, fra
 ## Ce que fait le site
 - **Jusqu'où as-tu étudié ?** : par leçon (liste des 23 leçons avec titres et pages) ou par page précise du livre (**version française**, pages 1 à 171). Rien d'après n'apparaît dans les questions.
 - **Que réviser ?** : vocabulaire + grammaire, vocabulaire seul (mots et/ou phrases) ou grammaire seule.
-- **4 niveaux** : Mélangé, Facile (6 choix dont parfois « Aucune de ces réponses »), Moyen (glisser-déposer des mots ou des lettres), Difficile (écrire). La grammaire suit aussi le niveau.
+- **3 niveaux** : Facile (6 choix dont parfois « Aucune de ces réponses »), Moyen (glisser-déposer, réponses et consignes en arabe, phrases à trous), Difficile (**100 % arabe** : consignes, questions et explications ; on écrit la réponse). La grammaire suit aussi le niveau.
 - Tirage **100 % aléatoire**, sans question semblable aux 40 dernières.
 - Après chaque erreur : explication (mot à mot, règle, lien vers la leçon).
 - **Mes erreurs** : toutes les fautes gardées sur l'appareil avec leur explication, et un bouton pour les réviser.

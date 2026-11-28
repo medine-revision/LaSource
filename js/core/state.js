@@ -1,12 +1,13 @@
 /* Réglages (S, sauvés dans localStorage 'm1set'), profil invité (GP, par défaut) et profils par prénom FACULTATIFS (ME), statistiques et historique, synchronisation optionnelle via la base 'db' de claude.ai (DB = null sur GitHub Pages).
    Fichier chargé dans l'ordre défini par index.html : voir CLAUDE.md. */
 /* ---------- état, profils ---------- */
-const S=Object.assign({pick:'lesson',from:1,to:3,mode:'mix',dir:'both',diff:'mix',count:20,har:true,kb:true,pckb:true},LS.get('m1set',{}));
+const S=Object.assign({pick:'lesson',from:1,to:3,mode:'mix',dir:'both',diff:'easy',count:20,har:true,kb:true,pckb:true},LS.get('m1set',{}));
 if(S.fmt)delete S.fmt;
 /* « Que réviser ? » : S.what = all | vocab | gram ; S.vsub (dans le vocabulaire) = both | words | phrases.
    S.mode (code utilisé par pool(), la session et l'historique) en est déduit par syncMode(). */
 if(!S.what){S.what=S.mode==='grammar'?'gram':(S.mode==='words'||S.mode==='phrases')?'vocab':'all';S.vsub=(S.mode==='words'||S.mode==='phrases')?S.mode:'both'}
 if(!S.vsub)S.vsub='both';
+if(!['easy','medium','hard'].includes(S.diff))S.diff='easy';/* « Mélangé » a été retiré */
 if(S.ed!=='fr'){S.ed='fr';S.page=null;S.cpage=null}/* anciennes pages = version arabe */
 function syncMode(){S.mode=S.what==='gram'?'grammar':S.what==='vocab'?(S.vsub==='both'?'vocab':S.vsub):(S.vsub==='both'?'mix':'mix-'+S.vsub)}
 syncMode();
@@ -53,7 +54,7 @@ const MISTAKES=()=>LS.get(errLS(),[]);
 const errKey=it=>it.gen?'G:'+it.q+'|'+it.ok:it.id;
 function logMistake(q,user,ok){
  const k=errKey(q.it);let L=MISTAKES().filter(e=>e.k!==k);
- if(!ok){const it=q.it;L.unshift({k,t:Date.now(),id:it.id,it:it.gen?it:null,L:it.L,type:it.type,ask:q.ask,prompt:q.prompt,pAr:!!q.pAr,ans:q.real||q.ans,oAr:!!q.oAr,keepHar:!!q.keepHar,user:user==null?'':String(user)});
+ if(!ok){const it=q.it;L.unshift({k,t:Date.now(),id:it.id,it:it.gen?it:null,L:it.L,type:it.type,ask:q.askAr||q.ask,prompt:q.prompt,pAr:!!q.pAr,ans:q.real||q.ans,oAr:!!q.oAr,keepHar:!!q.keepHar,user:user==null?'':String(user),lvl:q.lvl,cz:q.cloze?{full:q.cloze.full,fr:q.cloze.fr}:null});
   L=L.slice(0,300)}
  LS.set(errLS(),L);
 }

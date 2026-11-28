@@ -20,7 +20,7 @@ function markSeen(it){const k=simKey(it);let r=LS.get(recKey(),[]).filter(x=>x!=
 function start(P,list){
  let items=list;
  if(!items){let pp=P;if(withGram()){const sg=P.filter(i=>i.type==='g').length;pp=P.concat(genQ(Math.max(20,sg*2)))}items=draw(pp,S.count)}
- Q=items.map(build);qi=0;score=0;errs=[];nAns=0;streak=0;show();
+ Q=items.map(build);qi=0;score=0;errs=[];nAns=0;streak=0;if(!Q.length){homeView();return}show();
 }
 function rec(it,ok){if(it.gen)return;const st=STATS();const s=st[it.id]||{r:0,w:0};ok?s.r++:s.w++;st[it.id]=s}
 function fitOpts(){
@@ -42,9 +42,10 @@ function show(){
  const tagName={w:'Mot',p:'Phrase',g:'Grammaire',f:'Forme'}[q.it.type];const lvl={qcm:'Facile · 6 choix',build:'Moyen',letters:'Moyen',write:'Difficile'}[q.kind];
  app.innerHTML=`<div class="bar"><i style="width:${pct}%"></i></div>
  <div class="qhead"><span>Question ${qi+1} / ${Q.length} · Leçon ${q.it.L}${streak>=2?` · <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>${streak}</span>`:''}</span><span class="tag">${tagName} · ${q.it.type==='g'?(q.lv||lvl).replace(' · 6 choix',''):(q.lv||lvl)}</span></div>
- <section class="qcard"><div class="ask">${esc(q.ask)}</div>
- <div class="prompt ${q.pAr?'ar':''} ${long?'long':''}">${q.pAr?esc(showAr(q.prompt)):fmtPrompt(q.prompt)}</div>
- ${q.pAr?sayBtn(stripH(q.prompt)):''}
+ <section class="qcard">${q.askAr?`<div class="ask askar" dir="rtl" lang="ar">${esc(q.askAr)}</div>${q.askFr?`<div class="askfr">${esc(q.askFr)}</div>`:''}`:`<div class="ask">${esc(q.ask)}</div>`}
+ <div class="prompt ${q.pAr?'ar':''} ${long?'long':''}" ${q.pAr?'dir="rtl"':''}>${q.pAr?esc(q.keepHar?q.prompt:showAr(q.prompt)):fmtPrompt(q.prompt)}</div>
+ ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
+ ${q.pAr&&!q.cloze&&!q.it.gen?sayBtn(stripH(q.prompt)):''}
  ${body}<div id="out"></div></section>
  <div class="actions"><button class="btn ghost" id="quit">Arrêter</button></div>`;
  $('#quit').onclick=finish;
@@ -75,9 +76,10 @@ function done(q,res,user){
    b.innerHTML=Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,r=70+Math.random()*60;return `<i style="background:${C[i%4]};--x:${Math.cos(a)*r|0}px;--y:${Math.sin(a)*r|0}px;--r:${Math.random()*360|0}deg"></i>`}).join('');qc.appendChild(b);setTimeout(()=>b.remove(),1000)}}
  const A=q.real||q.ans;/* bonne réponse « réelle » (même quand « Aucune » était juste) */
  const sol=(q.real?`<div class="ex" style="margin:2px 0 4px">Aucune des réponses proposées n'était juste. La bonne réponse est :</div>`:'')+(q.oAr?`<div class="sol ar">${esc(q.keepHar?A:showAr(A))}</div>`:`<div class="sol">${esc(A.split('/').join(' / '))}</div>`);
- const msg=ok?pick(['Correct !','Bravo !','Parfait !','Excellent !','Bien joué !']):res===.5?'Presque… vérifie l\'orthographe':'Pas tout à fait';
+ const AR=q.lvl==='medium'||q.lvl==='hard';/* Moyen / Difficile : correction en arabe */
+ const msg=AR?(ok?pick(AR_OK):res===.5?AR_NEAR:AR_BAD):ok?pick(['Correct !','Bravo !','Parfait !','Excellent !','Bien joué !']):res===.5?'Presque… vérifie l\'orthographe':'Pas tout à fait';
  const showSol=!ok||q.kind!=='qcm'||q.it.type==='p';
- $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${msg}</b>${showSol||q.real?`${q.real?'':'<span class="muted">Réponse attendue :</span>'}${sol}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok&&q.ex?`<div class="ex">${fmtPrompt(q.ex)}</div>`:''}</div>${ok?'':whyHTML(q)}
+ $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b ${AR?'class="ar" dir="rtl"':''}>${esc(msg)}</b>${showSol||q.real?`${q.real?'':AR?`<span class="muted ar" dir="rtl">${AR_ANS}</span>`:'<span class="muted">Réponse attendue :</span>'}${sol}${q.cloze?`<div class="ex ar" dir="rtl">${esc(q.cloze.full)}</div>`:''}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok?exHTML(q):''}</div>${ok?'':whyHTML(q)}
  <div class="actions">${!ok&&q.kind==='write'?'<button class="btn ghost" id="ovr">J\'avais juste</button>':''}<button class="btn" id="nx">${qi+1<Q.length?'Suivant':'Voir le résultat'}</button></div>`;
  if(ok)score++;else errs.push({q,user});
  logMistake(q,user,ok);
