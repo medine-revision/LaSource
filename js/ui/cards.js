@@ -1,6 +1,7 @@
 /* Onglet « Cartes » (flash cards) : on choisit les leçons, le côté visible (arabe ou français) et le type de cartes
-   (mots, phrases à traduire, règles de grammaire à reconnaître). On touche la carte pour la retourner :
-   elle tourne dans le sens de l'endroit touché (haut, bas, gauche, droite), puis « Je savais » / « À revoir ».
+   (phrases à traduire, règles de grammaire à reconnaître — les mots ont été retirés à la demande de l'utilisateur).
+   On retourne la carte comme une vraie : en la faisant glisser du doigt (elle suit le doigt), ou d'un simple toucher
+   (elle tourne dans le sens de l'endroit touché : haut, bas, gauche, droite). Puis « Je savais » / « À revoir ».
    Les cartes « À revoir » reviennent à la fin du paquet. Rien n'est noté dans « Mes erreurs ».
    Fichier chargé dans l'ordre défini par index.html : voir CLAUDE.md. */
 let FC=null;/* paquet en cours : {deck, i, known, again, flipped, axis, angle} */
@@ -8,8 +9,8 @@ let FC=null;/* paquet en cours : {deck, i, known, again, flipped, axis, angle} *
 /* Paquet de cartes pour les leçons S.from…S.to. Chaque carte : {L, kind:'w'|'p'|'g', front, back, frontAr, backAr, extra} */
 function fcDeck(){
  const side=S.fcSide||'ar',what=S.fcWhat||'all',out=[];
- if(what==='all'||what==='w'||what==='p')for(const it of ITEMS){
-  if(!inRange(it)||(it.type!=='w'&&it.type!=='p')||(what!=='all'&&what!==it.type))continue;
+ if(what==='all'||what==='p')for(const it of ITEMS){
+  if(!inRange(it)||it.type!=='p')continue;
   const fr=it.fr.split('/').join(' / ');
   out.push(side==='ar'?{L:it.L,kind:it.type,front:it.ar,frontAr:true,back:fr,backAr:false}:{L:it.L,kind:it.type,front:fr,frontAr:false,back:it.ar,backAr:true});
  }
@@ -18,7 +19,7 @@ function fcDeck(){
  }
  return shuf(out);
 }
-const FC_KIND={w:['كَلِمَةٌ','Mot'],p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Quelle règle ?']};
+const FC_KIND={p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Quelle règle ?']};
 
 function cardsView(){
  if(FC&&FC.deck.length)return fcShow();
@@ -28,8 +29,8 @@ function cardsView(){
  <p class="hint" style="margin-top:0">Une carte, une question. Touche la carte pour la retourner et voir la réponse.</p>
  <div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div><div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>
  ${lbl('Côté visible','وَجْهُ الْبِطاقَةِ')}${seg('fcSide',[['ar',bi('الْعَرَبِيَّةُ','Arabe d\'abord')],['fr',bi('الْفَرَنْسِيَّةُ','Français d\'abord')]],'bis')}
- ${lbl('Quelles cartes ?','أَيُّ بِطاقاتٍ ؟')}${seg('fcWhat',[['all',bi('الْكُلُّ','Tout')],['w',bi('الْكَلِماتُ','Mots')],['p',bi('الْجُمَلُ','Phrases à traduire')],['g',bi('الْقَواعِدُ','Règles de grammaire')]],'bis what fcw')}
- <p class="hint">${S.fcWhat==='g'?'Règles : une phrase en arabe, retrouve la règle de grammaire qu\'elle montre.':S.fcWhat==='p'?'Phrases : traduis la phrase dans ta tête, puis retourne la carte.':'Mots, phrases et règles mélangés.'}</p>
+ ${lbl('Quelles cartes ?','أَيُّ بِطاقاتٍ ؟')}${seg('fcWhat',[['all',bi('الْكُلُّ','Tout')],['p',bi('الْجُمَلُ','Phrases à traduire')],['g',bi('الْقَواعِدُ','Règles de grammaire')]],'bis what')}
+ <p class="hint">${S.fcWhat==='g'?'Règles : une phrase en arabe, retrouve la règle de grammaire qu\'elle montre.':S.fcWhat==='p'?'Phrases : traduis la phrase dans ta tête, puis retourne la carte.':'Phrases à traduire et règles de grammaire mélangées.'}</p>
  <div class="counts"><span class="pill">${n} carte${n>1?'s':''}</span></div>
  <button class="go" id="fcgo" ${n?'':'disabled'}><span class="ar" lang="ar">اِبْدَأْ</span> · Commencer</button>
  </section>`;
@@ -42,7 +43,7 @@ function fcFace(c,back){
  const txt=back?c.back:c.front,ar=back?c.backAr:c.frontAr;const [ka,kf]=FC_KIND[c.kind];
  const top=`<div class="fc-top"><span>${back?'Réponse':kf} · Leçon ${c.L}</span><span class="ar" lang="ar">${back?'الْجَوابُ':ka}</span></div>`;
  if(back&&c.kind==='g')return top+`<div class="fc-main fc-rule">${fmtPrompt(txt)}</div><div class="fc-tr">« ${esc(c.tr)} »</div><div class="fc-ex">${c.rule}</div>`;
- return top+`<div class="fc-main ${ar?'ar':''}" ${ar?'dir="rtl" lang="ar"':''}>${esc(txt)}</div>${ar?sayBtn(stripH(txt)):''}`;
+ return top+`<div class="fc-main ${ar?'ar':''}" ${ar?'dir="rtl" lang="ar"':''}>${esc(txt)}</div>`;
 }
 function fcShow(){
  if(FC.i>=FC.deck.length)return fcEnd();
@@ -52,21 +53,34 @@ function fcShow(){
  <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte">
   <div class="fc-in" id="fcin"><div class="fc-face fc-front">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
  </div></div>
- <p class="hint fc-hint" id="fchint">Touche la carte n'importe où pour la retourner · <span class="ar" lang="ar">اِلْمِسِ الْبِطاقَةَ لِتَقْلِبَها</span></p>
+ <p class="hint fc-hint" id="fchint">Fais glisser la carte pour la retourner, ou touche-la · <span class="ar" lang="ar">اِقْلِبِ الْبِطاقَةَ</span></p>
  <div class="actions fc-act"><button class="btn ghost" id="fcagain" type="button">↺ À revoir</button><button class="btn" id="fcok" type="button">✓ Je savais</button></div>
  <div class="actions"><button class="btn ghost" id="fcquit" type="button">Arrêter</button></div>`;
  const fc=$('#fc'),inn=$('#fcin'),back=$('#fcback');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const flip=(dx,dy)=>{
-  if(!FC.flipped){FC.axis=Math.abs(dx)>=Math.abs(dy)?'Y':'X';back.style.transform=`rotate${FC.axis}(180deg)`;
-   FC.angle=FC.axis==='Y'?(dx>=0?180:-180):(dy>=0?-180:180)}
-  else{const s=FC.axis==='Y'?(dx>=0?1:-1):(dy>=0?-1:1);FC.angle+=s*180}
-  FC.flipped=!FC.flipped;inn.style.transition=still?'none':'';inn.style.transform=`rotate${FC.axis}(${FC.angle}deg)`;
-  fc.classList.toggle('flipped',FC.flipped);
- };
- inn.addEventListener('transitionend',()=>{if(Math.abs(FC.angle)===360){FC.angle=0;inn.style.transition='none';inn.style.transform=`rotate${FC.axis}(0deg)`;void inn.offsetWidth;inn.style.transition=''}});
- fc.onclick=e=>{if(e.target.closest('.say'))return;const r=fc.getBoundingClientRect();flip((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)};
- fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip(.5,0)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flip(0,e.key==='ArrowUp'?-.5:.5)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();flip(e.key==='ArrowLeft'?-.5:.5,0)}};
+ const setRot=(deg,anim)=>{inn.classList.toggle('drag',!anim);inn.style.transition=still?'none':'';inn.style.transform=`rotate${FC.axis}(${deg}deg)`;
+  /* reflet de lumière : plus fort quand la carte est de biais */
+  const t=Math.abs(Math.sin(deg*Math.PI/180));inn.style.setProperty('--shine',(t*.45).toFixed(2));inn.style.setProperty('--shine-a',(FC.axis==='Y'?(deg%360>0?90:270):(deg%360>0?180:0))+'deg')};
+ const setAxis=ax=>{FC.axis=ax;back.style.transform=`rotate${ax}(180deg)`};
+ const lift=()=>{if(still)return;fc.classList.remove('lift');void fc.offsetWidth;fc.classList.add('lift')};
+ const settle=target=>{FC.angle=target;FC.flipped=Math.abs(Math.round(target/180))%2===1;fc.classList.toggle('flipped',FC.flipped);setRot(target,true);lift()};
+ /* toucher simple : tourne dans le sens de l'endroit touché */
+ const tapFlip=(dx,dy)=>{if(!FC.flipped&&Math.abs(FC.angle)%360===0){FC.angle=0;setAxis(Math.abs(dx)>=Math.abs(dy)?'Y':'X')}
+  const s=FC.axis==='Y'?(dx>=0?1:-1):(dy>=0?-1:1);settle(FC.angle+s*180)};
+ inn.addEventListener('transitionend',()=>{if(Math.abs(FC.angle)>=360){FC.angle=FC.angle%360;inn.classList.add('drag');inn.style.transform=`rotate${FC.axis}(${FC.angle}deg)`;void inn.offsetWidth;inn.classList.remove('drag')}inn.style.setProperty('--shine',0)});
+ /* glisser : la carte suit le doigt, puis finit de se retourner (ou revient) au lâcher */
+ let drag=null;
+ fc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,ax:null,base:FC.angle,moved:false};try{fc.setPointerCapture(e.pointerId)}catch(_){}});
+ fc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.ax){if(Math.hypot(dx,dy)<10)return;drag.ax=Math.abs(dx)>=Math.abs(dy)?'Y':'X';drag.moved=true;
+   if(!FC.flipped){FC.angle=drag.base=0;setAxis(drag.ax)}else drag.ax=FC.axis}
+  const r=fc.getBoundingClientRect();const d=FC.axis==='Y'?dx/r.width*200:-dy/r.height*200;
+  drag.cur=drag.base+Math.max(-200,Math.min(200,d));setRot(drag.cur,false);e.preventDefault()});
+ const end=e=>{if(!drag)return;const D_=drag;drag=null;
+  if(!D_.moved){const r=fc.getBoundingClientRect();tapFlip((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);return}
+  const delta=(D_.cur??D_.base)-D_.base;settle(Math.abs(delta)>60?D_.base+Math.sign(delta)*180:D_.base)};
+ fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',()=>{if(drag){const b=drag.base;drag=null;settle(b)}});
+ fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tapFlip(.5,0)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();tapFlip(0,e.key==='ArrowUp'?-.5:.5)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();tapFlip(e.key==='ArrowLeft'?-.5:.5,0)}};
  $('#fcok').onclick=()=>{FC.known++;FC.i++;fcShow()};
  $('#fcagain').onclick=()=>{FC.again++;FC.deck.push(c);FC.i++;fcShow()};
  $('#fcquit').onclick=()=>{FC=null;cardsView()};

@@ -13,5 +13,8 @@ let arVoice=null;
 function loadVoices(){try{const v=speechSynthesis.getVoices();arVoice=v.find(x=>/^ar/i.test(x.lang))||null}catch(e){arVoice=null}document.body.classList.toggle('noar',!arVoice)}
 document.body.classList.add('noar');try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 function speak(t){if(!arVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(arVoice)u.voice=arVoice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
-const sayBtn=t=>`<button class="say" type="button" data-say="${esc(t)}">${SPK}<span>Écouter</span></button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+/* Son désactivé à la demande de l'utilisateur (la voix arabe du navigateur marche mal). Mettre AUDIO=true pour le remettre. */
+const AUDIO=false;
+const sayBtn=t=>AUDIO?`<button class="say" type="button" data-say="${esc(t)}">${SPK}<span>Écouter</span></button>`:'';
+document.addEventListener('click',e=>{if(!AUDIO)return;const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+if(!AUDIO)document.body.classList.add('noaudio');

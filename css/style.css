@@ -392,3 +392,21 @@ nav button{padding:10px 4px;font-size:14px}
 .fc-act .btn{flex:1}
 @media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
 .seg.fcw button:first-child{grid-column:auto}
+
+/* Son désactivé : pas de bouton ni d'indice « touche pour entendre » */
+body.noaudio .say,body.noaudio .sayhint{display:none!important}
+body.noaudio [data-say]{cursor:auto}
+
+/* Cartes : dos vert émeraude plus joli + effet de vraie carte qu'on retourne */
+.fc-back{background:linear-gradient(150deg,light-dark(#effcf5,#0e3d2f) 0%,light-dark(#d3f5e3,#125741) 55%,light-dark(#b9ecd2,#0b6b4d) 100%);border-color:light-dark(#8fd9b4,#1f8a63);box-shadow:0 18px 36px -20px light-dark(rgba(20,110,70,.55),rgba(0,0,0,.7)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.08))}
+.fc-back .fc-top{color:light-dark(#1d6b49,#9fe7c4)}
+.fc-back .fc-main,.fc-back .fc-ex{color:light-dark(#0f3d2b,#eafff4)}
+.fc-back .fc-tr{color:light-dark(#2f7a58,#b5ecd1)}
+.fc-front{background:linear-gradient(150deg,var(--card) 0%,light-dark(#e6f0fc,#1b2a48) 100%)}
+.fc-in.drag{transition:none}
+.fc{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fc.lift{animation:fclift .65s ease}
+@keyframes fclift{0%{transform:scale(1)}45%{transform:scale(1.06) translateY(-6px)}100%{transform:scale(1)}}
+.fc-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--shine-a,120deg),rgba(255,255,255,var(--shine,0)),transparent 60%)}
+@media (prefers-reduced-motion:reduce){.fc.lift{animation:none}}
+.fc{perspective:1200px}

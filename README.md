@@ -10,7 +10,7 @@ Site gratuit de révision du **Tome 1 de Médine** (vocabulaire + grammaire, fra
 - **3 niveaux** : Facile (6 choix dont parfois « Aucune de ces réponses »), Moyen (glisser-déposer, réponses et consignes en arabe, phrases à trous), Difficile (**100 % arabe** : consignes, questions et explications ; on écrit la réponse). La grammaire suit aussi le niveau.
 - Tirage **100 % aléatoire**, sans question semblable aux 40 dernières.
 - Après chaque erreur : explication (mot à mot, règle, lien vers la leçon).
-- **Cartes** (flash cards) : mots, phrases à traduire ou règles de grammaire à reconnaître, arabe ou français d'abord ; on touche la carte pour la retourner.
+- **Cartes** (flash cards) : phrases à traduire ou règles de grammaire à reconnaître, arabe ou français d'abord ; on retourne la carte en la faisant glisser du doigt (ou d'un toucher).
 - **Mes erreurs** : toutes les fautes gardées sur l'appareil avec leur explication, et un bouton pour les réviser.
 - **Cours** : pour chaque leçon, le sommaire du livre avec les pages, un résumé, la grammaire, le vocabulaire et des phrases.
 - Clavier arabe à l'écran (téléphone) et clavier du PC converti en arabe ; mode nuit ; aucun compte nécessaire (prénom facultatif pour les appareils partagés).

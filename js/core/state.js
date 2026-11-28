@@ -7,7 +7,7 @@ if(S.fmt)delete S.fmt;
    S.mode (code utilisé par pool(), la session et l'historique) en est déduit par syncMode(). */
 if(!S.what){S.what=S.mode==='grammar'?'gram':(S.mode==='words'||S.mode==='phrases')?'vocab':'all';S.vsub=(S.mode==='words'||S.mode==='phrases')?S.mode:'both'}
 if(!S.vsub)S.vsub='both';
-if(!S.fcSide)S.fcSide='ar';if(!S.fcWhat)S.fcWhat='all';/* cartes mémoire */
+if(!S.fcSide)S.fcSide='ar';if(!['all','p','g'].includes(S.fcWhat))S.fcWhat='all';/* « Mots » retiré des cartes *//* cartes mémoire */
 if(!['easy','medium','hard'].includes(S.diff))S.diff='easy';
 if(![10,20,40,999].includes(S.count))S.count=40;/* « 80 » a été retiré *//* « Mélangé » a été retiré */
 if(S.ed!=='fr'){S.ed='fr';S.page=null;S.cpage=null}/* anciennes pages = version arabe */
