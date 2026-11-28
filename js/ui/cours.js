@@ -5,7 +5,7 @@ const CH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="cu
 function lessonBody(L,openGram){
  const W=ITEMS.filter(i=>i.L===L.n);const words=W.filter(i=>i.type==='w'),ph=W.filter(i=>i.type==='p'),fo=W.filter(i=>i.type==='f');
  const [intro,...pts]=(SUM[L.n]||'').split('|');
- return `<div class="res"><h3>Résumé</h3><p>${esc(intro)}</p>${pts.length?`<ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}</div>
+ return `${L.toc&&L.toc.length?`<details class="sec toc"><summary>Dans le livre <small>pages ${L.p}–${pageEnd(L)} · ${L.toc.length} point${L.toc.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in"><ul>${L.toc.map(([t,pg])=>`<li><span>${fmtPrompt(t)}</span><span class="pg">p. ${pg}</span></li>`).join('')}</ul></div></details>`:''}<div class="res"><h3>Résumé</h3><p>${esc(intro)}</p>${pts.length?`<ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}</div>
   <details class="sec" ${openGram?'open':''}><summary>1. Grammaire <small>${L.g.length} règle${L.g.length>1?'s':''}</small><span class="c">${CH}</span></summary><div class="in">
   ${L.g.map(([t,d,ex])=>`<div class="rule"><h3>${fmtPrompt(t)}</h3><p>${d}</p>${ex.map(([a,f])=>`<div class="exl"><span class="ar" data-say="${esc(stripH(a))}">${esc((a))}</span><span>${esc(f)}</span></div>`).join('')}</div>`).join('')}</div></details>
   <details class="sec"><summary>2. Vocabulaire <small>${words.length} mots${fo.length?' · '+fo.length+' formes':''}</small><span class="c">${CH}</span></summary><div class="in">
@@ -13,19 +13,19 @@ function lessonBody(L,openGram){
   ${fo.length?`<div class="sub">Pluriels, duels et féminins</div><table class="v">${fo.map(w=>`<tr><td>${esc(w.fr)} <span class="muted">(${KIND[w.kind].toLowerCase()})</span></td><td class="ar" data-say="${esc(stripH(w.form))}">${esc((w.base))} ← ${esc((w.form))}</td></tr>`).join('')}</table>`:''}</div></details>
   ${ph.length?`<details class="sec"><summary>3. Phrases d'exemple <small>${ph.length} phrases</small><span class="c">${CH}</span></summary><div class="in"><table class="v">${ph.map(w=>`<tr><td>${esc(w.fr)}</td><td class="ar" data-say="${esc(stripH(w.ar))}">${esc((w.ar))}</td></tr>`).join('')}</table></div></details>`:''}`;
 }
-/* Page du livre (version arabe) → leçon qui la contient, avec ses pages de début et de fin. */
+/* Page du livre (version française, js/data/toc.js) → leçon qui la contient, avec ses pages de début et de fin. */
 /* Lien vers le livre (PDF) hébergé par La Source, accès réservé aux élèves (ex. Google Drive partagé).
-   Vide = bouton caché. Page PDF = page imprimée − 4 (le scan commence à la page 5 du livre). */
+   Vide = bouton caché. Page PDF = page imprimée + BOOK_OFFSET (à ajuster selon le PDF de la version française). */
 const BOOK_URL='';
-const BOOK_OFFSET=4;
-const bookLink=L=>BOOK_URL?`<a class="btn ghost bookbtn" href="${esc(BOOK_URL+(/drive\.google|docs\.google/.test(BOOK_URL)?'':'#page='+(L.p-BOOK_OFFSET)))}" target="_blank" rel="noopener">Ouvrir le livre (pages ${L.p}–${pageEnd(L)})</a>`:'';
-const pageEnd=L=>{const nx=D.find(x=>x.n===L.n+1);return nx?nx.p-1:124};
+const BOOK_OFFSET=0;
+const bookLink=L=>BOOK_URL?`<a class="btn ghost bookbtn" href="${esc(BOOK_URL+(/drive\.google|docs\.google/.test(BOOK_URL)?'':'#page='+(L.p+BOOK_OFFSET)))}" target="_blank" rel="noopener">Ouvrir le livre (pages ${L.p}–${pageEnd(L)})</a>`:'';
+const pageEnd=L=>L.pe||((D.find(x=>x.n===L.n+1)||{p:BOOK.max+1}).p-1);
 const lessonOfPage=p=>{let L=D[0];D.forEach(x=>{if(x.p<=p)L=x});return L};
 function cours(){
  const startP=S.cpage||'';
  app.innerHTML=`<section class="card gopage"><h2>Aller à une page du livre</h2>
- <div class="stepper"><button type="button" id="cpm" aria-label="Page précédente">−</button><input type="number" id="cpg" inputmode="numeric" min="6" max="124" placeholder="ex. 45" value="${startP}" aria-label="Page du livre (version arabe)"><button type="button" id="cpp" aria-label="Page suivante">+</button><button type="button" id="cpok" class="btn">Voir</button></div>
- <p class="hint" id="cpinfo" style="margin-bottom:0">Pages de la version arabe (6 à 124). Version française du livre ? Ouvre plutôt la leçon.</p></section>
+ <div class="stepper"><button type="button" id="cpm" aria-label="Page précédente">−</button><input type="number" id="cpg" inputmode="numeric" min="${BOOK.min}" max="${BOOK.max}" placeholder="ex. 45" value="${startP}" aria-label="Page du livre"><button type="button" id="cpp" aria-label="Page suivante">+</button><button type="button" id="cpok" class="btn">Voir</button></div>
+ <p class="hint" id="cpinfo" style="margin-bottom:0">Pages du livre en version française (${BOOK.min} à ${BOOK.max}).</p></section>
  <p class="muted" style="margin:0 2px 10px">Les 23 leçons du Tome 1. Ouvre une leçon pour voir son résumé, sa grammaire et son vocabulaire.<span class="sayhint"> Touche un mot arabe pour l'entendre.</span></p>`+D.map(L=>{
   const nw=ITEMS.filter(i=>i.L===L.n&&i.type==='w').length;const mine=L.n>=S.from&&L.n<=S.to;
   return `<details class="les${mine?' mine':''}" id="les-${L.n}"><summary><span class="num">${L.n}</span><span><b>${fmtPrompt(L.t)}</b><br><span class="muted">Pages ${L.p}–${pageEnd(L)} · ${nw} mots · ${L.g.length} règle${L.g.length>1?'s':''}</span></span><span class="c">${CH}</span></summary><div class="body">
@@ -35,11 +35,11 @@ function cours(){
   </div></details>`}).join('');
  app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>{const n=+b.dataset.les;S.from=n;S.to=n;S.page=null;save();tab('train')});
  const inp=$('#cpg'),info=$('#cpinfo');
- const bump=d=>{inp.value=Math.max(6,Math.min(124,(+inp.value||S.cpage||6)+d))};
- const go=()=>{const v=+inp.value;if(!(v>=6&&v<=124)){info.textContent='Choisis une page entre 6 et 124.';return}
+ const bump=d=>{inp.value=Math.max(BOOK.min,Math.min(BOOK.max,(+inp.value||S.cpage||BOOK.min)+d))};
+ const go=()=>{const v=+inp.value;if(!(v>=BOOK.min&&v<=BOOK.max)){info.textContent=`Choisis une page entre ${BOOK.min} et ${BOOK.max}.`;return}
   S.cpage=v;save();const L=lessonOfPage(v);
   app.querySelectorAll('details.les').forEach(d=>{d.open=false;d.classList.remove('hit')});
-  const d=$('#les-'+L.n);d.open=true;d.classList.add('hit');const g=d.querySelector('details.sec');if(g)g.open=true;
+  const d=$('#les-'+L.n);d.open=true;d.classList.add('hit');d.querySelectorAll('details.sec').forEach((g,i)=>{if(i<2)g.open=true});/* « Dans le livre » + Grammaire */
   info.innerHTML=`Page ${v} → <b>leçon ${L.n}</b> (pages ${L.p} à ${pageEnd(L)}).`;
   d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
  $('#cpm').onclick=()=>bump(-1);$('#cpp').onclick=()=>bump(1);$('#cpok').onclick=go;
@@ -48,7 +48,7 @@ function cours(){
 function openSheet(n){
  const L=D.find(x=>x.n===n);if(!L)return;
  const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
- sh.innerHTML=`<div class="panel"><div class="ph"><span class="num">${L.n}</span><div style="flex:1"><b>${fmtPrompt(L.t)}</b><div class="muted">Leçon ${L.n} · page ${L.p}</div></div><button class="iconbtn x" type="button" aria-label="Fermer">✕</button></div><div class="pb">${lessonBody(L,true)}</div></div>`;
+ sh.innerHTML=`<div class="panel"><div class="ph"><span class="num">${L.n}</span><div style="flex:1"><b>${fmtPrompt(L.t)}</b><div class="muted">Leçon ${L.n} · pages ${L.p}–${pageEnd(L)}</div></div><button class="iconbtn x" type="button" aria-label="Fermer">✕</button></div><div class="pb">${lessonBody(L,true)}</div></div>`;
  document.body.appendChild(sh);document.body.style.overflow='hidden';
  const close=()=>{sh.classList.add('out');document.body.style.overflow='';setTimeout(()=>sh.remove(),200);document.removeEventListener('keydown',k)};
  const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
@@ -80,7 +80,7 @@ function glossWord(w){
 function whyHTML(q){
  const it=q.it,L=D.find(x=>x.n===it.L);let body='';
  if(it.type==='g')body=it.ex?`<p>${fmtPrompt(it.ex)}</p>`:'';
- else if(it.type==='w')body=`<p><span class="ar">${esc(showAr(it.ar))}</span> = ${esc(it.fr.split('/').join(', '))}. Mot vu dans la leçon ${it.L} (page ${L.p}).</p>`;
+ else if(it.type==='w')body=`<p><span class="ar">${esc(showAr(it.ar))}</span> = ${esc(it.fr.split('/').join(', '))}. Mot vu dans la leçon ${it.L} (pages ${L.p}–${pageEnd(L)}).</p>`;
  else if(it.type==='f'){const reg=/(ونَ|اتٌ)$/.test(it.form);body=`<p><span class="ar">${esc(showAr(it.base))}</span> → <span class="ar">${esc(showAr(it.form))}</span>. `+(it.kind==='du'?'Duel : on ajoute ـانِ (et ة devient ت).':it.kind==='fe'?'Couleurs : أَفْعَلُ au masculin, فَعْلاءُ au féminin.':reg?'Pluriel régulier : ـُونَ pour les hommes, ـاتٌ quand le singulier finit par ة.':'Pluriel brisé : la forme change à l\'intérieur du mot, il faut l\'apprendre avec le singulier.')+'</p>'}
  else{const toks=it.ar.split(/\s+/).filter(Boolean);
   body=`<p class="muted" style="margin:0 0 6px">Mot à mot :</p><div class="mam">${toks.map(t=>{const g=glossWord(t);return `<span class="mw"><span class="ar">${esc(showAr(t.replace(/[.،؟!]/g,'')))}</span><small>${esc(g||'—')}</small></span>`}).join('')}</div>`}

@@ -55,9 +55,8 @@ function homeView(){
  app.innerHTML=heroCard()+`<section class="card">
  <h2>Jusqu'où as-tu étudié ?</h2>
  ${seg('pick',[['lesson','Par leçon'],['page','Page précise']])}
- ${S.pick==='page'?`<div class="lbl">Jusqu'à la page du livre (version arabe)</div>
- <div class="stepper"><button type="button" id="pm" aria-label="Page précédente">−</button><input type="number" id="page" inputmode="numeric" min="6" max="124" step="1" placeholder="ex. 45" value="${S.page||''}" aria-label="Page du livre"><button type="button" id="pp" aria-label="Page suivante">+</button><button type="button" id="pok" class="btn" disabled>Valider</button></div>
- <p class="note" style="margin:6px 0 0">Version française du livre ? Choisis plutôt la leçon.</p>
+ ${S.pick==='page'?`<div class="lbl">Jusqu'à la page du livre</div>
+ <div class="stepper"><button type="button" id="pm" aria-label="Page précédente">−</button><input type="number" id="page" inputmode="numeric" min="${BOOK.min}" max="${BOOK.max}" step="1" placeholder="ex. 45" value="${S.page||''}" aria-label="Page du livre"><button type="button" id="pp" aria-label="Page suivante">+</button><button type="button" id="pok" class="btn" disabled>Valider</button></div>
  <p class="hint" id="pgprev" style="margin-top:6px">${S.page?`Page ${S.page} → jusqu'à la leçon ${S.to}`:'Choisis une page puis appuie sur Valider.'}</p>`
  :`<div class="row"><div><div class="lbl">De la leçon</div>${lessonBtn('from',S.from)}</div>
  <div><div class="lbl">Jusqu'à la leçon</div>${lessonBtn('to',S.to)}</div></div>`}
@@ -79,10 +78,10 @@ function homeView(){
  }else{
  const lesOf=p=>{let n=1;D.forEach(L=>{if(L.p<=p)n=L.n});return n};
  const pg=$('#page'),ok=$('#pok'),prev=$('#pgprev');
- const preview=()=>{const v=+pg.value;const valid=v>=6&&v<=124;ok.disabled=!valid||v===S.page;
-  prev.textContent=valid?(v===S.page?`Page ${v} → jusqu'à la leçon ${S.to}`:`Page ${v} → leçon ${lesOf(v)} · appuie sur Valider`):(pg.value?'Page entre 6 et 124':'Choisis une page puis appuie sur Valider.')};
- const bump=d=>{const base=+pg.value||S.page||D.find(L=>L.n===S.to).p;pg.value=Math.max(6,Math.min(124,base+d));preview()};
- const apply=()=>{const v=+pg.value;if(!(v>=6&&v<=124))return;S.page=v;S.to=lesOf(v);S.from=1;save();homeView()};
+ const preview=()=>{const v=+pg.value;const valid=v>=BOOK.min&&v<=BOOK.max;ok.disabled=!valid||v===S.page;
+  prev.textContent=valid?(v===S.page?`Page ${v} → jusqu'à la leçon ${S.to}`:`Page ${v} → leçon ${lesOf(v)} · appuie sur Valider`):(pg.value?`Page entre ${BOOK.min} et ${BOOK.max}`:'Choisis une page puis appuie sur Valider.')};
+ const bump=d=>{const base=+pg.value||S.page||D.find(L=>L.n===S.to).p;pg.value=Math.max(BOOK.min,Math.min(BOOK.max,base+d));preview()};
+ const apply=()=>{const v=+pg.value;if(!(v>=BOOK.min&&v<=BOOK.max))return;S.page=v;S.to=lesOf(v);S.from=1;save();homeView()};
  pg.addEventListener('input',preview);
  pg.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?1:-1)}else if(e.key==='Enter'){e.preventDefault();apply()}});
  $('#pm').onclick=()=>bump(-1);$('#pp').onclick=()=>bump(1);ok.onclick=apply;

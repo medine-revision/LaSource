@@ -7,6 +7,7 @@ if(S.fmt)delete S.fmt;
    S.mode (code utilisé par pool(), la session et l'historique) en est déduit par syncMode(). */
 if(!S.what){S.what=S.mode==='grammar'?'gram':(S.mode==='words'||S.mode==='phrases')?'vocab':'all';S.vsub=(S.mode==='words'||S.mode==='phrases')?S.mode:'both'}
 if(!S.vsub)S.vsub='both';
+if(S.ed!=='fr'){S.ed='fr';S.page=null;S.cpage=null}/* anciennes pages = version arabe */
 function syncMode(){S.mode=S.what==='gram'?'grammar':S.what==='vocab'?(S.vsub==='both'?'vocab':S.vsub):(S.vsub==='both'?'mix':'mix-'+S.vsub)}
 syncMode();
 const save=()=>LS.set('m1set',S);

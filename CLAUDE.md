@@ -25,7 +25,7 @@
 7. **Lisibilité de l'arabe** : police Noto Naskh Arabic, jamais sous 23 px dans les réponses, interligne ≈ 1.9–2 (sinon les voyelles sont coupées).
 8. **Aucun texte ne doit déborder** d'un bouton : `fitOpts()` réduit la taille puis passe à la ligne.
 9. **Design** : couleurs de La Source (bleu nuit `#17223a`, bleu `#4fa6ee`), dégradés doux. **Pas de motifs/symboles** (étoiles, vagues : refusés par l'utilisateur). Mode jour **bien contrasté** + mode nuit.
-10. **Pages** : les numéros de page sont ceux de la **version arabe d'origine**. La version française (même auteur, mêmes leçons) a d'autres pages → conseiller de choisir la leçon. Note courte uniquement.
+10. **Pages = VERSION FRANÇAISE** du livre (celle utilisée par La Source ; table des matières envoyée par l'utilisateur). Tout vient de `js/data/toc.js` : `BOOK` (pages 1 à 171) et `TOC[n] = [début, fin, [[point du sommaire, page]…]]`, appliqué à `D` (`L.p`, `L.pe`, `L.toc`). Le Cours affiche « Dans le livre » (sommaire de la leçon avec pages). Les titres `t`/`s` suivent la table des matières française. Les anciennes pages enregistrées (version arabe) sont effacées une fois (`S.ed='fr'`).
 11. **« Jusqu'où as-tu étudié ? »** : bouton **Par leçon / Page précise** (`S.pick`). Par leçon = deux boutons De/Jusqu'à (numéro + **titre court** `s`) qui ouvrent une **liste en fenêtre** avec les 23 leçons, leurs titres et leurs pages (`pickLesson`). Page précise = boutons −/+ et flèches **sans recharger**, application seulement via **Valider** (ou Entrée) ; la page est convertie en leçon (granularité = la leçon, voir §9).
 12. **Prénom facultatif et discret** : on révise directement sans rien taper (profil invité `GP`). Un petit lien en bas de l'accueil/historique « Plusieurs personnes sur cet appareil ? Ajouter mon prénom » sert seulement aux appareils partagés. Ne pas le remettre en avant.
 13. **« Que réviser ? »** en deux temps : `S.what` = Vocabulaire + grammaire / Vocabulaire / Grammaire ; si le vocabulaire est inclus, sous-choix `S.vsub` = Mots et phrases / Mots / Phrases. `syncMode()` en déduit `S.mode` (`mix`, `mix-words`, `mix-phrases`, `vocab`, `words`, `phrases`, `grammar`). « Sens de traduction » est caché en Grammaire seule.
@@ -40,6 +40,7 @@
 index.html              Structure de la page + ordre de chargement des scripts (avec ?v=VERSION)
 css/style.css           Tout le style (variables de couleurs light-dark en haut)
 js/data/lessons.js      CONTENU : const D = [ …23 leçons… ]      → voir docs/CONTENU.md
+js/data/toc.js          CONTENU : pages et sommaire de la version française (BOOK, TOC)
 js/data/summaries.js    CONTENU : const SUM = { 1:"…|…", … }      (résumés du Cours)
 js/core/utils.js        $, LS (localStorage sûr), nAr/nFr (normalisation), rnd/shuf/pick, lev/sim, esc
 js/core/items.js        D → ITEMS (liste plate de toutes les questions), KIND
@@ -63,7 +64,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 ## 4. Architecture JavaScript (important)
 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
-- **Ordre obligatoire** : data → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
+- **Ordre obligatoire** : data (lessons → toc → summaries) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
 - **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()` et `historyView()` (onglet « Mes erreurs »).
 - **Rendu** : chaque vue reconstruit `#app.innerHTML` (template strings). Toujours passer les textes par `esc()` ; l'arabe affiché passe par `showAr()` (respecte la case voyelles) **sauf** dans le Cours/explications/grammaire (texte brut avec harakāt).
 - `fmtPrompt(texte)` entoure automatiquement les morceaux arabes d'un `<span class="ar">` (bon sens d'écriture + bonne police) dans un texte français.
@@ -137,8 +138,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 - Questions générées : elles doivent avoir du **sens** (l'utilisateur a signalé « vers le sac »). Règles en place : `PREPS` (في = lieu/véhicule/contenant, عَلىٰ = surface, مِنْ = lieu, إِلىٰ = lieu/personne), `idafaOk` (`PARTS` : partie → tout, ex. porte → mosquée ; sinon objet/animal → personne), catégories `nature`, `cont`, `surf`, `skip`, `FAMILY` (pas de « deux mères »). Toute nouvelle catégorie de mot doit être rangée dans `CAT`. Vérifier un échantillon (`__gen`) après chaque changement.
 
 ## 10. Idées possibles (non faites)
-- **Ne pas** mettre le PDF du livre dans le dépôt public (droits d'auteur). À la place : `BOOK_URL` (en haut de `js/ui/cours.js`) = lien vers le PDF hébergé par La Source avec accès réservé (ex. Google Drive partagé aux élèves). Si rempli, chaque leçon du Cours affiche « Ouvrir le livre (pages X–Y) » (`#page=` = page imprimée − 4 pour un lien PDF direct ; pas d'ancre pour Google Drive).
-- Choix « version française » pour les numéros de page (nécessite la page de début de chaque leçon dans l'édition FR).
+- **Ne pas** mettre le PDF du livre dans le dépôt public (droits d'auteur). À la place : `BOOK_URL` (en haut de `js/ui/cours.js`) = lien vers le PDF hébergé par La Source avec accès réservé (ex. Google Drive partagé aux élèves). Si rempli, chaque leçon du Cours affiche « Ouvrir le livre (pages X–Y) » (`#page=` = page imprimée + `BOOK_OFFSET`, à régler selon le PDF de la version française ; pas d'ancre pour Google Drive).
 - Tome 2 : même format de données (voir docs/CONTENU.md §7).
 - Suivi de classe pour le professeur (nécessiterait une base de données en ligne, ex. Supabase/Firebase).
 
@@ -156,7 +156,8 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
 | `quiz/dnd.js` | `dnd(q)` → `{get(),clear()}` (pointer events, tap = ajouter/retirer) |
 | `quiz/session.js` | `Q`,`qi`,`score`,`errs`,`answered`,`nAns`,`streak`, `RECENT_N`, `recKey`, `simKey`, `draw(pool,n)`, `markSeen(it)`, `start(P,liste?)`, `rec(it,ok)`, `fitOpts()`, `show()`, `fmtPrompt(txt)`, `done(q,res,saisie)`, `next()`, `finish()` |
-| `ui/cours.js` | `CH` (chevron SVG), `pageEnd(L)`, `lessonOfPage(p)`, `lessonBody(L,grammaireOuverte)`, `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, avec la grammaire dépliée), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `whyHTML(q)` |
+| `data/toc.js` | `BOOK {min,max,ed}`, `TOC` (pages FR + sommaire par leçon) |
+| `ui/cours.js` | `CH` (chevron SVG), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)`, `lessonBody(L,grammaireOuverte)`, `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, avec la grammaire dépliée), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `whyHTML(q)` |
 | `main.js` | `APP_VERSION`, démarrage (connexion DB, profil mémorisé `m1me`) |
 
 ## 12. Recettes (comment faire…)
@@ -213,7 +214,8 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v13 | Accueil : bouton Par leçon / Page précise |
 | v14 | Titres courts des leçons sous les menus, « Mélangé » en premier |
 | v15 | Choix de leçon par liste avec tous les titres visibles avant de choisir |
-| v17 | Grammaire en Moyen (tuiles) et Difficile (écrire, voyelles de fin) ; onglet « Mes erreurs » avec explications |
 | v16 | « Que réviser ? » : Vocabulaire / Grammaire / les deux, puis Mots / Phrases ; Facile : « Aucune de ces réponses » (piège ≈ 1/15) |
+| v17 | Grammaire en Moyen (tuiles) et Difficile (écrire, voyelles de fin) ; onglet « Mes erreurs » avec explications |
+| v18 | Pages et titres de la **version française** (table des matières), sommaire « Dans le livre » dans le Cours |
 
 Ajouter une ligne ici à chaque évolution importante.

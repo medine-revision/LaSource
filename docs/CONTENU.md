@@ -23,7 +23,7 @@ Après toute modification : `node tools/check_data.mjs`.
 | Champ | Signification |
 |---|---|
 | `n` | numéro de la leçon (1, 2, 3… sans trou) |
-| `p` | page de **début** de la leçon dans la **version arabe** du livre |
+| `p` | page de **début** de la leçon (version **française**) — la valeur réelle vient de `js/data/toc.js` (`TOC` : début, fin, sommaire) |
 | `t` | titre complet (onglet Cours, peut contenir de l'arabe) |
 | `s` | titre **court** pour l'accueil (menus, carte Salam) : surtout en français, un seul mot arabe au plus |
 

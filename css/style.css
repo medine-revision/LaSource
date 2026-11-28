@@ -323,3 +323,10 @@ html{scroll-padding-top:12px}
 .errc .eu>span:last-child{color:var(--bad)}
 details.ew summary{cursor:pointer;color:var(--accent);font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
 details.ew .why{margin-top:4px}
+
+/* Cours : sommaire de la leçon dans le livre (version française) */
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.9;color:var(--ink)}
+.toc li:last-child{border-bottom:0}
+.toc .pg{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.toc .ar{font-size:20px}

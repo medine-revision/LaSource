@@ -5,7 +5,7 @@ Site gratuit de révision du **Tome 1 de Médine** (vocabulaire + grammaire, fra
 👉 **https://medine-revision.github.io/LaSource/**
 
 ## Ce que fait le site
-- On choisit **jusqu'à quelle leçon** (ou quelle page du livre, version arabe) on a étudié : rien d'après n'apparaît.
+- On choisit **jusqu'à quelle leçon** (ou quelle page du livre, version française) on a étudié : rien d'après n'apparaît.
 - **3 niveaux** : Facile (6 choix), Moyen (glisser-déposer), Difficile (écrire) — ou Mélangé.
 - Mots et phrases, dans les deux sens ; questions de grammaire (fixes + générées).
 - Tirage **100 % aléatoire**, sans répéter une question semblable aux 40 dernières.

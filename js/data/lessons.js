@@ -1,7 +1,7 @@
 /* Contenu des 23 leçons du Tome 1 de Médine. Format documenté dans docs/CONTENU.md.
-   n = numéro, p = page (version arabe), t = titre (Cours), s = titre court (accueil, sans ponctuation arabe compliquée), w = vocabulaire (« arabe|français/alt »), ph = phrases, f = formes (« singulier|forme|français|pl|du|fe »), g = règles [titre, html, [[arabe, français]]], q = QCM [question, bonne, faux1, faux2, faux3, explication]. */
+   n = numéro, p = page de début (version française, voir aussi js/data/toc.js qui la fixe), t = titre (Cours), s = titre court (accueil, sans ponctuation arabe compliquée), w = vocabulaire (« arabe|français/alt »), ph = phrases, f = formes (« singulier|forme|français|pl|du|fe »), g = règles [titre, html, [[arabe, français]]], q = QCM [question, bonne, faux1, faux2, faux3, explication]. */
 const D=[
-{n:1,p:6,t:"Ceci — هٰذا, ما, مَنْ, أَ",
+{n:1,p:1,t:"Le démonstratif هٰذا, les interrogatifs ما, مَنْ, أَ",
 s:"Ceci (هٰذا) et les premières questions",
 w:`هٰذا|ceci/ce/celui-ci/c'est
 ما|quoi/que/qu'est-ce que
@@ -75,7 +75,7 @@ q:[["« Celui-là est un imam »","ذٰلِكَ إِمامٌ.","هٰذا إِم�
 ["Différence entre هٰذا et ذٰلِكَ","هٰذا = proche, ذٰلِكَ = éloigné","هٰذا = masculin, ذٰلِكَ = féminin","هٰذا = singulier, ذٰلِكَ = pluriel","Aucune, ce sont des synonymes","Les deux sont masculins singuliers."],
 ["« Ceci est du sucre et cela est du lait »","هٰذا سُكَّرٌ وَذٰلِكَ لَبَنٌ.","ذٰلِكَ سُكَّرٌ وَهٰذا لَبَنٌ.","هٰذا لَبَنٌ وَذٰلِكَ سُكَّرٌ.","هٰذا سُكَّرٌ وَهٰذا لَبَنٌ.","Ceci = هٰذا (proche), cela = ذٰلِكَ."]]},
 
-{n:3,p:14,t:"L'article ال et la phrase nominale",
+{n:3,p:15,t:"L'article ال et la phrase nominale",
 s:"L'article ال et la phrase nominale",
 w:`مَكْسُورٌ|cassé
 مَفْتُوحٌ|ouvert
@@ -134,8 +134,8 @@ q:[["« La porte est ouverte »","البابُ مَفْتُوحٌ.","بابٌ م
 ["« Le garçon est assis »","الوَلَدُ جالِسٌ.","وَلَدٌ جالِسٌ.","الوَلَدُ جالِسُ.","جالِسٌ الوَلَدُ.","Le sujet vient en premier, défini."],
 ["Dans السُّكَّرُ حُلْوٌ, l'attribut (khabar) est…","حُلْوٌ","السُّكَّرُ","ال","il n'y en a pas","Le khabar est la partie indéfinie qui informe sur le sujet."]]},
 
-{n:4,p:21,t:"Prépositions et génitif",
-s:"Prépositions et génitif",
+{n:4,p:27,t:"Les prépositions, أَيْنَ, هُوَ / هِيَ",
+s:"Les prépositions et أَيْنَ",
 w:`في|dans/en/à
 عَلىٰ|sur
 أَيْنَ|où
@@ -186,7 +186,7 @@ q:[["« dans la maison »","في البَيْتِ","في البَيْتُ","في
 ["مِنْ devant ال devient…","مِنَ","مِنِ","مِنُ","مِنْ (inchangé)","مِنَ المَسْجِدِ."],
 ["« Elle est dans la cuisine »","هِيَ في المَطْبَخِ.","هُوَ في المَطْبَخِ.","هِيَ في المَطْبَخُ.","هِيَ عَلىٰ المَطْبَخِ.","هِيَ = elle ; في = dans."]]},
 
-{n:5,p:27,t:"L'annexion (iḍāfa)",
+{n:5,p:36,t:"L'annexion (iḍāfa), هُناكَ, يا",
 s:"L'annexion (iḍāfa)",
 w:`دَفْتَرٌ|cahier
 حَقِيبَةٌ|sac/cartable/valise
@@ -228,7 +228,7 @@ q:[["« La maison de l'enseignant »","بَيْتُ المُدَرِّسِ","ا�
 ["« Le sac est sous le bureau »","الحَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ تَحْتَ المَكْتَبُ.","حَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ عَلىٰ المَكْتَبِ.","تَحْتَ = sous, suivi du génitif."],
 ["« La clé de la voiture »","مِفْتاحُ السَّيّارَةِ","المِفْتاحُ السَّيّارَةِ","مِفْتاحٌ السَّيّارَةُ","مِفْتاحُ سَيّارَةٌ","Iḍāfa : مِفْتاحُ + السَّيّارَةِ."]]},
 
-{n:6,p:33,t:"Le féminin — هٰذِهِ",
+{n:6,p:45,t:"Le féminin — هٰذِهِ",
 s:"Le féminin (هٰذِهِ)",
 w:`هٰذِهِ|celle-ci/ceci (féminin)
 بِنْتٌ|fille
@@ -280,7 +280,7 @@ q:[["« C'est une voiture »","هٰذِهِ سَيّارَةٌ.","هٰذا سَ�
 ["Le féminin de مُدَرِّسٌ (enseignant)","مُدَرِّسَةٌ","مَدْرَسَةٌ","مُدَرِّسٌةٌ","مُدَرَّسَةٌ","Attention : مَدْرَسَةٌ = école !"],
 ["Pronom pour النّافِذَةُ","هِيَ","هُوَ","هٰذا","ما","نافِذَةٌ est féminin."]]},
 
-{n:7,p:39,t:"Cela (féminin) — تِلْكَ",
+{n:7,p:53,t:"Cela (féminin) — تِلْكَ",
 s:"Cela au féminin (تِلْكَ)",
 w:`تِلْكَ|celle-là/cela (féminin)
 مُمَرِّضَةٌ|infirmière
@@ -306,8 +306,8 @@ q:[["« Celle-là est une infirmière »","تِلْكَ مُمَرِّضَةٌ."
 ["Démonstratif pour un coq éloigné","ذٰلِكَ","تِلْكَ","هٰذِهِ","هٰذا","دِيكٌ est masculin."],
 ["« Est-ce une poule, là-bas ? »","أَتِلْكَ دَجاجَةٌ؟","أَذٰلِكَ دَجاجَةٌ؟","ما تِلْكَ دَجاجَةٌ؟","أَهٰذِهِ دَجاجَةٌ؟","أَ + تِلْكَ."]]},
 
-{n:8,p:42,t:"هٰذا الـ…, لِـ, أَمامَ / خَلْفَ",
-s:"« Cet homme », « à qui ? », devant / derrière",
+{n:8,p:57,t:"L'apposé, أَمامَ / خَلْفَ, لِـ",
+s:"« Cet homme », devant / derrière",
 w:`لِمَنْ|à qui
 لِـ|à/pour (appartenance)
 أَمامَ|devant
@@ -345,8 +345,8 @@ q:[["« Cet homme est médecin »","هٰذا الرَّجُلُ طَبِيبٌ."
 ["« La maison est derrière la mosquée »","البَيْتُ خَلْفَ المَسْجِدِ.","البَيْتُ أَمامَ المَسْجِدِ.","البَيْتُ خَلْفَ المَسْجِدُ.","بَيْتُ خَلْفَ المَسْجِدِ.","خَلْفَ = derrière + génitif."],
 ["« cette voiture » (sujet)","هٰذِهِ السَّيّارَةُ","هٰذِهِ سَيّارَةٌ","هٰذا السَّيّارَةُ","السَّيّارَةُ هٰذا","Féminin + défini."]]},
 
-{n:9,p:47,t:"L'adjectif épithète",
-s:"L'adjectif épithète",
+{n:9,p:64,t:"Le qualificatif (adjectif), الَّذِي",
+s:"L'adjectif et الَّذِي",
 w:`لُغَةٌ|langue
 العَرَبِيَّةُ|l'arabe (langue)
 الإِنْجِلِيزِيَّةُ|l'anglais (langue)
@@ -397,7 +397,7 @@ q:[["« le nouvel étudiant »","الطّالِبُ الجَدِيدُ","الط�
 ["« un étudiant paresseux »","طالِبٌ كَسْلانُ","طالِبٌ كَسْلانٌ","طالِبٌ الكَسْلانُ","كَسْلانُ طالِبٌ","كَسْلانُ n'a pas de tanwīn."],
 ["« l'homme qui est sorti » : quel relatif ?","الَّذِي","مَنْ","ما","هُوَ","الَّذِي après un nom masculin défini."]]},
 
-{n:10,p:54,t:"Les pronoms suffixes",
+{n:10,p:76,t:"Les pronoms suffixés, la négation ما",
 s:"Les pronoms suffixes (mon, ton, son)",
 w:`اسْمِي|mon nom
 اسْمُكَ|ton nom
@@ -440,8 +440,8 @@ q:[["« ton livre » (à un garçon)","كِتابُكَ","كِتابُكِ","ا�
 ["« Je n'ai pas de stylo »","ما عِنْدِي قَلَمٌ.","لا عِنْدِي قَلَمٌ.","عِنْدِي ما قَلَمٌ.","عِنْدِي لا قَلَمٌ.","Négation : ما عِنْدِي."],
 ["« ton frère » (à une fille)","أَخُوكِ","أَخُوكَ","أَخِيكِ","أَخُكِ","ـكِ = toi (féminin)."]]},
 
-{n:11,p:61,t:"Ma maison — فِيهِ / فِيها",
-s:"Ma maison, « il y a »",
+{n:11,p:86,t:"Le nom annexant le pronom (ـِي), أُحِبُّ",
+s:"Mon, ma (ـِي) et أُحِبُّ",
 w:`بَيْتِي|ma maison
 فِيهِ|il y a (dedans)/en lui
 فِيها|il y a (dedans)/en elle
@@ -466,8 +466,8 @@ q:[["« Il y a un jardin dans la maison »","في البَيْتِ حَدِيق�
 ["Dans le sac (حَقِيبَةٌ), « il y a mon livre »","فِيها كِتابِي.","فِيهِ كِتابِي.","عَلَيْها كِتابِي.","فِيها الكِتابِي.","حَقِيبَةٌ est féminin → فِيها."],
 ["« J'aime ma mère »","أُحِبُّ أُمِّي.","أُحِبُّ الأُمِّي.","أُحِبُّ أُمُّكَ.","أَنا أُمِّي أُحِبُّ.","أُمّ + ـِي = أُمِّي."]]},
 
-{n:12,p:63,t:"Le verbe au féminin, الَّتِي, la famille",
-s:"Verbe au féminin, la famille",
+{n:12,p:90,t:"La phrase verbale, الَّتِي, كَيْفَ",
+s:"Phrase verbale et الَّتِي",
 w:`كَيْفَ|comment
 كَيْفَ حالُكَ؟|comment vas-tu ?
 بِخَيْرٍ|bien/en bonne santé
@@ -507,8 +507,8 @@ q:[["« Fatima est sortie »","خَرَجَتْ فاطِمَةُ.","خَرَجَ
 ["« la jeune fille qui est avec toi »","الفَتاةُ الَّتِي مَعَكِ","الفَتاةُ الَّذِي مَعَكِ","فَتاةٌ الَّتِي مَعَكِ","الفَتاةُ مَعَكِ الَّتِي","الَّتِي pour un féminin défini."],
 ["« Comment vas-tu ? » (à un homme)","كَيْفَ حالُكَ؟","كَيْفَ حالُكِ؟","أَيْنَ حالُكَ؟","ما حالُكَ كَيْفَ؟","ـكَ pour un homme."]]},
 
-{n:13,p:68,t:"Le pluriel (personnes)",
-s:"Le pluriel des personnes",
+{n:13,p:97,t:"Le pluriel (régulier et brisé)",
+s:"Le pluriel",
 w:`هُمْ|ils/eux
 هُنَّ|elles
 هٰؤُلاءِ|ceux-ci/celles-ci (pluriel)
@@ -595,8 +595,8 @@ q:[["« Ils sont allés »","ذَهَبُوا","ذَهَبْنَ","ذَهَبَ�
 ["« les nouveaux étudiants »","الطُّلّابُ الجُدُدُ","الطُّلّابُ الجَدِيدُ","الطُّلّابُ جُدُدٌ","طُلّابٌ الجُدُدُ","L'adjectif d'un pluriel humain est aussi au pluriel."],
 ["« Ces hommes-là sont des ministres »","أُولٰئِكَ الرِّجالُ وُزَراءُ.","تِلْكَ الرِّجالُ وُزَراءُ.","ذٰلِكَ الرِّجالُ وُزَراءُ.","أُولٰئِكَ الرِّجالُ وَزِيرٌ.","Pluriel éloigné de personnes = أُولٰئِكَ."]]},
 
-{n:14,p:82,t:"نَحْنُ / أَنْتُمْ et leurs suffixes",
-s:"Nous et vous",
+{n:14,p:117,t:"Nous (نَحْنُ) et vous (أَنْتُمْ), la nisba, أَيُّ",
+s:"Nous, vous et la nisba",
 w:`نَحْنُ|nous
 أَنْتُمْ|vous (pluriel)
 كُلِّيَّةٌ|faculté
@@ -639,8 +639,8 @@ q:[["« notre maison »","بَيْتُنا","بَيْتُكُمْ","بَيْتُ
 ["« Nous sommes musulmans » (des hommes)","نَحْنُ مُسْلِمُونَ.","نَحْنُ مُسْلِمٌ.","أَنْتُمْ مُسْلِمُونَ.","نَحْنُ مُسْلِماتٌ.","Pluriel masculin : مُسْلِمُونَ."],
 ["Réponse à « السَّلامُ عَلَيْكُمْ »","وَعَلَيْكُمُ السَّلامُ","وَعَلَيْكُمْ سَلامٌ","السَّلامُ عَلَيْنا","أَهْلًا وَعَلَيْكُمْ","On répond وَعَلَيْكُمُ السَّلامُ."]]},
 
-{n:15,p:87,t:"Le féminin pluriel et le passé complet",
-s:"Le passé complet",
+{n:15,p:125,t:"Vous au féminin (أَنْتُنَّ), مَتىٰ, قَبْلَ",
+s:"Vous (féminin), quand ?",
 w:`أَنْتُنَّ|vous (féminin pluriel)
 قَبْلَ|avant/il y a
 بَعْدَ|après/dans
@@ -676,7 +676,7 @@ q:[["« Je suis allé »","ذَهَبْتُ","ذَهَبْتَ","ذَهَبَت�
 ["« il y a une semaine »","قَبْلَ أُسْبُوعٍ","بَعْدَ أُسْبُوعٍ","قَبْلَ الأُسْبُوعُ","في أُسْبُوعٍ","قَبْلَ = avant / il y a."],
 ["« votre mère » (à des femmes)","أُمُّكُنَّ","أُمُّكُمْ","أُمُّهُنَّ","أُمُّكِ","ـكُنَّ = votre (f pl)."]]},
 
-{n:16,p:92,t:"Le pluriel des non-humains",
+{n:16,p:132,t:"Le pluriel des êtres non doués de raison",
 s:"Le pluriel des choses",
 w:`جَبَلٌ|montagne
 بَحْرٌ|mer
@@ -725,8 +725,8 @@ q:[["« Ce sont des livres »","هٰذِهِ كُتُبٌ.","هٰؤُلاءِ ك
 ["« Ce sont des étudiants »","هٰؤُلاءِ طُلّابٌ.","هٰذِهِ طُلّابٌ.","تِلْكَ طُلّابٌ.","هٰذا طُلّابٌ.","Personnes → هٰؤُلاءِ."],
 ["« Les chiens sont sortis »","خَرَجَتِ الكِلابُ.","خَرَجُوا الكِلابُ.","خَرَجْنَ الكِلابُ.","خَرَجَتِ الكِلابَ.","Verbe au féminin singulier ; sujet au nominatif."]]},
 
-{n:17,p:96,t:"Non-humains : adjectifs et démonstratifs",
-s:"Pluriel des choses : adjectifs",
+{n:17,p:138,t:"Révisions de la leçon 16, schème فُعْلانٌ",
+s:"Révisions de la leçon 16",
 w:`شَرِكَةٌ|société/entreprise
 مُدِيرُ الشَّرِكَةِ|directeur de la société
 رَخِيصٌ|bon marché/pas cher
@@ -755,7 +755,7 @@ q:[["« des livres neufs »","كُتُبٌ جَدِيدَةٌ","كُتُبٌ ج�
 ["Lequel ne prend PAS de tanwīn ?","مَساجِدُ","بُيُوتٌ","كُتُبٌ","أَقْلامٌ","Schème مَفاعِلُ."],
 ["« Il y a beaucoup d'hôtels dans la rue »","في الشّارِعِ فَنادِقُ كَثِيرَةٌ.","في الشّارِعِ فَنادِقٌ كَثِيرَةٌ.","في الشّارِعُ فَنادِقُ كَثِيرَةٌ.","في الشّارِعِ فَنادِقُ كَثِيرُونَ.","فَنادِقُ sans tanwīn, adjectif féminin singulier."]]},
 
-{n:18,p:100,t:"Le duel et كَمْ",
+{n:18,p:142,t:"Le duel, كَمْ et le tamyīz",
 s:"Le duel et « combien ? »",
 w:`كَمْ|combien
 عِيدٌ|fête
@@ -813,7 +813,7 @@ q:[["« Combien de frères as-tu ? »","كَمْ أَخًا لَكَ؟","كَم�
 ["Après كَمْ, le nom est…","singulier, indéfini, à l'accusatif (ـًا)","pluriel au nominatif","au duel","singulier défini avec ال","كَمْ طالِبًا؟"],
 ["« Ces deux livres sont à moi »","هٰذانِ الكِتابانِ لِي.","هاتانِ الكِتابانِ لِي.","هٰذانِ الكِتابُ لِي.","هٰذانِ الكِتابَيْنِ لِي.","Sujet au nominatif → ـانِ."]]},
 
-{n:19,p:105,t:"Les nombres 3 à 10 (nom masculin)",
+{n:19,p:148,t:"Le numéral et le dénombré masculin, كُلٌّ",
 s:"Nombres 3 à 10 (masculin)",
 w:`ثَلاثَةٌ|trois
 أَرْبَعَةٌ|quatre
@@ -867,7 +867,7 @@ q:[["« trois étudiants »","ثَلاثَةُ طُلّابٍ","ثَلاثُ ط�
 ["Pourquoi dit-on خَمْسَةُ كُتُبٍ avec ة ?","Le singulier كِتابٌ est masculin (inversion)","Parce que كُتُبٌ est féminin","5 prend toujours ة","Parce que le nom est au génitif","On regarde le genre du singulier, et on inverse."],
 ["« Combien d'étudiants ? »","كَمْ طالِبًا؟","كَمْ طُلّابًا؟","كَمْ طالِبٌ؟","كَمْ الطُّلّابُ؟","كَمْ + singulier accusatif."]]},
 
-{n:20,p:109,t:"Les nombres 3 à 10 (nom féminin)",
+{n:20,p:153,t:"Le numéral et le dénombré féminin",
 s:"Nombres 3 à 10 (féminin)",
 w:`مَجَلَّةٌ|revue/magazine
 حَرْفٌ|lettre (de l'alphabet)
@@ -897,8 +897,8 @@ q:[["« trois sœurs »","ثَلاثُ أَخَواتٍ","ثَلاثَةُ أَ�
 ["« cinq frères et cinq sœurs »","خَمْسَةُ إِخْوَةٍ وَخَمْسُ أَخَواتٍ","خَمْسُ إِخْوَةٍ وَخَمْسَةُ أَخَواتٍ","خَمْسَةُ إِخْوَةٍ وَخَمْسَةُ أَخَواتٍ","خَمْسُ إِخْوَةٍ وَخَمْسُ أَخَواتٍ","Inversion du genre pour chacun."],
 ["« trois lettres » (حَرْفٌ, masculin)","ثَلاثَةُ حُرُوفٍ","ثَلاثُ حُرُوفٍ","ثَلاثَةُ حَرْفٍ","ثَلاثُ حَرْفٍ","حَرْفٌ est masculin → ثَلاثَةُ."]]},
 
-{n:21,p:114,t:"Lecture : mon école — لٰكِنَّ",
-s:"Lecture : mon école",
+{n:21,p:158,t:"Révision générale, la particule أَمْ",
+s:"Révision générale et أَمْ",
 w:`لٰكِنَّ|mais
 واسِعٌ|vaste/spacieux
 لَوْنٌ|couleur
@@ -927,8 +927,8 @@ q:[["« Mais leur religion est une »","وَلٰكِنَّ دِينَهُمْ و
 ["« Leurs langues sont différentes »","لُغاتُهُمْ مُخْتَلِفَةٌ.","لُغاتُهُمْ مُخْتَلِفُونَ.","لُغاتُهُمْ مُخْتَلِفٌ.","لُغاتِهِمْ مُخْتَلِفَةٌ.","Pluriel non-humain → féminin singulier."],
 ["ذاكَ est équivalent à…","ذٰلِكَ","هٰذا","تِلْكَ","هٰذِهِ","ذاكَ = ذٰلِكَ."]]},
 
-{n:22,p:117,t:"Les couleurs et les diptotes",
-s:"Les couleurs et les diptotes",
+{n:22,p:162,t:"Le verbe défectueux قالَ, l'interdit de tanwīn",
+s:"Le verbe قالَ et les diptotes",
 w:`أَحْمَرُ|rouge
 أَخْضَرُ|vert
 أَصْفَرُ|jaune
@@ -969,8 +969,8 @@ q:[["« une voiture rouge »","سَيّارَةٌ حَمْراءُ","سَيّا�
 ["Lequel n'est PAS diptote ?","بُيُوتٌ","مَساجِدُ","أَصْدِقاءُ","مَفاتِيحُ","بُيُوتٌ prend le tanwīn."],
 ["« J'ai beaucoup de mouchoirs »","عِنْدِي مَنادِيلُ كَثِيرَةٌ.","عِنْدِي مَنادِيلٌ كَثِيرَةٌ.","عِنْدِي مَنادِيلُ كَثِيرُونَ.","عِنْدِي مِنْدِيلٌ كَثِيرَةٌ.","مَنادِيلُ sans tanwīn + adjectif féminin singulier."]]},
 
-{n:23,p:120,t:"Les diptotes au génitif",
-s:"Les diptotes au génitif",
+{n:23,p:167,t:"L'interdit de tanwīn (suite), هاتِ",
+s:"Les diptotes (suite)",
 w:`هاتِ|donne(-moi)
 مَكَّةُ|La Mecque
 جُدَّةُ|Djeddah
