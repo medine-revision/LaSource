@@ -3,7 +3,7 @@
 Usage :  python3 tools/smoke_test.py            (teste ./index.html)
          python3 tools/smoke_test.py URL        (teste une autre adresse)
 
-Vérifie : aucune erreur JavaScript, 4 niveaux joués jusqu'au bout, historique,
+Vérifie : aucune erreur JavaScript, 4 niveaux joués jusqu'au bout, onglet « Mes erreurs » (avec explication),
 cours, fenêtre « Revoir la leçon », mode nuit, choix de page, 6 choix par QCM,
 aucune réponse qui déborde, et aucune question semblable dans les 40 dernières.
 Nécessite : pip install playwright + un Chrome/Chromium (CHROME=/chemin/vers/chrome).
@@ -57,15 +57,17 @@ async def main():
         rep = sum(1 for i, k in enumerate(seen) if k in seen[max(0, i - 40):i])
         if rep: problems.append(f'{rep} question(s) répétée(s) dans une fenêtre de 40')
         await pg.click('#tab-hist'); await pg.wait_for_timeout(200)
-        if await pg.evaluate("document.querySelectorAll('.hr').length") < 4: problems.append('Historique incomplet')
+        if await pg.evaluate("document.querySelectorAll('.errc').length") < 1: problems.append('Mes erreurs : liste vide')
+        await pg.click('details.ew > summary'); await pg.wait_for_timeout(150)
+        if not await pg.query_selector('details.ew[open] .why'): problems.append('Mes erreurs : explication absente')
         await pg.click('#tab-cours')
         if await pg.evaluate("document.querySelectorAll('details.les').length") != 23: problems.append('Cours : il ne montre pas 23 leçons')
         # prénom facultatif : ouvrir le lien discret, entrer un prénom, l'historique invité est repris
         await pg.click('#tab-train'); await pg.click('details.pf > summary')
         await pg.fill('#nm', 'Test'); await pg.click('#lf .btn'); await pg.wait_for_timeout(300)
         await pg.click('#tab-hist'); await pg.wait_for_timeout(200)
-        if await pg.evaluate("document.querySelectorAll('.hr').length") < 4: problems.append('Prénom : historique invité non repris')
-        await pg.click('#out'); await pg.wait_for_timeout(200)
+        if await pg.evaluate("document.querySelectorAll('.errc').length") < 1: problems.append('Prénom : erreurs invité non reprises')
+        await pg.click('#tab-train'); await pg.click('#out'); await pg.wait_for_timeout(200)
         await pg.click('#theme'); await pg.click('#tab-train')
         await pg.click('.seg[data-key=pick] button[data-v=page]')
         await pg.click('#pp'); await pg.click('#pok')

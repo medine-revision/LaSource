@@ -314,3 +314,12 @@ html{scroll-padding-top:12px}
 .opt.none.ok .ot,.opt.none.bad .ot{color:inherit}
 .seg.what{display:grid;grid-template-columns:1fr 1fr}
 .seg.what button:first-child{grid-column:1/-1}
+/* « Mes erreurs » */
+.errc{display:flex;flex-direction:column;gap:6px}
+.errh{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.errc .eq{font-size:17px;font-weight:600}
+.errc .ar{font-size:24px;line-height:2}
+.errc .ea .ar,.errc .ea>span:last-child{color:var(--ok);font-weight:600}
+.errc .eu>span:last-child{color:var(--bad)}
+details.ew summary{cursor:pointer;color:var(--accent);font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+details.ew .why{margin-top:4px}

@@ -1,4 +1,4 @@
-/* Onglets, écran d'accueil (carte Salam, profil, réglages, choix de page avec bouton Valider) et onglet Historique.
+/* Onglets, écran d'accueil (carte Salam, profil, réglages, choix de page avec bouton Valider) et onglet « Mes erreurs » (historyView).
    Fichier chargé dans l'ordre défini par index.html : voir CLAUDE.md. */
 /* ---------- onglets ---------- */
 let view='train';
@@ -92,17 +92,21 @@ function homeView(){
  $('#go').onclick=()=>start(P);
 }
 function historyView(){
- const P=CUR();const H=P.hist.slice().reverse();const st=P.stats;let r=0,w=0;Object.values(st).forEach(s=>{r+=s.r;w+=s.w});
- const avg=H.length?Math.round(H.slice(0,10).reduce((a,h)=>a+h.s/Math.max(1,h.n),0)/Math.min(10,H.length)*100):0;
- const hard=Object.entries(st).filter(([k,s])=>s.w>s.r).map(([k])=>ITEMS.find(i=>i.id===k)).filter(Boolean).slice(0,30);
- const fmt=t=>new Date(t).toLocaleDateString('fr-BE',{day:'2-digit',month:'2-digit'})+' '+new Date(t).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
- app.innerHTML=`<section class="card"><h2>${ME?'Résultats de '+esc(ME.name):'Tes résultats'}</h2>
- <div class="big"><div><b>${H.length}</b><span>séries</span></div><div><b>${avg}%</b><span>moyenne des 10 dernières</span></div><div><b>${r}</b><span>bonnes réponses</span></div><div><b>${w}</b><span>erreurs</span></div></div>
- ${H.length?`<div class="hist">${H.slice(0,40).map(h=>{const p=Math.round(h.s/Math.max(1,h.n)*100);return `<div class="hr"><span class="d">${fmt(h.t)}</span><span class="b"><i style="width:${p}%"></i></span><span class="p">${p}%</span><span class="m">${h.s}/${h.n} · leçons ${h.f}–${h.to} · ${MODE[h.m]||''} · ${DIFF[h.d]||''}</span></div>`}).join('')}</div>`:'<p class="muted">Aucune série terminée pour l\'instant.</p>'}
+ const M=MISTAKES();const fmt=t=>new Date(t).toLocaleDateString('fr-BE',{day:'2-digit',month:'2-digit'});
+ const its=M.map(e=>e.it||ITEMS.find(i=>i.id===e.id)).filter(Boolean);
+ const arTxt=(x,keep)=>esc(keep?x:showAr(x));
+ app.innerHTML=`<section class="card"><h2>Mes erreurs</h2>
+ ${M.length?`<p class="muted" style="margin-top:0">${M.length} question${M.length>1?'s':''} à retravailler. Quand tu réussis une question, elle sort de la liste.</p>
+ <div class="actions"><button class="btn" id="drill">Réviser mes erreurs</button></div>`:`<p class="muted" style="margin:0">Aucune erreur pour l'instant. Tes fautes apparaîtront ici, avec l'explication, pour que tu puisses les revoir.</p>`}
  </section>
- ${hard.length?`<section class="card"><h2>À retravailler</h2><p class="muted" style="margin-top:0">Ces éléments reviennent plus souvent dans tes séries.</p>${hard.map(i=>i.type==='g'?`<div class="err"><span class="muted">${fmtPrompt(i.q)}</span><span class="${/[a-zé]/i.test(i.ok)?'':'ar'}">${esc(showAr(i.ok))}</span></div>`:`<div class="err"><span class="ar">${esc(showAr(i.type==='f'?i.base+' ← '+i.form:i.ar))}</span><span class="muted">${esc(i.fr)}</span></div>`).join('')}<div class="actions"><button class="btn" id="drill">Réviser ces éléments</button></div></section>`:''}
- <section class="card"><button class="btn ghost" id="wipe">Effacer mon historique</button></section>`+profileCard();
- wireProfile();
- const dr=$('#drill');if(dr)dr.onclick=()=>{view='train';['train','hist','cours'].forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x==='train'));start(null,shuf(hard).slice(0,S.count))};
- const wp=$('#wipe');wp.onclick=()=>{if(wp.dataset.c){P.stats={};P.hist=[];persist();historyView()}else{wp.dataset.c=1;wp.textContent='Confirmer : tout effacer'}};
+ ${M.map((e,n)=>`<section class="card errc"><div class="errh"><span class="tag">${{w:'Mot',p:'Phrase',g:'Grammaire',f:'Forme'}[e.type]||''} · Leçon ${e.L}</span><span class="muted">${fmt(e.t)}</span></div>
+  <div class="muted">${esc(e.ask)}</div>
+  <div class="eq ${e.pAr?'ar':''}">${e.pAr?arTxt(e.prompt,e.keepHar):fmtPrompt(e.prompt)}</div>
+  ${e.user?`<div class="eu"><span class="muted">Ta réponse :</span> <span class="${e.oAr&&/[\u0600-\u06FF]/.test(e.user)?'ar':''}">${e.oAr?arTxt(e.user,e.keepHar):esc(e.user)}</span></div>`:''}
+  <div class="ea"><span class="muted">Bonne réponse :</span> <span class="${e.oAr?'ar':''}">${e.oAr?arTxt(e.ans,e.keepHar):esc(e.ans.split('/').join(' / '))}</span></div>
+  <details class="ew"><summary>Voir l'explication</summary>${(()=>{const it=e.it||ITEMS.find(i=>i.id===e.id);return it?whyHTML({it}):''})()}</details>
+ </section>`).join('')}
+ ${M.length?`<section class="card"><button class="btn ghost" id="wipe">Effacer la liste</button></section>`:''}`;
+ const dr=$('#drill');if(dr)dr.onclick=()=>{view='train';['train','hist','cours'].forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x==='train'));start(null,shuf(its).slice(0,S.count))};
+ const wp=$('#wipe');if(wp)wp.onclick=()=>{if(wp.dataset.c){LS.set(errLS(),[]);historyView()}else{wp.dataset.c=1;wp.textContent='Confirmer : tout effacer'}};
 }

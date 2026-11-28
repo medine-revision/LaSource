@@ -33,6 +33,7 @@ async function login(name){
  if(!p)p={name,key,stats:{},hist:[]};
  ME=p;LS.set('m1me',name);
  if(fresh&&Object.keys(GP.stats).length){ME.stats=Object.assign({},GP.stats);ME.hist=GP.hist.slice()}
+ if(fresh&&!LS.get('m1err:'+key,null))LS.set('m1err:'+key,LS.get('m1err:guest',[]));
  if(fresh)persist();
  render();
 }
@@ -43,4 +44,15 @@ async function loadNames(){
  let rem=[];if(DB){try{const s=await Promise.race([DB.collection('profiles').limit(200).get(),new Promise((_,r)=>setTimeout(()=>r('t'),10000))]);rem=s.docs.map(d=>String((d.data()||{}).name||'')).filter(Boolean)}catch(e){}}
  const seen=new Set();KNOWN=rem.concat(loc).filter(n=>{const k=keyOf(n);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.localeCompare(b,'fr'));
  if(view==='train'&&!Q.length)homeView();
+}
+/* ---------- « Mes erreurs » : toutes les fautes, gardées sur l'appareil (localStorage 'm1err:<profil>') ----------
+   Une entrée par question (clé errKey). Si on la réussit plus tard, elle disparaît de la liste. Max 300. */
+const errLS=()=>'m1err:'+CUR().key;
+const MISTAKES=()=>LS.get(errLS(),[]);
+const errKey=it=>it.gen?'G:'+it.q+'|'+it.ok:it.id;
+function logMistake(q,user,ok){
+ const k=errKey(q.it);let L=MISTAKES().filter(e=>e.k!==k);
+ if(!ok){const it=q.it;L.unshift({k,t:Date.now(),id:it.id,it:it.gen?it:null,L:it.L,type:it.type,ask:q.ask,prompt:q.prompt,pAr:!!q.pAr,ans:q.real||q.ans,oAr:!!q.oAr,keepHar:!!q.keepHar,user:user==null?'':String(user)});
+  L=L.slice(0,300)}
+ LS.set(errLS(),L);
 }

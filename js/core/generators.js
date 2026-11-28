@@ -61,6 +61,8 @@ function nouns(){
 }
 const agree=(a,f)=>f?a[1]:a[0];
 function mk(q,ok,bad,ex,L,g){const seen=new Set([ok]);const b=[];for(const x of bad){if(x&&!seen.has(x)){seen.add(x);b.push(x)}}if(b.length<3)return null;return{id:'G'+g,type:'g',gen:true,L,q,ok,bad:b.slice(0,5),ex}}
+/* « l'étudiant », « le/la coq » : article français avec élision devant voyelle ou h */
+const artFr=x=>{x=x.split('/')[0].trim();return /^[aeiouyhâàéèêîïôû]/i.test(x)?"l'"+x:'le/la '+x};
 const GENS=[
  {min:1,f(N){const n=pick(N);const far=S.to>=2&&Math.random()<.4&&(!n.f||S.to>=7);const D4=[['هٰذا',1,0,0],['هٰذِهِ',6,1,0],['ذٰلِكَ',2,0,1],['تِلْكَ',7,1,1]].filter(d=>d[1]<=S.to);
   const ok=D4.find(d=>d[2]===(n.f?1:0)&&d[3]===(far?1:0))[0]+' '+n.ar;
@@ -75,7 +77,7 @@ const GENS=[
  {min:4,f(N){const P=pick(PREPS);const C=N.filter(P[2]);if(!C.length)return null;const n=pick(C);const p=P[0]==='مِنْ'?'مِنَ':P[0];
   return mk(`« ${P[1]} + le/la ${n.fr} » (${n.ar})`,p+' '+defG(n.ar),shuf([p+' '+defN(n.ar),p+' '+def(n.ar)+'َ',p+' '+gen(n.ar),P[0]==='مِنْ'?'مِنْ '+defN(n.ar):p+' '+genI(n.ar)]),'Après une préposition : nom au génitif (ـِ).'+(P[0]==='مِنْ'?' مِنْ + ال → مِنَ.':''),n.L,'jar')}},
  {min:5,f(N){let A,B;for(let t=0;t<40&&!B;t++){A=pick(N);const NB=N.filter(x=>x.ar!==A.ar&&idafaOk(A,x));if(NB.length)B=pick(NB)}if(!B)return null;
-  return mk(`« ${A.fr} de ${B.fr} » (le/la… de…) — ${A.ar} + ${B.ar}`,nom(A.ar)+' '+defG(B.ar),shuf([defN(A.ar)+' '+defG(B.ar),A.ar+' '+defG(B.ar),nom(A.ar)+' '+defN(B.ar)]),'Iḍāfa : 1er nom sans ال ni tanwīn, 2e nom au génitif.',Math.max(A.L,B.L),'idafa')}},
+  return mk(`« ${artFr(A.fr)} de ${artFr(B.fr)} » — ${A.ar} + ${B.ar}`,nom(A.ar)+' '+defG(B.ar),shuf([defN(A.ar)+' '+defG(B.ar),A.ar+' '+defG(B.ar),nom(A.ar)+' '+defN(B.ar)]),'Iḍāfa : 1er nom sans ال ni tanwīn, 2e nom au génitif.',Math.max(A.L,B.L),'idafa')}},
  {min:10,f(N){const n=pick(N.filter(x=>!/[يى]ّ?$/.test(stem(x.ar))&&(catOf(x.ar)!=='skip'||x.ar==='اسْمٌ')));if(!n)return null;const av=SUF.filter(s=>s[2]<=S.to);const s=pick(av);const ok=withSuf(n.ar,s[0]);
   return mk(`« ${s[1]} ${n.fr} » (${n.ar})`,ok,shuf(shuf(av.filter(x=>x!==s)).slice(0,2).map(x=>withSuf(n.ar,x[0])).concat(['ال'+ok,tStem(n.ar)+'ٌ'+s[0]])),`Suffixe ـ${s[0]} ; pas de ال${stem(n.ar).endsWith('ة')?', et ة devient ت':''}.`,n.L,'suf')}},
  {min:13,f(){const v=pick(VERB.filter(x=>x[3]<=S.to));const av=PRON.filter(p=>p[2]<=S.to);const p=pick(av);const F=x=>v[0]+v[1]+x[3];

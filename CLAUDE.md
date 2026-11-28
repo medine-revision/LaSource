@@ -29,8 +29,10 @@
 11. **« Jusqu'où as-tu étudié ? »** : bouton **Par leçon / Page précise** (`S.pick`). Par leçon = deux boutons De/Jusqu'à (numéro + **titre court** `s`) qui ouvrent une **liste en fenêtre** avec les 23 leçons, leurs titres et leurs pages (`pickLesson`). Page précise = boutons −/+ et flèches **sans recharger**, application seulement via **Valider** (ou Entrée) ; la page est convertie en leçon (granularité = la leçon, voir §9).
 12. **Prénom facultatif et discret** : on révise directement sans rien taper (profil invité `GP`). Un petit lien en bas de l'accueil/historique « Plusieurs personnes sur cet appareil ? Ajouter mon prénom » sert seulement aux appareils partagés. Ne pas le remettre en avant.
 13. **« Que réviser ? »** en deux temps : `S.what` = Vocabulaire + grammaire / Vocabulaire / Grammaire ; si le vocabulaire est inclus, sous-choix `S.vsub` = Mots et phrases / Mots / Phrases. `syncMode()` en déduit `S.mode` (`mix`, `mix-words`, `mix-phrases`, `vocab`, `words`, `phrases`, `grammar`). « Sens de traduction » est caché en Grammaire seule.
-14. **Facile = 6 choix dont « Aucune de ces réponses »** (toujours en dernier, constante `NONE`). Environ 1 fois sur 15 (`rnd(15)===0`), la bonne réponse est retirée et « Aucune » est juste ; la correction affiche alors la vraie réponse (`q.real`). S'applique aussi aux QCM de grammaire en Facile/Mélangé (`addNone` dans build.js).
-15. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
+14. **Facile = 6 choix dont « Aucune de ces réponses »** (toujours en dernier, constante `NONE`). Environ 1 fois sur 15 (`rnd(15)===0`), la bonne réponse est retirée et « Aucune » est juste ; la correction affiche alors la vraie réponse (`q.real`). S'applique aux QCM du niveau Facile (`addNone` dans build.js).
+15. **La grammaire suit aussi le niveau** (`gramQ`) : Facile = 6 choix (+ Aucune) ; Moyen = tuiles de mots (plusieurs mots) ou tuiles « lettre + voyelle » (un mot), avec les mauvaises variantes comme pièges ; Difficile = écrire, et si une mauvaise réponse ne diffère que par les voyelles, il faut écrire les voyelles de fin (`gStrictPos`/`gCheck`, l'article ال compte). Réponse en français (rare) = choix multiple. Harakāt toujours visibles (`keepHar`, aussi dans les tuiles).
+16. **Onglet « Mes erreurs »** (remplace Historique, `historyView`) : chaque faute est gardée sur l'appareil (`m1err:<profil>`, max 300) avec question, réponse donnée, bonne réponse et explication (`whyHTML`) ; réussie plus tard → retirée ; bouton « Réviser mes erreurs ».
+17. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
 
 ## 3. Arborescence
 
@@ -62,7 +64,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
 - **Ordre obligatoire** : data → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
-- **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()` et `historyView()`.
+- **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()` et `historyView()` (onglet « Mes erreurs »).
 - **Rendu** : chaque vue reconstruit `#app.innerHTML` (template strings). Toujours passer les textes par `esc()` ; l'arabe affiché passe par `showAr()` (respecte la case voyelles) **sauf** dans le Cours/explications/grammaire (texte brut avec harakāt).
 - `fmtPrompt(texte)` entoure automatiquement les morceaux arabes d'un `<span class="ar">` (bon sens d'écriture + bonne police) dans un texte français.
 
@@ -87,7 +89,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | Mot `w` | QCM 6 (sens au hasard ou choisi) | FR→AR : lettres à remettre ; AR→FR : QCM 6 | écrire |
 | Phrase `p` | QCM 6 | tuiles de mots (+ pièges) | écrire (tolérance par similarité) |
 | Forme `f` (pluriel/duel/féminin) | QCM 6 | lettres | écrire |
-| Grammaire `g` | toujours QCM 6 (+ « Aucune » en Facile/Mélangé) (harakāt toujours visibles) | idem | idem |
+| Grammaire `g` | QCM 6 (+ « Aucune ») | tuiles de mots / lettres+voyelles | écrire (voyelles de fin si elles font la différence) |
 
 - **Pièges** : `distract()` (mots/phrases ressemblants, jamais de traduction qui se chevauche ni d'homographe), `fakeForms()` (faux pluriels/duels), `mutations()` (change la voyelle finale, ajoute/enlève ال), `fillOpts()` complète toujours à 5 mauvaises réponses.
 - **Vérification écrite** (`check`) : normalisation sans voyelles ; ال optionnel ; français sans accents/articles, alternatives séparées par `/` ; homographes acceptés si voyelles masquées ; « presque » (0.5) = compté faux mais bouton « J'avais juste ».
@@ -108,6 +110,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `m1p:<clé>` | profil `{name,key,stats,hist}` |
 | `m1p:guest` | profil invité (par défaut) `{name:'',key:'guest',stats,hist}` — `m1stats` = ancienne clé reprise au démarrage |
 | `m1recent:<clé>` | 40 dernières questions (`guest` pour invité) |
+| `m1err:<clé>` | « Mes erreurs » : `[{k,t,id,it?,L,type,ask,prompt,pAr,ans,oAr,keepHar,user}]` (copiées de `guest` à la 1re connexion avec prénom) |
 
 - Sur **claude.ai** (artefact), `claude.use('db')` donne une base partagée : document `profiles/<clé>`. Sur **GitHub Pages**, `DB = null` → tout reste sur l'appareil (c'est normal, le message l'indique).
 - `stats[id] = {r,w}` (bonnes/mauvaises) ; utilisé pour la liste « À retravailler ». Les questions générées ne sont pas comptées.
@@ -146,10 +149,10 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `core/utils.js` | `$` (querySelector), `app` (#app), `LS.get/set` (localStorage protégé par try/catch), `HAR` (regex harakāt), `stripH`, `nAr` (arabe normalisé : sans voyelles, أإآ→ا, ة→ه, ى→ي, sans ponctuation), `nFr` (français normalisé : minuscules, sans accents ni articles), `esc` (échappement HTML), `rnd`/`shuf`/`pick` (hasard crypto), `lev`/`sim` (similarité 0–1) |
 | `core/items.js` | `ITEMS` (id `w5-3` = leçon 5, ligne 3 ; préfixes `w` `p` `f` `g`), `KIND` (pl/du/fe → libellé) |
 | `core/generators.js` | morphologie : `stem` (retire tanwīn/voyelle finale), `tStem` (ة→ت), `nom`/`gen`/`genI`/`accI`, `def`/`defN`/`defG` (ajout de ال avec lettres solaires) ; listes `FEM`, `ADJ` [masc, fém, fr, leçon], `COL`, `NOTN` (exclus), `OWN`, `CAT`/`CATS`/`catOf`/`isOpen`, `ADJOK`/`adjFits`/`pairNA`, `ADJBASE`, `NUM_M`/`NUM_F`, `PRON`, `VERB`, `SUF`/`withSuf`, `nouns()`, `mk()` (valide une question générée), `GENS` (liste des générateurs `{min,f(N)}`), `genQ(n)` |
-| `core/state.js` | `S`, `syncMode()`, `save()`, `DB`, `dbState`, `ME`, `GP`, `CUR()`, `keyOf(nom)`, `STATS()`, `persist()` (local + DB), `login(nom)`, `logout()`, `KNOWN`/`loadNames()` |
+| `core/state.js` | `S`, `syncMode()`, `save()`, `MISTAKES()`/`logMistake(q,user,ok)`/`errKey`/`errLS`, `DB`, `dbState`, `ME`, `GP`, `CUR()`, `keyOf(nom)`, `STATS()`, `persist()` (local + DB), `login(nom)`, `logout()`, `KNOWN`/`loadNames()` |
 | `ui/theme-audio.js` | `theme`, `applyTheme()`, `showAr()`, `speak()`, `sayBtn()`, `loadVoices()` (ajoute/retire la classe `noar` sur body) |
 | `ui/home.js` | `view`, `tab(v)`, `render()`, `inRange(item)`, `HAS_W/HAS_P/HAS_G`, `withGram()`, `pool()` (items filtrés par leçons + mode), `lessonOpts`, `seg()` (boutons de choix), `DIFF`, `MODE`, `lessonBtn(id,n)`, `pickLesson('from'|'to')`, `profileCard()` (lien discret / ligne « Profil : … · changer »), `wireProfile()`, `heroCard()`, `homeView()`, `historyView()` |
-| `quiz/build.js` | `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()`, `NONE`/`addNone(q)`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
+| `quiz/build.js` | `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()`, `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
 | `quiz/dnd.js` | `dnd(q)` → `{get(),clear()}` (pointer events, tap = ajouter/retirer) |
 | `quiz/session.js` | `Q`,`qi`,`score`,`errs`,`answered`,`nAns`,`streak`, `RECENT_N`, `recKey`, `simKey`, `draw(pool,n)`, `markSeen(it)`, `start(P,liste?)`, `rec(it,ok)`, `fitOpts()`, `show()`, `fmtPrompt(txt)`, `done(q,res,saisie)`, `next()`, `finish()` |
@@ -210,6 +213,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v13 | Accueil : bouton Par leçon / Page précise |
 | v14 | Titres courts des leçons sous les menus, « Mélangé » en premier |
 | v15 | Choix de leçon par liste avec tous les titres visibles avant de choisir |
+| v17 | Grammaire en Moyen (tuiles) et Difficile (écrire, voyelles de fin) ; onglet « Mes erreurs » avec explications |
 | v16 | « Que réviser ? » : Vocabulaire / Grammaire / les deux, puis Mots / Phrases ; Facile : « Aucune de ces réponses » (piège ≈ 1/15) |
 
 Ajouter une ligne ici à chaque évolution importante.

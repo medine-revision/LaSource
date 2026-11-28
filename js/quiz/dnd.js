@@ -2,7 +2,7 @@
    Fichier chargé dans l'ordre défini par index.html : voir CLAUDE.md. */
 /* ---------- glisser-déposer ---------- */
 function dnd(q,onChange){
- const dst=$('#dst'),src=$('#src');let chosen=[];const cls=q.oAr?'ar':'';const lab=t=>q.oAr?(t.t==='␣'?'␣':showAr(t.t)):t.t;
+ const dst=$('#dst'),src=$('#src');let chosen=[];const cls=q.oAr?'ar':'';const lab=t=>q.oAr?(t.t==='␣'?'␣':q.keepHar?t.t:showAr(t.t)):t.t;
  const draw=()=>{src.innerHTML=q.toks.filter(t=>!chosen.includes(t)).map(t=>`<button type="button" class="t ${cls}" data-i="${t.i}">${esc(lab(t))}</button>`).join('');
   dst.innerHTML=chosen.map(t=>`<button type="button" class="t ${cls}" data-i="${t.i}">${esc(lab(t))}</button>`).join('')||`<span class="muted">Glisse ou touche les ${q.kind==='letters'?'lettres':'mots'} dans l'ordre</span>`;onChange&&onChange(chosen)};
  draw();
