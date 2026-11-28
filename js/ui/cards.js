@@ -8,29 +8,35 @@ let FC=null;/* paquet en cours : {deck, i, known, again, flipped, axis, angle} *
 
 /* Paquet de cartes pour les leçons S.from…S.to. Chaque carte : {L, kind:'w'|'p'|'g', front, back, frontAr, backAr, extra} */
 /* Niveaux des cartes (S.fcLvl) :
-   facile = phrases courtes (≤ 5 mots) + exemples des règles, voyelles visibles ;
-   moyen  = toutes les phrases + exemples des règles + questions de grammaire générées (en arabe, français en petit) ;
-   difficile = phrases longues SANS voyelles côté arabe (voyelles montrées au dos), pluriels brisés à trouver,
-               exemples des règles sans voyelles, grammaire générée 100 % arabe. */
+   facile    = phrases courtes (≤ 5 mots) + exemples des règles, AVEC voyelles ;
+   moyen     = SANS voyelles côté arabe (voyelles au dos) : toutes les phrases, règles, grammaire générée (français en petit) ;
+   difficile = sans voyelles + contenu compliqué : phrases longues (≥ 6 mots), MOTS DIFFICILES (longs, hamza, shadda,
+               leçons avancées), pluriels brisés / duels / féminins, grammaire générée 100 % arabe. */
 const wc=t=>t.trim().split(/\s+/).length;
+/* « Difficulté » d'un mot : longueur, hamza, shadda, leçon avancée */
+const wordScore=w=>{const l=stripH(w.ar).replace(/[^\u0621-\u064A]/g,'').length;return (l>=6?2:l>=5?1:0)+(/[ءأإؤئآ]/.test(w.ar)?1:0)+(/\u0651/.test(w.ar)?1:0)+(w.L>=13?1:0)};
 function fcDeck(){
- const side=S.fcSide||'ar',what=S.fcWhat||'all',lv=S.fcLvl||'easy',hard=lv==='hard',out=[];
- const AR=t=>hard?stripH(t):t;/* Difficile : arabe sans voyelles sur le devant */
+ const side=S.fcSide||'ar',what=S.fcWhat||'all',lv=S.fcLvl||'easy',hard=lv==='hard',bare=lv!=='easy',out=[];
+ const AR=t=>bare?stripH(t):t;/* Moyen / Difficile : arabe sans voyelles sur le devant (voyelles au dos) */
+ const card=(it,kind)=>{const fr=it.fr.split('/').join(' / ');
+  return side==='ar'?{L:it.L,kind,front:AR(it.ar),frontAr:true,back:fr,backAr:false,full:bare?it.ar:''}:{L:it.L,kind,front:fr,frontAr:false,back:it.ar,backAr:true}};
  if(what==='all'||what==='p'){let P=ITEMS.filter(it=>inRange(it)&&it.type==='p');
   if(lv==='easy'){const sh=P.filter(it=>wc(it.ar)<=5);if(sh.length>=5)P=sh}
-  if(hard){const lg=P.filter(it=>wc(it.ar)>=4);if(lg.length>=5)P=lg}
-  for(const it of P){const fr=it.fr.split('/').join(' / ');
-   out.push(side==='ar'?{L:it.L,kind:'p',front:AR(it.ar),frontAr:true,back:fr,backAr:false,full:hard?it.ar:''}:{L:it.L,kind:'p',front:fr,frontAr:false,back:it.ar,backAr:true})}}
+  if(hard){const lg=P.filter(it=>wc(it.ar)>=6);P=lg.length>=8?lg:P.filter(it=>wc(it.ar)>=4)}
+  for(const it of P)out.push(card(it,'p'))}
  if(what==='all'||what==='g'){
   for(const L of D){if(L.n<S.from||L.n>S.to)continue;
-   for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:AR(a),frontAr:true,back:t,backAr:false,rule:d,tr:f,full:hard?a:''})}
+   for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:AR(a),frontAr:true,back:t,backAr:false,rule:d,tr:f,full:bare?a:''})}
   if(lv!=='easy')for(const g of genQ(hard?25:15))if(g.qa)out.push({L:g.L,kind:'q',front:g.qa,frontAr:true,sub:hard?'':g.q,back:g.ok,backAr:true,exa:g.exa,exfr:hard?'':g.ex});
  }
- if(hard&&what==='all')for(const f of ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&inRange(i)&&!/(ونَ|اتٌ)$/.test(i.form)))
-  out.push({L:f.L,kind:'f',front:AR(f.base),frontAr:true,back:f.form,backAr:true,tr:f.fr});
+ if(hard&&what==='all'){
+  for(const w of ITEMS.filter(i=>i.type==='w'&&inRange(i)&&!/\s/.test(i.ar.trim())&&wordScore(i)>=2))out.push(card(w,'w'));
+  for(const f of ITEMS.filter(i=>i.type==='f'&&inRange(i)&&!(i.kind==='pl'&&/(ونَ|اتٌ)$/.test(i.form))))
+   out.push({L:f.L,kind:'f',fk:f.kind,front:AR(f.base),frontAr:true,back:f.form,backAr:true,tr:f.fr});
+ }
  return shuf(out);
 }
-const FC_KIND={p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Quelle règle ?'],q:['أَكْمِلْ','Grammaire'],f:['ما الْجَمْعُ ؟','Le pluriel ?']};
+const FC_KIND={p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Quelle règle ?'],q:['أَكْمِلْ','Grammaire'],f:['الصِّيغَةُ ؟','Forme ?'],w:['كَلِمَةٌ صَعْبَةٌ','Mot difficile']};
 
 function cardsView(){
  if(FC&&FC.deck.length)return fcShow();
@@ -40,8 +46,8 @@ function cardsView(){
  <p class="hint" style="margin-top:0">Une carte, une question. Touche la carte pour la retourner et voir la réponse.</p>
  <div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div><div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>
  ${lbl('Côté visible','وَجْهُ الْبِطاقَةِ')}${seg('fcSide',[['ar',bi('الْعَرَبِيَّةُ','Arabe d\'abord')],['fr',bi('الْفَرَنْسِيَّةُ','Français d\'abord')]],'bis')}
- ${lbl('Difficulté','الْمُسْتَوىٰ')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · + grammaire')],['hard',bi('صَعْبٌ','Difficile · sans voyelles')]],'diff bis')}
- <p class="hint">${{easy:'Phrases courtes et exemples des règles, avec les voyelles.',medium:'Toutes les phrases, les règles et des questions de grammaire en arabe.',hard:'Phrases longues sans voyelles, pluriels brisés à trouver, grammaire 100 % arabe. Les voyelles sont au dos.'}[S.fcLvl||'easy']}</p>
+ ${lbl('Difficulté','الْمُسْتَوىٰ')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · sans voyelles')],['hard',bi('صَعْبٌ','Difficile · mots compliqués')]],'diff bis')}
+ <p class="hint">${{easy:'Phrases courtes et exemples des règles, avec les voyelles.',medium:'Sans voyelles (elles sont au dos) : toutes les phrases, les règles et de la grammaire en arabe.',hard:'Sans voyelles + mots compliqués : longues phrases, mots difficiles, pluriels / duels / féminins à trouver, grammaire 100 % arabe.'}[S.fcLvl||'easy']}</p>
  ${lbl('Quelles cartes ?','أَيُّ بِطاقاتٍ ؟')}${seg('fcWhat',[['all',bi('الْكُلُّ','Tout')],['p',bi('الْجُمَلُ','Phrases à traduire')],['g',bi('الْقَواعِدُ','Règles de grammaire')]],'bis what')}
  <p class="hint">${S.fcWhat==='g'?'Règles : une phrase en arabe, retrouve la règle de grammaire qu\'elle montre.':S.fcWhat==='p'?'Phrases : traduis la phrase dans ta tête, puis retourne la carte.':'Phrases à traduire et règles de grammaire mélangées.'}</p>
  <div class="counts"><span class="pill">${n} carte${n>1?'s':''}</span></div>
@@ -57,6 +63,8 @@ function fcFace(c,back){
  const lvl={easy:'Facile',medium:'Moyen',hard:'Difficile'}[S.fcLvl||'easy'];
  const top=`<div class="fc-top"><span>${back?'Réponse':kf} · L.${c.L} · ${lvl}</span><span class="ar" lang="ar">${back?'الْجَوابُ':ka}</span></div>`;
  const main=`<div class="fc-main ${ar?'ar':''}" ${ar?'dir="rtl" lang="ar"':''}>${esc(txt)}</div>`;
+ const FK={pl:['الْجَمْعُ ؟','le pluriel'],du:['الْمُثَنّى ؟','le duel'],fe:['الْمُؤَنَّثُ ؟','le féminin']};
+ if(!back&&c.kind==='f'){const k=FK[c.fk]||FK.pl;return top+main+`<div class="fc-ask ar" dir="rtl" lang="ar">${k[0]}</div><div class="fc-tr">Trouve ${k[1]}</div>`}
  const full=back&&c.full?`<div class="fc-full ar" dir="rtl" lang="ar">${esc(c.full)}</div>`:'';
  if(back&&c.kind==='g')return top+`<div class="fc-main fc-rule">${fmtPrompt(txt)}</div>${full}<div class="fc-tr">« ${esc(c.tr)} »</div><div class="fc-ex">${c.rule}</div>`;
  if(back&&c.kind==='q')return top+main+(c.exa?`<div class="fc-exar ar" dir="rtl" lang="ar">${esc(c.exa)}</div>`:'')+(c.exfr?`<div class="fc-tr">${fmtPrompt(c.exfr)}</div>`:'');

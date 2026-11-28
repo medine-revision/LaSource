@@ -431,3 +431,6 @@ body.noaudio [data-say]{cursor:auto}
 .fc-front.fc-kf{background:linear-gradient(140deg,#1c4a7a 0%,#2f7fc1 50%,#7ccaf0 100%)}
 .fc-full{font-size:24px;line-height:2;color:#fff;opacity:.95}
 .fc-exar{font-size:19px;line-height:1.9;color:#fff}
+
+.fc-front.fc-kw{background:linear-gradient(140deg,#4a2a7a 0%,#6b3fb8 50%,#a07af0 100%)}
+.fc-ask{font-size:22px;line-height:1.8;color:#fff;background:rgba(255,255,255,.16);padding:2px 14px;border-radius:999px}
