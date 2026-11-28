@@ -68,7 +68,7 @@ function homeView(){
  ${lbl('Que réviser ?','ماذا تُراجِعُ ؟')}${seg('what',[['all',bi('الْمُفْرَداتُ وَالْقَواعِدُ','Vocabulaire + grammaire')],['vocab',bi('الْمُفْرَداتُ','Vocabulaire')],['gram',bi('الْقَواعِدُ','Grammaire')]],'what bis')}
  ${S.what!=='gram'?`${lbl('Dans le vocabulaire :','فِي الْمُفْرَداتِ :','sublbl')}${seg('vsub',[['both',bi('الْكَلِماتُ وَالْجُمَلُ','Mots et phrases')],['words',bi('الْكَلِماتُ','Mots')],['phrases',bi('الْجُمَلُ','Phrases')]],'sub bis')}
  ${S.diff==='easy'?`${lbl('Sens de traduction','اتِّجاهُ التَّرْجَمَةِ')}${seg('dir',[['both',bi('الاِتِّجاهانِ','Les deux')],['ar-fr',bi('مِنَ الْعَرَبِيَّةِ','Arabe → Français')],['fr-ar',bi('إِلَى الْعَرَبِيَّةِ','Français → Arabe')]],'bis')}`:''}`:''}
- ${lbl('Nombre de questions','عَدَدُ الأَسْئِلَةِ')}${seg('count',[[10,'10'],[20,'20'],[40,'40'],[80,'80'],[999,bi('الْكُلُّ','Tout')]],'bis')}
+ ${lbl('Nombre de questions','عَدَدُ الأَسْئِلَةِ')}${seg('count',[[10,'10'],[20,'20'],[40,'40'],[999,bi('الْكُلُّ','Tout')]],'bis')}
  <label class="sw"><input type="checkbox" id="har" ${S.har?'checked':''}> <span>Afficher les voyelles (<span class="ar" lang="ar">الْحَرَكاتُ</span>) — décoche pour plus de difficulté</span></label>
  <div class="counts"><span class="pill">${c.w} mots</span><span class="pill">${c.p} phrases</span><span class="pill">${c.g+genN} questions de grammaire${genN?' (dont '+genN+' générées à chaque série)':''}</span>${c.f?`<span class="pill">${c.f} pluriels / formes</span>`:''}</div>
  <button class="go" id="go" ${P.length||genN?'':'disabled'}><span class="ar" lang="ar">اِبْدَأْ</span> · Commencer</button>

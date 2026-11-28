@@ -241,5 +241,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v19 | Refactorisation : `openPanel` (fenêtres), `TABS`/`trainOn` (onglets), `pageEnd`/`lessonOfPage` dans toc.js, onglet erreurs dans `js/ui/errors.js`, code mort retiré (`MODE`, `DIFF`) ; README et docs à jour |
 | v20 | « Mélangé » supprimé ; Moyen plus arabe (consignes arabes, phrases à trous) ; **Difficile 100 % arabe** ; explications arabe d'abord + français dessous |
 | v21 | Accueil bilingue arabe + français (titres, boutons, onglets, carte Salam, Commencer) |
+| v22 | Nombre de questions : 10 / 20 / 40 / Tout (80 retiré, ancien réglage → 40) |
 
 Ajouter une ligne ici à chaque évolution importante.
