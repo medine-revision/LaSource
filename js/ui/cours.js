@@ -13,14 +13,11 @@ function lessonBody(L,openGram){
   ${fo.length?`<div class="sub">Pluriels, duels et féminins</div><table class="v">${fo.map(w=>`<tr><td>${esc(w.fr)} <span class="muted">(${KIND[w.kind].toLowerCase()})</span></td><td class="ar" data-say="${esc(stripH(w.form))}">${esc((w.base))} ← ${esc((w.form))}</td></tr>`).join('')}</table>`:''}</div></details>
   ${ph.length?`<details class="sec"><summary>3. Phrases d'exemple <small>${ph.length} phrases</small><span class="c">${CH}</span></summary><div class="in"><table class="v">${ph.map(w=>`<tr><td>${esc(w.fr)}</td><td class="ar" data-say="${esc(stripH(w.ar))}">${esc((w.ar))}</td></tr>`).join('')}</table></div></details>`:''}`;
 }
-/* Page du livre (version française, js/data/toc.js) → leçon qui la contient, avec ses pages de début et de fin. */
 /* Lien vers le livre (PDF) hébergé par La Source, accès réservé aux élèves (ex. Google Drive partagé).
    Vide = bouton caché. Page PDF = page imprimée + BOOK_OFFSET (à ajuster selon le PDF de la version française). */
 const BOOK_URL='';
 const BOOK_OFFSET=0;
 const bookLink=L=>BOOK_URL?`<a class="btn ghost bookbtn" href="${esc(BOOK_URL+(/drive\.google|docs\.google/.test(BOOK_URL)?'':'#page='+(L.p+BOOK_OFFSET)))}" target="_blank" rel="noopener">Ouvrir le livre (pages ${L.p}–${pageEnd(L)})</a>`:'';
-const pageEnd=L=>L.pe||((D.find(x=>x.n===L.n+1)||{p:BOOK.max+1}).p-1);
-const lessonOfPage=p=>{let L=D[0];D.forEach(x=>{if(x.p<=p)L=x});return L};
 function cours(){
  const startP=S.cpage||'';
  app.innerHTML=`<section class="card gopage"><h2>Aller à une page du livre</h2>
@@ -45,15 +42,10 @@ function cours(){
  $('#cpm').onclick=()=>bump(-1);$('#cpp').onclick=()=>bump(1);$('#cpok').onclick=go;
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?1:-1)}});
 }
+/* Fenêtre « Revoir la leçon » (depuis une explication ou « Mes erreurs ») : leçon complète, grammaire ouverte. */
 function openSheet(n){
  const L=D.find(x=>x.n===n);if(!L)return;
- const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
- sh.innerHTML=`<div class="panel"><div class="ph"><span class="num">${L.n}</span><div style="flex:1"><b>${fmtPrompt(L.t)}</b><div class="muted">Leçon ${L.n} · pages ${L.p}–${pageEnd(L)}</div></div><button class="iconbtn x" type="button" aria-label="Fermer">✕</button></div><div class="pb">${lessonBody(L,true)}</div></div>`;
- document.body.appendChild(sh);document.body.style.overflow='hidden';
- const close=()=>{sh.classList.add('out');document.body.style.overflow='';setTimeout(()=>sh.remove(),200);document.removeEventListener('keydown',k)};
- const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
- sh.onclick=e=>{if(e.target===sh||e.target.closest('.x'))close()};
- sh.querySelector('.x').focus();
+ openPanel(`<span class="num">${L.n}</span><div style="flex:1"><b>${fmtPrompt(L.t)}</b><div class="muted">Leçon ${L.n} · pages ${L.p}–${pageEnd(L)}</div></div>`,lessonBody(L,true));
 }
 
 /* ---------- explications ---------- */

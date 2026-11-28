@@ -27,11 +27,11 @@
 9. **Design** : couleurs de La Source (bleu nuit `#17223a`, bleu `#4fa6ee`), dégradés doux. **Pas de motifs/symboles** (étoiles, vagues : refusés par l'utilisateur). Mode jour **bien contrasté** + mode nuit.
 10. **Pages = VERSION FRANÇAISE** du livre (celle utilisée par La Source ; table des matières envoyée par l'utilisateur). Tout vient de `js/data/toc.js` : `BOOK` (pages 1 à 171) et `TOC[n] = [début, fin, [[point du sommaire, page]…]]`, appliqué à `D` (`L.p`, `L.pe`, `L.toc`). Le Cours affiche « Dans le livre » (sommaire de la leçon avec pages). Les titres `t`/`s` suivent la table des matières française. Les anciennes pages enregistrées (version arabe) sont effacées une fois (`S.ed='fr'`).
 11. **« Jusqu'où as-tu étudié ? »** : bouton **Par leçon / Page précise** (`S.pick`). Par leçon = deux boutons De/Jusqu'à (numéro + **titre court** `s`) qui ouvrent une **liste en fenêtre** avec les 23 leçons, leurs titres et leurs pages (`pickLesson`). Page précise = boutons −/+ et flèches **sans recharger**, application seulement via **Valider** (ou Entrée) ; la page est convertie en leçon (granularité = la leçon, voir §9).
-12. **Prénom facultatif et discret** : on révise directement sans rien taper (profil invité `GP`). Un petit lien en bas de l'accueil/historique « Plusieurs personnes sur cet appareil ? Ajouter mon prénom » sert seulement aux appareils partagés. Ne pas le remettre en avant.
+12. **Prénom facultatif et discret** : on révise directement sans rien taper (profil invité `GP`). Un petit lien en bas de l'accueil « Plusieurs personnes sur cet appareil ? Ajouter mon prénom » sert seulement aux appareils partagés. Ne pas le remettre en avant.
 13. **« Que réviser ? »** en deux temps : `S.what` = Vocabulaire + grammaire / Vocabulaire / Grammaire ; si le vocabulaire est inclus, sous-choix `S.vsub` = Mots et phrases / Mots / Phrases. `syncMode()` en déduit `S.mode` (`mix`, `mix-words`, `mix-phrases`, `vocab`, `words`, `phrases`, `grammar`). « Sens de traduction » est caché en Grammaire seule.
 14. **Facile = 6 choix dont « Aucune de ces réponses »** (toujours en dernier, constante `NONE`). Environ 1 fois sur 15 (`rnd(15)===0`), la bonne réponse est retirée et « Aucune » est juste ; la correction affiche alors la vraie réponse (`q.real`). S'applique aux QCM du niveau Facile (`addNone` dans build.js).
 15. **La grammaire suit aussi le niveau** (`gramQ`) : Facile = 6 choix (+ Aucune) ; Moyen = tuiles de mots (plusieurs mots) ou tuiles « lettre + voyelle » (un mot), avec les mauvaises variantes comme pièges ; Difficile = écrire, et si une mauvaise réponse ne diffère que par les voyelles, il faut écrire les voyelles de fin (`gStrictPos`/`gCheck`, l'article ال compte). Réponse en français (rare) = choix multiple. Harakāt toujours visibles (`keepHar`, aussi dans les tuiles).
-16. **Onglet « Mes erreurs »** (remplace Historique, `historyView`) : chaque faute est gardée sur l'appareil (`m1err:<profil>`, max 300) avec question, réponse donnée, bonne réponse et explication (`whyHTML`) ; réussie plus tard → retirée ; bouton « Réviser mes erreurs ».
+16. **Onglet « Mes erreurs »** (remplace l'ancien Historique ; `errorsView` dans `js/ui/errors.js`) : chaque faute est gardée sur l'appareil (`m1err:<profil>`, max 300) avec question, réponse donnée, bonne réponse et explication (`whyHTML`) ; réussie plus tard → retirée ; bouton « Réviser mes erreurs ».
 17. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
 
 ## 3. Arborescence
@@ -42,17 +42,18 @@ css/style.css           Tout le style (variables de couleurs light-dark en haut)
 js/data/lessons.js      CONTENU : const D = [ …23 leçons… ]      → voir docs/CONTENU.md
 js/data/toc.js          CONTENU : pages et sommaire de la version française (BOOK, TOC)
 js/data/summaries.js    CONTENU : const SUM = { 1:"…|…", … }      (résumés du Cours)
-js/core/utils.js        $, LS (localStorage sûr), nAr/nFr (normalisation), rnd/shuf/pick, lev/sim, esc
+js/core/utils.js        $, LS (localStorage sûr), nAr/nFr (normalisation), rnd/shuf/pick, lev/sim, esc, isArOnly, openPanel (fenêtres)
 js/core/items.js        D → ITEMS (liste plate de toutes les questions), KIND
 js/core/generators.js   Générateur de questions de grammaire (GENS, genQ) + catégories de noms
-js/core/state.js        Réglages S, profils ME, stats, historique, base claude.ai (DB)
+js/core/state.js        Réglages S, profils (GP invité / ME prénom), « Mes erreurs » (logMistake), base claude.ai (DB)
 js/ui/theme-audio.js    Mode nuit, synthèse vocale (speak), boutons « Écouter »
-js/ui/home.js           Onglets, accueil (carte Salam, profil, réglages, page+Valider), Historique
+js/ui/home.js           Onglets (TABS, tab, trainOn), accueil (carte Salam, Jusqu'où, Que réviser, Difficulté…), liste des leçons
 js/quiz/build.js        Construction d'une question (QCM/tuiles/écriture), pièges, check()
 js/quiz/keyboard.js     Clavier arabe à l'écran + clavier PC → arabe
 js/quiz/dnd.js          Glisser-déposer des tuiles
 js/quiz/session.js      Tirage (draw), affichage (show), correction (done), résultat (finish), fitOpts
-js/ui/cours.js          Onglet Cours, fenêtre « Revoir la leçon », explications « Pourquoi ? »
+js/ui/cours.js          Onglet Cours (« Dans le livre », résumé, grammaire, vocabulaire), « Revoir la leçon », « Pourquoi ? »
+js/ui/errors.js         Onglet « Mes erreurs » (errorsView)
 js/main.js              APP_VERSION + démarrage
 tools/check_data.mjs    Vérifie le contenu (format, doublons, résumés manquants)
 tools/smoke_test.py     Test navigateur complet (4 niveaux, 160 questions, pas d'erreur)
@@ -64,24 +65,26 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 ## 4. Architecture JavaScript (important)
 
 - **Pas de framework, pas de build, pas de modules ES.** Des **scripts classiques** chargés **dans l'ordre** de `index.html`. Les `const`/`let`/`function` de premier niveau sont **partagés entre fichiers** (portée globale du document).
-- **Ordre obligatoire** : data (lessons → toc → summaries) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
-- **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()` et `historyView()` (onglet « Mes erreurs »).
+- **Ordre obligatoire** : data (lessons → toc → summaries) → utils → items → generators → state → theme-audio → home → build → keyboard → dnd → session → cours → errors → main. Un fichier peut **appeler** une fonction d'un fichier chargé après lui **uniquement à l'exécution** (clic, etc.), jamais au chargement.
+- **Noms interdits pour des fonctions globales** : `history`, `home`, `open`, `close`, `print`, `stop`, `find`, `name`, `status`… (collision avec `window`). C'est pour ça que les vues s'appellent `homeView()`, `errorsView()` et `cours()`.
+- **Onglets** : `TABS = {train, err, cours}` (home.js) ↔ boutons `#tab-train`, `#tab-err`, `#tab-cours` dans index.html. `tab(v)` change d'onglet et redessine ; `trainOn(liste)` lance une série sur une liste précise (ex. « Réviser mes erreurs »). Pour ajouter un onglet : un bouton `#tab-x` + une entrée dans `TABS`.
+- **Fenêtres** (liste des leçons, Revoir la leçon) : toujours via `openPanel(entête, contenu, onClick)` (utils.js) — fermeture ✕ / Échap / clic à côté déjà gérée.
 - **Rendu** : chaque vue reconstruit `#app.innerHTML` (template strings). Toujours passer les textes par `esc()` ; l'arabe affiché passe par `showAr()` (respecte la case voyelles) **sauf** dans le Cours/explications/grammaire (texte brut avec harakāt).
 - `fmtPrompt(texte)` entoure automatiquement les morceaux arabes d'un `<span class="ar">` (bon sens d'écriture + bonne police) dans un texte français.
 
 ### Variables globales principales
 | Nom | Fichier | Rôle |
 |---|---|---|
-| `D`, `SUM` | data | contenu brut |
+| `D`, `SUM`, `BOOK`, `TOC` | data | contenu brut ; `TOC` complète `D` (`p`, `pe`, `toc`) |
 | `ITEMS` | items.js | toutes les questions : `{id,type,L,…}` — type `w` mot, `p` phrase, `f` forme, `g` grammaire |
-| `S` | state.js | réglages : `pick` (`lesson`/`page`), `from,to,mode,dir,diff,count,har,kb,pckb,page,cpage` (`cpage` = dernière page cherchée dans le Cours) |
+| `S` | state.js | réglages : `pick` (`lesson`/`page`), `from,to`, `what,vsub` → `mode` (via `syncMode`), `dir,diff,count,har,kb,pckb`, `page` (page choisie à l'accueil), `cpage` (dernière page cherchée dans le Cours), `ed` (`'fr'` = pages de la version française) |
 | `ME` / `GP` / `CUR()` | state.js | profil avec prénom (`null` si aucun) / profil invité / profil utilisé (`ME||GP`) |
 | `DB` | state.js | base claude.ai (`null` sur GitHub Pages) |
 | `Q, qi, score, errs, streak` | session.js | série en cours |
-| `view` | home.js | onglet actif : `train` / `hist` / `cours` |
+| `view`, `TABS` | home.js | onglet actif : `train` / `err` / `cours` |
 
 ### Cycle d'une série
-`homeView()` → clic **Commencer** → `start(pool())` → `draw()` (tirage) → `build(item)` pour chaque question → `show()` → réponse → `done(q,res,user)` (feedback + « Pourquoi ? » si erreur) → `next()` → `finish()` (anneau de score, historique, « Refaire mes erreurs »).
+`homeView()` → clic **Commencer** → `start(pool())` → `draw()` (tirage) → `build(item)` pour chaque question → `show()` → réponse → `done(q,res,user)` (feedback + « Pourquoi ? » si erreur) → `next()` → `finish()` (anneau de score, « À revoir », « Refaire mes erreurs »). À chaque réponse, `logMistake()` ajoute la faute à « Mes erreurs » ou l'en retire si elle est réussie.
 
 ## 5. Les types de questions
 
@@ -108,13 +111,14 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | `m1set` | réglages `S` |
 | `m1theme` | `light` / `dark` / absent (= système) |
 | `m1me` | dernier prénom utilisé |
-| `m1p:<clé>` | profil `{name,key,stats,hist}` |
+| `m1p:<clé>` | profil `{name,key,stats,hist}` — `stats`/`hist` sont encore enregistrés (et envoyés à la base claude.ai) mais **plus affichés** depuis « Mes erreurs » ; gardés pour un futur suivi professeur |
 | `m1p:guest` | profil invité (par défaut) `{name:'',key:'guest',stats,hist}` — `m1stats` = ancienne clé reprise au démarrage |
 | `m1recent:<clé>` | 40 dernières questions (`guest` pour invité) |
 | `m1err:<clé>` | « Mes erreurs » : `[{k,t,id,it?,L,type,ask,prompt,pAr,ans,oAr,keepHar,user}]` (copiées de `guest` à la 1re connexion avec prénom) |
 
 - Sur **claude.ai** (artefact), `claude.use('db')` donne une base partagée : document `profiles/<clé>`. Sur **GitHub Pages**, `DB = null` → tout reste sur l'appareil (c'est normal, le message l'indique).
-- `stats[id] = {r,w}` (bonnes/mauvaises) ; utilisé pour la liste « À retravailler ». Les questions générées ne sont pas comptées.
+- `stats[id] = {r,w}` (bonnes/mauvaises par question fixe, pas les générées) et `hist` (séries) : non affichés aujourd'hui.
+- « Mes erreurs » (`m1err:<clé>`) reste **uniquement sur l'appareil** (pas dans la base claude.ai).
 
 ## 8. Procédure de modification → mise en ligne
 
@@ -146,18 +150,19 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 | Fichier | Contient |
 |---|---|
-| `core/utils.js` | `$` (querySelector), `app` (#app), `LS.get/set` (localStorage protégé par try/catch), `HAR` (regex harakāt), `stripH`, `nAr` (arabe normalisé : sans voyelles, أإآ→ا, ة→ه, ى→ي, sans ponctuation), `nFr` (français normalisé : minuscules, sans accents ni articles), `esc` (échappement HTML), `rnd`/`shuf`/`pick` (hasard crypto), `lev`/`sim` (similarité 0–1) |
+| `core/utils.js` | `$` (querySelector), `app` (#app), `LS.get/set` (localStorage protégé par try/catch), `HAR` (regex harakāt), `stripH`, `nAr` (arabe normalisé : sans voyelles, أإآ→ا, ة→ه, ى→ي, sans ponctuation), `nFr` (français normalisé : minuscules, sans accents ni articles), `esc` (échappement HTML), `rnd`/`shuf`/`pick` (hasard crypto), `lev`/`sim` (similarité 0–1), `isArOnly(txt)`, `openPanel(entête,contenu,onClick)` → `{sh,close}` |
 | `core/items.js` | `ITEMS` (id `w5-3` = leçon 5, ligne 3 ; préfixes `w` `p` `f` `g`), `KIND` (pl/du/fe → libellé) |
 | `core/generators.js` | morphologie : `stem` (retire tanwīn/voyelle finale), `tStem` (ة→ت), `nom`/`gen`/`genI`/`accI`, `def`/`defN`/`defG` (ajout de ال avec lettres solaires) ; listes `FEM`, `ADJ` [masc, fém, fr, leçon], `COL`, `NOTN` (exclus), `OWN`, `CAT`/`CATS`/`catOf`/`isOpen`, `ADJOK`/`adjFits`/`pairNA`, `ADJBASE`, `NUM_M`/`NUM_F`, `PRON`, `VERB`, `SUF`/`withSuf`, `nouns()`, `mk()` (valide une question générée), `GENS` (liste des générateurs `{min,f(N)}`), `genQ(n)` |
-| `core/state.js` | `S`, `syncMode()`, `save()`, `MISTAKES()`/`logMistake(q,user,ok)`/`errKey`/`errLS`, `DB`, `dbState`, `ME`, `GP`, `CUR()`, `keyOf(nom)`, `STATS()`, `persist()` (local + DB), `login(nom)`, `logout()`, `KNOWN`/`loadNames()` |
+| `core/state.js` | `S`, `syncMode()`, `save()`, `DB`, `dbState`, `ME`, `GP`, `CUR()`, `keyOf(nom)`, `STATS()`, `persist()` (local + DB), `login(nom)`, `logout()`, `KNOWN`/`loadNames()` (prénoms connus), `errLS()`/`MISTAKES()`/`errKey(it)`/`logMistake(q,saisie,juste)` (« Mes erreurs ») |
 | `ui/theme-audio.js` | `theme`, `applyTheme()`, `showAr()`, `speak()`, `sayBtn()`, `loadVoices()` (ajoute/retire la classe `noar` sur body) |
-| `ui/home.js` | `view`, `tab(v)`, `render()`, `inRange(item)`, `HAS_W/HAS_P/HAS_G`, `withGram()`, `pool()` (items filtrés par leçons + mode), `lessonOpts`, `seg()` (boutons de choix), `DIFF`, `MODE`, `lessonBtn(id,n)`, `pickLesson('from'|'to')`, `profileCard()` (lien discret / ligne « Profil : … · changer »), `wireProfile()`, `heroCard()`, `homeView()`, `historyView()` |
-| `quiz/build.js` | `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()`, `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
+| `ui/home.js` | `view`, `TABS`, `selectTab(v)`, `tab(v)`, `render()`, `trainOn(liste)`, `inRange(item)`, `HAS_W/HAS_P/HAS_G`, `withGram()`, `pool()` (items filtrés par leçons + « Que réviser ? »), `lessonBtn(id,n)`, `pickLesson('from'|'to')` (fenêtre liste des leçons), `seg(clé,options,classe)` (boutons de choix), `profileCard()` (lien discret / « Profil : … · changer »), `wireProfile()`, `heroCard()` (carte Salam), `homeView()` |
+| `ui/errors.js` | `errorsView()` (onglet « Mes erreurs » : cartes question / ta réponse / bonne réponse / « Voir l'explication », boutons « Réviser mes erreurs » et « Effacer la liste ») |
+| `quiz/build.js` | `dirPick`, `frSet`, `distract(it,champ,n)`, `fakeForms(it)`, `letterToks(ans)`, `SWAP`/`PART`/`mutations(ok)`, `fillOpts(ok,bad,n,pool)`, `levelFor()` (Mélangé → niveau au hasard), `NONE`/`addNone(q)`, `gramQ`/`gStrictPos`/`gCheck`/`gNorm`/`clusters`, `build(it)` (= `buildQ` + « Aucune ») → objet question `{it,kind,ask,prompt,pAr,ans,target,oAr,opts,toks,six,keepHar,lv,ex}`, `check(q,saisie)` → 1 / 0.5 / 0 |
 | `quiz/keyboard.js` | `KB_ROWS`, `KB_EXTRA`, `HARK`, `CODE`/`SCODE` (code physique → lettre arabe, Maj = voyelles), `isTouch`, `insert`, `backspace`, `kbHTML()`, `wireKb(inp,submit)` |
 | `quiz/dnd.js` | `dnd(q)` → `{get(),clear()}` (pointer events, tap = ajouter/retirer) |
 | `quiz/session.js` | `Q`,`qi`,`score`,`errs`,`answered`,`nAns`,`streak`, `RECENT_N`, `recKey`, `simKey`, `draw(pool,n)`, `markSeen(it)`, `start(P,liste?)`, `rec(it,ok)`, `fitOpts()`, `show()`, `fmtPrompt(txt)`, `done(q,res,saisie)`, `next()`, `finish()` |
-| `data/toc.js` | `BOOK {min,max,ed}`, `TOC` (pages FR + sommaire par leçon) |
-| `ui/cours.js` | `CH` (chevron SVG), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)`, `lessonBody(L,grammaireOuverte)`, `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, avec la grammaire dépliée), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `whyHTML(q)` |
+| `data/toc.js` | `BOOK {min,max,ed}`, `TOC` (pages FR + sommaire par leçon), `pageEnd(L)` (= `L.pe`), `lessonOfPage(p)` (leçon qui contient la page) |
+| `ui/cours.js` | `CH` (chevron SVG), `BOOK_URL`/`BOOK_OFFSET`/`bookLink(L)` (bouton livre caché tant que vide), `lessonBody(L,grammaireOuverte)` (« Dans le livre » + résumé + grammaire + vocabulaire + phrases), `cours()` (encadré « Aller à une page du livre » : −/+/Voir → ouvre la leçon qui contient la page, « Dans le livre » et grammaire dépliés), `openSheet(n)`, `gloss()`/`GLOSS`, `SUFX`, `glossWord(mot)` (mot à mot), `whyHTML(q)` |
 | `main.js` | `APP_VERSION`, démarrage (connexion DB, profil mémorisé `m1me`) |
 
 ## 12. Recettes (comment faire…)
@@ -166,7 +171,13 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 **Ajouter un générateur de grammaire** → dans `GENS` (generators.js) : `{min:LEÇON, f(N){ … return mk(question, bonne, [mauvaises…], explication, leçon, 'code') }}`. Retourner `null` si impossible. ≥ 3 mauvaises réponses (complétées à 5 par `fillOpts`). Tester avec un `window.__gen=(to,n)=>{S.to=to;S.from=1;return genQ(n)}` temporaire dans une copie de test.
 
-**Ajouter un réglage** → valeur par défaut dans `S` (state.js), bouton via `seg('cle',[[valeur,'Libellé'],…])` dans `homeView()`, le clic est déjà géré (`.seg` → `S[k]=…; save(); homeView()`).
+**Corriger une page du livre** → `js/data/toc.js` (`TOC[n] = [début, fin, sommaire]`). Rien d'autre à changer.
+
+**Ajouter un onglet** → bouton `<button role="tab" id="tab-x">` dans index.html, vue `xView()` dans un fichier `js/ui/x.js` (ajouté à index.html avant main.js), entrée `x:()=>xView()` dans `TABS` (home.js).
+
+**Ajouter une fenêtre** → `openPanel(entête, contenu, (e,close)=>{…})` (utils.js).
+
+**Ajouter un réglage** → valeur par défaut dans `S` (state.js), bouton via `seg('cle',[[valeur,'Libellé'],…])` dans `homeView()`, le clic est déjà géré (`.seg` → `S[k]=…; syncMode(); save(); homeView()`).
 
 **Ajouter un type de question** → `build()` (définir `kind`), rendu dans `show()`, correction dans `done()`/`check()`, libellé de niveau dans `show()` (`lvl`) et ligne du tableau §5.
 
@@ -217,5 +228,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v16 | « Que réviser ? » : Vocabulaire / Grammaire / les deux, puis Mots / Phrases ; Facile : « Aucune de ces réponses » (piège ≈ 1/15) |
 | v17 | Grammaire en Moyen (tuiles) et Difficile (écrire, voyelles de fin) ; onglet « Mes erreurs » avec explications |
 | v18 | Pages et titres de la **version française** (table des matières), sommaire « Dans le livre » dans le Cours |
+| v19 | Refactorisation : `openPanel` (fenêtres), `TABS`/`trainOn` (onglets), `pageEnd`/`lessonOfPage` dans toc.js, onglet erreurs dans `js/ui/errors.js`, code mort retiré (`MODE`, `DIFF`) ; README et docs à jour |
 
 Ajouter une ligne ici à chaque évolution importante.

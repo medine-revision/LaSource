@@ -84,15 +84,14 @@ function gCheck(q,user){
  return 1;
 }
 function gramQ(it,lv){
- const isA=x=>/[\u0600-\u06FF]/.test(x)&&!/[a-zé]/i.test(x);
- if(lv==='easy'||!isA(it.ok))return null;
+ if(lv==='easy'||!isArOnly(it.ok))return null;
  const base={it,ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.q,pAr:false,ans:gNorm(it.ok),target:'ar',oAr:true,keepHar:true,ex:it.ex,exact:true};
  const ok=gWords(it.ok);
  if(lv==='medium'){
-  if(ok.length>1){const own=new Set(ok),extra=[];for(const b of shuf(it.bad.filter(isA)))for(const w of gWords(b))if(!own.has(w)){own.add(w);extra.push(w)}
+  if(ok.length>1){const own=new Set(ok),extra=[];for(const b of shuf(it.bad.filter(isArOnly)))for(const w of gWords(b))if(!own.has(w)){own.add(w);extra.push(w)}
    return {...base,kind:'build',lv:'Moyen',ask:base.ask+' · remets les mots dans l\'ordre',toks:shuf(ok.concat(extra.slice(0,4)).map((t,i)=>({t,i})))}}
   const cl=clusters(ok[0]);const own=new Set(cl),extra=[];
-  for(const b of it.bad.filter(isA))for(const c of clusters(gWords(b)[0]||''))if(!own.has(c)){own.add(c);extra.push(c)}
+  for(const b of it.bad.filter(isArOnly))for(const c of clusters(gWords(b)[0]||''))if(!own.has(c)){own.add(c);extra.push(c)}
   return {...base,kind:'letters',lv:'Moyen',ask:base.ask+' · forme le mot',toks:shuf(cl.concat(shuf(extra).slice(0,4)).map((t,i)=>({t,i})))};
  }
  const strict=gStrictPos(it);const need=Object.keys(strict).length;
@@ -101,8 +100,7 @@ function gramQ(it,lv){
 function buildQ(it){
  if(it.type==='g'){const lvG=levelFor();const gq=gramQ(it,lvG);if(gq)return gq;const oAr=/[؀-ۿ]/.test(it.ok)&&!/[a-zé]/i.test(it.ok);
   const near=ITEMS.filter(o=>o.type==='g'&&!o.gen&&o.id!==it.id&&o.L<=Math.max(S.to,it.L)).sort((a,b)=>Math.abs(a.L-it.L)-Math.abs(b.L-it.L));
-  const isA=x=>/[\u0600-\u06FF]/.test(x)&&!/[a-zé]/i.test(x);
-  const pool=near.flatMap(o=>[o.ok,...o.bad]).filter(x=>oAr?isA(x)&&x.split(' ').length===it.ok.split(' ').length:!isA(x)).slice(0,30);
+   const pool=near.flatMap(o=>[o.ok,...o.bad]).filter(x=>oAr?isArOnly(x)&&x.split(' ').length===it.ok.split(' ').length:!isArOnly(x)).slice(0,30);
   const opts=shuf([it.ok,...fillOpts(it.ok,it.bad,5,pool)]);
   return{it,kind:'qcm',ask:it.gen?'Grammaire (générée)':'Grammaire',prompt:it.q,pAr:false,ans:it.ok,opts,six:opts.every(o=>o.length<26),oAr,keepHar:true,ex:it.ex,lv:lvG==='easy'?'Facile · 6 choix':'Choix multiple'}}
  const lv=levelFor();

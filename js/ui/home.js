@@ -1,10 +1,15 @@
-/* Onglets, écran d'accueil (carte Salam, profil, réglages, choix de page avec bouton Valider) et onglet « Mes erreurs » (historyView).
+/* Onglets, écran d'accueil (carte Salam, profil, réglages, choix de page avec bouton Valider) (homeView). L'onglet « Mes erreurs » est dans js/ui/errors.js.
    Fichier chargé dans l'ordre défini par index.html : voir CLAUDE.md. */
 /* ---------- onglets ---------- */
+/* view = onglet actif. Chaque onglet a un bouton #tab-<nom> dans index.html et une vue (fonction qui remplit #app). */
 let view='train';
-function tab(v){view=v;window.scrollTo(0,0);['train','hist','cours'].forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x===v));Q=[];render()}
-function render(){view==='train'?homeView():view==='hist'?historyView():cours()}
-$('#tab-train').onclick=()=>tab('train');$('#tab-hist').onclick=()=>tab('hist');$('#tab-cours').onclick=()=>tab('cours');
+const TABS={train:()=>homeView(),err:()=>errorsView(),cours:()=>cours()};
+function selectTab(v){view=v;Object.keys(TABS).forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x===v))}
+function tab(v){selectTab(v);window.scrollTo(0,0);Q=[];render()}
+function render(){TABS[view]()}
+Object.keys(TABS).forEach(v=>$('#tab-'+v).onclick=()=>tab(v));
+/* Lance une série sur une liste précise (ex. « Réviser mes erreurs ») en revenant sur l'onglet S'entraîner. */
+function trainOn(list){selectTab('train');start(null,list)}
 
 const inRange=it=>it.L>=S.from&&it.L<=S.to;
 const HAS_W=['mix','words','vocab','mix-words'],HAS_P=['mix','phrases','vocab','mix-phrases'],HAS_G=['mix','grammar','mix-words','mix-phrases'];
@@ -12,23 +17,16 @@ const withGram=()=>HAS_G.includes(S.mode);
 function pool(){const m=S.mode;return ITEMS.filter(it=>inRange(it)&&(it.type==='w'?HAS_W.includes(m):it.type==='p'?HAS_P.includes(m):HAS_G.includes(m)))}
 /* Choix de leçon : un bouton qui montre numéro + titre court, et une liste en fenêtre avec TOUS les titres visibles. */
 const lessonBtn=(id,n)=>{const L=D.find(x=>x.n===n);return `<button type="button" class="lpick" id="${id}" aria-haspopup="dialog"><span class="num">${n}</span><span class="lt"><b>Leçon ${n}</b><small>${fmtPrompt(L.s)}</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`};
+/* Liste des 23 leçons en fenêtre, pour « De la leçon » / « Jusqu'à la leçon » (titres courts + pages visibles avant de choisir). */
 function pickLesson(which){
  const cur=which==='from'?S.from:S.to;
- const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
- sh.innerHTML=`<div class="panel"><div class="ph"><div style="flex:1"><b>${which==='from'?'De la leçon':'Jusqu\'à la leçon'}</b><div class="muted">Touche une leçon pour la choisir</div></div><button class="iconbtn x" type="button" aria-label="Fermer">✕</button></div>
- <div class="pb"><div class="llist">${D.map(L=>`<button type="button" class="lrow${L.n===cur?' on':''}" data-pick="${L.n}"><span class="num">${L.n}</span><span class="lt"><b>${fmtPrompt(L.s)}</b><small>Pages ${L.p}–${pageEnd(L)}</small></span></button>`).join('')}</div></div></div>`;
- document.body.appendChild(sh);document.body.style.overflow='hidden';
- const close=()=>{sh.classList.add('out');document.body.style.overflow='';setTimeout(()=>sh.remove(),200);document.removeEventListener('keydown',k)};
- const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
- sh.onclick=e=>{const b=e.target.closest('[data-pick]');
-  if(b){const n=+b.dataset.pick;if(which==='from'){S.from=n;if(S.to<n)S.to=n}else{S.to=n;if(S.from>n)S.from=n}S.page=null;save();close();homeView();return}
-  if(e.target===sh||e.target.closest('.x'))close()};
+ const {sh}=openPanel(`<div style="flex:1"><b>${which==='from'?'De la leçon':'Jusqu\'à la leçon'}</b><div class="muted">Touche une leçon pour la choisir</div></div>`,
+  `<div class="llist">${D.map(L=>`<button type="button" class="lrow${L.n===cur?' on':''}" data-pick="${L.n}"><span class="num">${L.n}</span><span class="lt"><b>${fmtPrompt(L.s)}</b><small>Pages ${L.p}–${pageEnd(L)}</small></span></button>`).join('')}</div>`,
+  (e,close)=>{const b=e.target.closest('[data-pick]');if(!b)return;const n=+b.dataset.pick;
+   if(which==='from'){S.from=n;if(S.to<n)S.to=n}else{S.to=n;if(S.from>n)S.from=n}S.page=null;save();close();homeView()});
  const on=sh.querySelector('.lrow.on');if(on)on.scrollIntoView({block:'center'});
- sh.querySelector('.x').focus();
 }
 const seg=(key,opts,cls='')=>`<div class="seg ${cls}" data-key="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(S[key])===String(v)}">${l}</button>`).join('')}</div>`;
-const DIFF={mix:'Mélangé',easy:'Facile',medium:'Moyen',hard:'Difficile'};
-const MODE={mix:'Vocabulaire + grammaire',vocab:'Vocabulaire',words:'Mots',phrases:'Phrases',grammar:'Grammaire','mix-words':'Mots + grammaire','mix-phrases':'Phrases + grammaire'};
 
 /* Prénom FACULTATIF et discret : utile seulement si plusieurs personnes partagent l'appareil. */
 function profileCard(){
@@ -76,12 +74,11 @@ function homeView(){
  $('#from').onclick=()=>pickLesson('from');
  $('#to').onclick=()=>pickLesson('to');
  }else{
- const lesOf=p=>{let n=1;D.forEach(L=>{if(L.p<=p)n=L.n});return n};
  const pg=$('#page'),ok=$('#pok'),prev=$('#pgprev');
  const preview=()=>{const v=+pg.value;const valid=v>=BOOK.min&&v<=BOOK.max;ok.disabled=!valid||v===S.page;
-  prev.textContent=valid?(v===S.page?`Page ${v} → jusqu'à la leçon ${S.to}`:`Page ${v} → leçon ${lesOf(v)} · appuie sur Valider`):(pg.value?`Page entre ${BOOK.min} et ${BOOK.max}`:'Choisis une page puis appuie sur Valider.')};
+  prev.textContent=valid?(v===S.page?`Page ${v} → jusqu'à la leçon ${S.to}`:`Page ${v} → leçon ${lessonOfPage(v).n} · appuie sur Valider`):(pg.value?`Page entre ${BOOK.min} et ${BOOK.max}`:'Choisis une page puis appuie sur Valider.')};
  const bump=d=>{const base=+pg.value||S.page||D.find(L=>L.n===S.to).p;pg.value=Math.max(BOOK.min,Math.min(BOOK.max,base+d));preview()};
- const apply=()=>{const v=+pg.value;if(!(v>=BOOK.min&&v<=BOOK.max))return;S.page=v;S.to=lesOf(v);S.from=1;save();homeView()};
+ const apply=()=>{const v=+pg.value;if(!(v>=BOOK.min&&v<=BOOK.max))return;S.page=v;S.to=lessonOfPage(v).n;S.from=1;save();homeView()};
  pg.addEventListener('input',preview);
  pg.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?1:-1)}else if(e.key==='Enter'){e.preventDefault();apply()}});
  $('#pm').onclick=()=>bump(-1);$('#pp').onclick=()=>bump(1);ok.onclick=apply;
@@ -89,23 +86,4 @@ function homeView(){
  app.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.key;S[k]=k==='count'?+b.dataset.v:b.dataset.v;syncMode();save();homeView()});
  $('#har').onchange=e=>{S.har=e.target.checked;save()};
  $('#go').onclick=()=>start(P);
-}
-function historyView(){
- const M=MISTAKES();const fmt=t=>new Date(t).toLocaleDateString('fr-BE',{day:'2-digit',month:'2-digit'});
- const its=M.map(e=>e.it||ITEMS.find(i=>i.id===e.id)).filter(Boolean);
- const arTxt=(x,keep)=>esc(keep?x:showAr(x));
- app.innerHTML=`<section class="card"><h2>Mes erreurs</h2>
- ${M.length?`<p class="muted" style="margin-top:0">${M.length} question${M.length>1?'s':''} à retravailler. Quand tu réussis une question, elle sort de la liste.</p>
- <div class="actions"><button class="btn" id="drill">Réviser mes erreurs</button></div>`:`<p class="muted" style="margin:0">Aucune erreur pour l'instant. Tes fautes apparaîtront ici, avec l'explication, pour que tu puisses les revoir.</p>`}
- </section>
- ${M.map((e,n)=>`<section class="card errc"><div class="errh"><span class="tag">${{w:'Mot',p:'Phrase',g:'Grammaire',f:'Forme'}[e.type]||''} · Leçon ${e.L}</span><span class="muted">${fmt(e.t)}</span></div>
-  <div class="muted">${esc(e.ask)}</div>
-  <div class="eq ${e.pAr?'ar':''}">${e.pAr?arTxt(e.prompt,e.keepHar):fmtPrompt(e.prompt)}</div>
-  ${e.user?`<div class="eu"><span class="muted">Ta réponse :</span> <span class="${e.oAr&&/[\u0600-\u06FF]/.test(e.user)?'ar':''}">${e.oAr?arTxt(e.user,e.keepHar):esc(e.user)}</span></div>`:''}
-  <div class="ea"><span class="muted">Bonne réponse :</span> <span class="${e.oAr?'ar':''}">${e.oAr?arTxt(e.ans,e.keepHar):esc(e.ans.split('/').join(' / '))}</span></div>
-  <details class="ew"><summary>Voir l'explication</summary>${(()=>{const it=e.it||ITEMS.find(i=>i.id===e.id);return it?whyHTML({it}):''})()}</details>
- </section>`).join('')}
- ${M.length?`<section class="card"><button class="btn ghost" id="wipe">Effacer la liste</button></section>`:''}`;
- const dr=$('#drill');if(dr)dr.onclick=()=>{view='train';['train','hist','cours'].forEach(x=>$('#tab-'+x).setAttribute('aria-selected',x==='train'));start(null,shuf(its).slice(0,S.count))};
- const wp=$('#wipe');if(wp)wp.onclick=()=>{if(wp.dataset.c){LS.set(errLS(),[]);historyView()}else{wp.dataset.c=1;wp.textContent='Confirmer : tout effacer'}};
 }

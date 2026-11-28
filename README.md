@@ -5,30 +5,39 @@ Site gratuit de révision du **Tome 1 de Médine** (vocabulaire + grammaire, fra
 👉 **https://medine-revision.github.io/LaSource/**
 
 ## Ce que fait le site
-- On choisit **jusqu'à quelle leçon** (ou quelle page du livre, version française) on a étudié : rien d'après n'apparaît.
-- **3 niveaux** : Facile (6 choix), Moyen (glisser-déposer), Difficile (écrire) — ou Mélangé.
-- Mots et phrases, dans les deux sens ; questions de grammaire (fixes + générées).
-- Tirage **100 % aléatoire**, sans répéter une question semblable aux 40 dernières.
-- Explication à chaque erreur (mot à mot, règle, lien vers la leçon).
-- **Cours** : résumé, grammaire, vocabulaire et phrases des 23 leçons.
-- Clavier arabe à l'écran (téléphone) et clavier PC converti en arabe.
-- Profils par prénom (sans mot de passe) avec historique, mode nuit, fonctionne sur téléphone et PC.
+- **Jusqu'où as-tu étudié ?** : par leçon (liste des 23 leçons avec titres et pages) ou par page précise du livre (**version française**, pages 1 à 171). Rien d'après n'apparaît dans les questions.
+- **Que réviser ?** : vocabulaire + grammaire, vocabulaire seul (mots et/ou phrases) ou grammaire seule.
+- **4 niveaux** : Mélangé, Facile (6 choix dont parfois « Aucune de ces réponses »), Moyen (glisser-déposer des mots ou des lettres), Difficile (écrire). La grammaire suit aussi le niveau.
+- Tirage **100 % aléatoire**, sans question semblable aux 40 dernières.
+- Après chaque erreur : explication (mot à mot, règle, lien vers la leçon).
+- **Mes erreurs** : toutes les fautes gardées sur l'appareil avec leur explication, et un bouton pour les réviser.
+- **Cours** : pour chaque leçon, le sommaire du livre avec les pages, un résumé, la grammaire, le vocabulaire et des phrases.
+- Clavier arabe à l'écran (téléphone) et clavier du PC converti en arabe ; mode nuit ; aucun compte nécessaire (prénom facultatif pour les appareils partagés).
 
 ## Structure
 ```
-index.html        page principale
-css/style.css     apparence
-js/data/          contenu des leçons (à faire relire par l'équipe pédagogique)
-js/core|quiz|ui/  fonctionnement du site
-tools/            vérifications et outils
-docs/CONTENU.md   comment corriger ou ajouter du contenu
-CLAUDE.md         documentation technique complète
+index.html          page principale (ordre de chargement des scripts)
+css/style.css       apparence (couleurs jour/nuit en haut du fichier)
+js/data/            CONTENU : leçons, pages du livre (version française), résumés
+js/core/            outils, liste des questions, générateur de grammaire, réglages et profils
+js/quiz/            construction des questions, clavier arabe, glisser-déposer, déroulement d'une série
+js/ui/              thème et voix, accueil, cours, « Mes erreurs »
+js/main.js          démarrage
+tools/              vérification du contenu, test complet dans le navigateur, version, fichier unique
+docs/CONTENU.md     comment corriger ou ajouter du contenu
+CLAUDE.md           documentation technique complète (architecture, règles, procédures)
 ```
 
 ## Corriger le contenu
-Voir **docs/CONTENU.md**. Une traduction = une ligne `arabe|français` dans `js/data/lessons.js`.
+Voir **docs/CONTENU.md**. Une traduction = une ligne `arabe|français` dans `js/data/lessons.js` ; une page du livre = un nombre dans `js/data/toc.js`.
+Le contenu a été préparé à partir du livre : **à faire relire par l'équipe pédagogique**.
 
-## Mettre à jour
-Chaque push sur la branche `main` met le site à jour en 1–2 minutes (GitHub Pages).
+## Vérifier et publier
+```
+node tools/check_data.mjs                       # contenu
+CHROME=/usr/bin/google-chrome python3 tools/smoke_test.py   # test complet (doit afficher « Tout est OK ✔ »)
+python3 tools/bump_version.py                   # nouvelle version (évite l'ancienne en cache sur les téléphones)
+git push origin main                            # le site se met à jour en 1–2 minutes (GitHub Pages)
+```
 
 Contenu basé sur *Durūs al-lugha al-ʿarabiyya* du Dr V. Abdur Rahim.

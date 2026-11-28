@@ -29,3 +29,6 @@ const TOC={
 23:[167,171,[["L'interdit de tanwīn (complément 2)",167],["Le verbe défectueux (هاتِ)",168]]]
 };
 D.forEach(L=>{const T=TOC[L.n];if(T){L.p=T[0];L.pe=T[1];L.toc=T[2]}});
+/* Dernière page d'une leçon, et leçon qui contient une page (pages hors leçon → leçon d'avant). */
+const pageEnd=L=>L.pe||((D.find(x=>x.n===L.n+1)||{p:BOOK.max+1}).p-1);
+const lessonOfPage=p=>{let L=D[0];D.forEach(x=>{if(x.p<=p)L=x});return L};

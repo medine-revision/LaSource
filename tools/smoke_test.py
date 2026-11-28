@@ -56,7 +56,7 @@ async def main():
             await pg.click('#again')
         rep = sum(1 for i, k in enumerate(seen) if k in seen[max(0, i - 40):i])
         if rep: problems.append(f'{rep} question(s) répétée(s) dans une fenêtre de 40')
-        await pg.click('#tab-hist'); await pg.wait_for_timeout(200)
+        await pg.click('#tab-err'); await pg.wait_for_timeout(200)
         if await pg.evaluate("document.querySelectorAll('.errc').length") < 1: problems.append('Mes erreurs : liste vide')
         await pg.click('details.ew > summary'); await pg.wait_for_timeout(150)
         if not await pg.query_selector('details.ew[open] .why'): problems.append('Mes erreurs : explication absente')
@@ -65,7 +65,7 @@ async def main():
         # prénom facultatif : ouvrir le lien discret, entrer un prénom, l'historique invité est repris
         await pg.click('#tab-train'); await pg.click('details.pf > summary')
         await pg.fill('#nm', 'Test'); await pg.click('#lf .btn'); await pg.wait_for_timeout(300)
-        await pg.click('#tab-hist'); await pg.wait_for_timeout(200)
+        await pg.click('#tab-err'); await pg.wait_for_timeout(200)
         if await pg.evaluate("document.querySelectorAll('.errc').length") < 1: problems.append('Prénom : erreurs invité non reprises')
         await pg.click('#tab-train'); await pg.click('#out'); await pg.wait_for_timeout(200)
         await pg.click('#theme'); await pg.click('#tab-train')

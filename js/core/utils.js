@@ -14,3 +14,19 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const pick=a=>a[rnd(a.length)];
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+
+/* Texte uniquement arabe (pas de lettres latines) : sert à trier les réponses de grammaire. */
+const isArOnly=x=>/[\u0600-\u06FF]/.test(x)&&!/[a-zé]/i.test(x);
+/* Fenêtre « feuille » (liste des leçons, Revoir la leçon) : head = en-tête HTML, body = contenu.
+   Se ferme avec ✕, Échap ou un clic à côté. onClick(e,close) reçoit les autres clics. Retourne {sh,close}. */
+function openPanel(head,body,onClick){
+ const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
+ sh.innerHTML=`<div class="panel"><div class="ph">${head}<button class="iconbtn x" type="button" aria-label="Fermer">✕</button></div><div class="pb">${body}</div></div>`;
+ document.body.appendChild(sh);document.body.style.overflow='hidden';
+ const k=e=>{if(e.key==='Escape')close()};
+ function close(){sh.classList.add('out');document.body.style.overflow='';setTimeout(()=>sh.remove(),200);document.removeEventListener('keydown',k)}
+ document.addEventListener('keydown',k);
+ sh.onclick=e=>{if(e.target===sh||e.target.closest('.x')){close();return}onClick&&onClick(e,close)};
+ sh.querySelector('.x').focus();
+ return{sh,close};
+}

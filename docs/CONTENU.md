@@ -1,8 +1,9 @@
 # Format du contenu (js/data/)
 
-Tout le contenu pédagogique est dans **deux fichiers** :
+Tout le contenu pédagogique est dans **trois fichiers** :
 
-- `js/data/lessons.js` → `const D = [ … ]` : une entrée par leçon.
+- `js/data/lessons.js` → `const D = [ … ]` : une entrée par leçon (vocabulaire, phrases, formes, grammaire, QCM).
+- `js/data/toc.js` → `const BOOK`, `const TOC = { … }` : pages et sommaire de chaque leçon dans le livre (**version française**).
 - `js/data/summaries.js` → `const SUM = { … }` : le résumé de chaque leçon (onglet Cours).
 
 Après toute modification : `node tools/check_data.mjs`.
@@ -72,6 +73,20 @@ Une ligne = un élément, **arabe** puis `|` puis **français**.
 5:"Phrase d'introduction.|Point à retenir 1|Point à retenir 2|Point 3",
 ```
 Séparateur `|`. L'arabe est détecté automatiquement et affiché avec ses voyelles.
+
+## 5 bis. Pages du livre `TOC` (js/data/toc.js)
+
+```js
+const BOOK={min:1,max:171,ed:'version française'};   // pages possibles dans « Page précise » et le Cours
+const TOC={
+ 13:[97,116,[["Le démonstratif (هٰؤُلاءِ)",98],["Le pluriel irrégulier (brisé)",99], …]],
+ …
+};
+```
+- `TOC[n] = [page de début, page de fin, [[point du sommaire, page], …]]` — recopié de la table des matières de la **version française** (celle de La Source).
+- Au chargement, ces valeurs remplacent `p` dans `lessons.js` et ajoutent `pe` (fin) et `toc` (sommaire) à chaque leçon.
+- Le sommaire s'affiche dans le Cours (« Dans le livre ») ; les pages servent aussi à « Page précise » (une page → la leçon qui la contient).
+- Pour corriger une page : changer le nombre ici, rien d'autre.
 
 ## 6. Ajouter un mot / corriger une traduction
 1. Trouver la leçon dans `lessons.js` (chercher le mot).
