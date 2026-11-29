@@ -404,7 +404,8 @@ body.noaudio [data-say]{cursor:auto}
 .fc-back .fc-tr{color:light-dark(#2f7a58,#b5ecd1)}
 .fc-front{background:linear-gradient(150deg,var(--card) 0%,light-dark(#e6f0fc,#1b2a48) 100%)}
 .fc-in.drag{transition:none}
-.fc{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fc,.fc *{touch-action:none}
+.fc{user-select:none;-webkit-user-select:none}
 .fc.lift{animation:fclift .65s ease}
 @keyframes fclift{0%{transform:scale(1)}45%{transform:scale(1.06) translateY(-6px)}100%{transform:scale(1)}}
 .fc-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--shine-a,120deg),rgba(255,255,255,var(--shine,0)),transparent 60%)}

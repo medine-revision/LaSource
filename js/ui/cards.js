@@ -11,7 +11,7 @@ let FC=null;/* paquet en cours : {deck, i, known, again, flipped, axis, angle} *
    facile    = phrases courtes (≤ 5 mots) + exemples des règles, AVEC voyelles ;
    moyen     = SANS voyelles côté arabe (voyelles au dos) : toutes les phrases, règles, grammaire générée (français en petit) ;
    difficile = sans voyelles + contenu compliqué : phrases longues (≥ 6 mots), MOTS DIFFICILES (longs, hamza, shadda,
-               leçons avancées), pluriels brisés / duels / féminins, grammaire générée 100 % arabe. */
+               leçons avancées), pluriels brisés / duels / féminins, pluriels/duels/féminins. (Questions de grammaire générées retirées.) */
 const wc=t=>t.trim().split(/\s+/).length;
 /* « Difficulté » d'un mot : longueur, hamza, shadda, leçon avancée */
 const wordScore=w=>{const l=stripH(w.ar).replace(/[^\u0621-\u064A]/g,'').length;return (l>=6?2:l>=5?1:0)+(/[ءأإؤئآ]/.test(w.ar)?1:0)+(/\u0651/.test(w.ar)?1:0)+(w.L>=13?1:0)};
@@ -27,7 +27,7 @@ function fcDeck(){
  if(what==='all'||what==='g'){
   for(const L of D){if(L.n<S.from||L.n>S.to)continue;
    for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:AR(a),frontAr:true,back:t,backAr:false,rule:d,tr:f,full:bare?a:''})}
-  if(lv!=='easy')for(const g of genQ(hard?25:15))if(g.qa)out.push({L:g.L,kind:'q',front:g.qa,frontAr:true,sub:hard?'':g.q,back:g.ok,backAr:true,exa:g.exa,exfr:hard?'':g.ex});
+  /* (les cartes « questions de grammaire » générées ont été retirées à la demande de l'utilisateur : « ça sert à rien ») */
  }
  if(hard&&what==='all'){
   for(const w of ITEMS.filter(i=>i.type==='w'&&inRange(i)&&!/\s/.test(i.ar.trim())&&wordScore(i)>=2))out.push(card(w,'w'));
@@ -56,7 +56,7 @@ function cardsView(){
  <div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div><div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>
  ${lbl('Côté visible','وَجْهُ الْبِطاقَةِ')}${seg('fcSide',[['ar',bi('الْعَرَبِيَّةُ','Arabe d\'abord')],['fr',bi('الْفَرَنْسِيَّةُ','Français d\'abord')]],'bis')}
  ${lbl('Difficulté','الْمُسْتَوَى')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · sans voyelles')],['hard',bi('صَعْبٌ','Difficile · mots compliqués')]],'diff bis')}
- <p class="hint">${{easy:'Phrases courtes et exemples des règles, avec les voyelles.',medium:'Sans voyelles (elles sont au dos) : toutes les phrases, les règles et de la grammaire en arabe.',hard:'Sans voyelles + mots compliqués : longues phrases, mots difficiles, pluriels / duels / féminins à trouver, grammaire 100 % arabe.'}[S.fcLvl||'easy']}</p>
+ <p class="hint">${{easy:'Phrases courtes et exemples des règles, avec les voyelles.',medium:'Sans voyelles (elles sont au dos) : toutes les phrases et les règles.',hard:'Sans voyelles + mots compliqués : longues phrases, mots difficiles, pluriels / duels / féminins à trouver.'}[S.fcLvl||'easy']}</p>
  ${lbl('Quelles cartes ?','أَيُّ بِطاقاتٍ ؟')}${seg('fcWhat',[['all',bi('الْكُلُّ','Tout')],['p',bi('الْجُمَلُ','Phrases à traduire')],['g',bi('الْقَواعِدُ','Règles de grammaire')]],'bis what')}
  <p class="hint">${S.fcWhat==='g'?'Règles : une phrase en arabe, retrouve la règle de grammaire qu\'elle montre.':S.fcWhat==='p'?'Phrases : traduis la phrase dans ta tête, puis retourne la carte.':'Phrases à traduire et règles de grammaire mélangées.'}</p>
  <div class="counts"><span class="pill">${n} carte${n>1?'s':''}</span></div>
@@ -89,7 +89,7 @@ function fcShow(){
  <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte">
   <div class="fc-in" id="fcin"><div class="fc-face fc-front fc-k${c.kind}">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
  </div></div>
- <p class="hint fc-hint" id="fchint">Réfléchis, puis touche la carte pour la retourner. Tu avais trouvé ? <b>✓ Je savais</b>. Sinon : <b>↺ À revoir</b>.</p>
+ <p class="hint fc-hint" id="fchint">Réfléchis, puis glisse ou touche la carte pour la retourner. Tu avais trouvé ? <b>✓ Je savais</b>. Sinon : <b>↺ À revoir</b>.</p>
  <div class="actions fc-act"><button class="btn ghost" id="fcagain" type="button">↺ À revoir</button><button class="btn" id="fcok" type="button">✓ Je savais</button></div>
  <div class="actions"><button class="btn ghost" id="fcquit" type="button">Arrêter</button></div>`;
  const fc=$('#fc'),inn=$('#fcin'),back=$('#fcback');
@@ -106,15 +106,16 @@ function fcShow(){
  inn.addEventListener('transitionend',()=>{if(Math.abs(FC.angle)>=360){FC.angle=FC.angle%360;inn.classList.add('drag');inn.style.transform=`rotate${FC.axis}(${FC.angle}deg)`;void inn.offsetWidth;inn.classList.remove('drag')}inn.style.setProperty('--shine',0)});
  /* glisser : la carte suit le doigt, puis finit de se retourner (ou revient) au lâcher */
  let drag=null;
- fc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,ax:null,base:FC.angle,moved:false};try{fc.setPointerCapture(e.pointerId)}catch(_){}});
+ fc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,t:performance.now(),ax:null,base:FC.angle,moved:false};try{fc.setPointerCapture(e.pointerId)}catch(_){}});
  fc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.ax){if(Math.hypot(dx,dy)<10)return;drag.ax=Math.abs(dx)>=Math.abs(dy)?'Y':'X';drag.moved=true;
    if(!FC.flipped){FC.angle=drag.base=0;setAxis(drag.ax)}else drag.ax=FC.axis}
-  const r=fc.getBoundingClientRect();const d=FC.axis==='Y'?dx/r.width*200:-dy/r.height*200;
+  const r=fc.getBoundingClientRect();const d=FC.axis==='Y'?dx/r.width*300:-dy/r.height*300;
   drag.cur=drag.base+Math.max(-200,Math.min(200,d));setRot(drag.cur,false);e.preventDefault()});
  const end=e=>{if(!drag)return;const D_=drag;drag=null;
   if(!D_.moved){const r=fc.getBoundingClientRect();tapFlip((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);return}
-  const delta=(D_.cur??D_.base)-D_.base;settle(Math.abs(delta)>60?D_.base+Math.sign(delta)*180:D_.base)};
+  const delta=(D_.cur??D_.base)-D_.base,fast=Math.abs(delta)/Math.max(1,performance.now()-D_.t)>.25;/* petit coup rapide (swipe) = retourne aussi */
+  settle(Math.abs(delta)>45||(fast&&Math.abs(delta)>12)?D_.base+Math.sign(delta)*180:D_.base)};
  fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',()=>{if(drag){const b=drag.base;drag=null;settle(b)}});
  fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tapFlip(.5,0)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();tapFlip(0,e.key==='ArrowUp'?-.5:.5)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();tapFlip(e.key==='ArrowLeft'?-.5:.5,0)}};
  $('#fcok').onclick=()=>{FC.known++;FC.i++;fcShow()};
