@@ -373,7 +373,7 @@ details.sec>summary .sar{font-size:16px;font-weight:600;margin-inline-start:4px;
 nav{gap:4px}
 nav button{padding:10px 4px;font-size:14px}
 .fc-wrap{perspective:1200px;margin:6px 0 12px}
-.fc{position:relative;min-height:330px;cursor:pointer;outline:none;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.fc{position:relative;min-height:380px;cursor:pointer;outline:none;border-radius:22px;-webkit-tap-highlight-color:transparent}
 .fc:focus-visible{box-shadow:0 0 0 3px var(--accent)}
 .fc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;text-align:center;overflow:auto;padding-top:40px;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(10,20,40,.5)}
@@ -442,3 +442,6 @@ body.noaudio [data-say]{cursor:auto}
 .harb.on b{color:inherit}
 .harb.off{background:var(--tile2);color:var(--mut)}
 .harb .ar .ar,.harb span .ar{font-size:20px}
+
+/* Consignes sur le devant des cartes : lisibles sur le dégradé */
+.fc-front .fc-tr{color:rgba(255,255,255,.9)}

@@ -36,7 +36,16 @@ function fcDeck(){
  }
  return shuf(out);
 }
-const FC_KIND={p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Quelle règle ?'],q:['أَكْمِلْ','Grammaire'],f:['الصِّيغَةُ ؟','Forme ?'],w:['كَلِمَةٌ صَعْبَةٌ','Mot difficile']};
+const FC_KIND={p:['جُمْلَةٌ','Phrase à traduire'],g:['أَيُّ قاعِدَةٍ ؟','Trouve la règle'],q:['اُكْتُبْ صَحِيحًا','Forme correcte'],f:['الصِّيغَةُ ؟','Forme ?'],w:['كَلِمَةٌ صَعْبَةٌ','Mot difficile']};
+/* Consigne claire sur le devant de chaque carte : [arabe, français] (le français reste, même en Difficile : c'est la consigne) */
+const FC_ASK={
+ g:['ما الْقاعِدَةُ فِي هٰذا الْمِثالِ ؟','Quelle règle de grammaire voit-on ici ? Trouve-la, puis retourne la carte.'],
+ q:['اُكْتُبْهُ صَحِيحًا فِي ذِهْنِكَ','Mets ces mots ensemble correctement (bonnes voyelles de fin), puis retourne.'],
+ pAr:['تَرْجِمْ إِلَى الْفَرَنْسِيَّةِ','Traduis cette phrase en français, dans ta tête.'],
+ pFr:['تَرْجِمْ إِلَى الْعَرَبِيَّةِ','Dis cette phrase en arabe, dans ta tête.'],
+ wAr:['ما مَعْنَى هٰذِهِ الْكَلِمَةِ ؟','Que veut dire ce mot ?'],
+ wFr:['كَيْفَ نَقُولُ بِالْعَرَبِيَّةِ ؟','Comment dit-on ce mot en arabe ?']};
+const fcAsk=c=>{const k=FC_ASK[c.kind]||FC_ASK[c.kind+(c.frontAr?'Ar':'Fr')];return k?`<div class="fc-ask ar" dir="rtl" lang="ar">${k[0]}</div><div class="fc-tr">${k[1]}</div>`:''};
 
 function cardsView(){
  if(FC&&FC.deck.length)return fcShow();
@@ -66,10 +75,10 @@ function fcFace(c,back){
  const FK={pl:['الْجَمْعُ ؟','le pluriel'],du:['الْمُثَنّى ؟','le duel'],fe:['الْمُؤَنَّثُ ؟','le féminin']};
  if(!back&&c.kind==='f'){const k=FK[c.fk]||FK.pl;return top+main+`<div class="fc-ask ar" dir="rtl" lang="ar">${k[0]}</div><div class="fc-tr">Trouve ${k[1]}</div>`}
  const full=back&&c.full?`<div class="fc-full ar" dir="rtl" lang="ar">${esc(c.full)}</div>`:'';
- if(back&&c.kind==='g')return top+`<div class="fc-main fc-rule">${fmtPrompt(txt)}</div>${full}<div class="fc-tr">« ${esc(c.tr)} »</div><div class="fc-ex">${c.rule}</div>`;
+ if(back&&c.kind==='g')return top+`<div class="fc-tr">La règle · <span class="ar" lang="ar">الْقاعِدَةُ</span></div><div class="fc-main fc-rule">${fmtPrompt(txt)}</div>${full}<div class="fc-tr">« ${esc(c.tr)} »</div><div class="fc-ex">${c.rule}</div>`;
  if(back&&c.kind==='q')return top+main+(c.exa?`<div class="fc-exar ar" dir="rtl" lang="ar">${esc(c.exa)}</div>`:'')+(c.exfr?`<div class="fc-tr">${fmtPrompt(c.exfr)}</div>`:'');
  if(back&&c.kind==='f')return top+main+`<div class="fc-tr">${esc(c.tr)}</div>`;
- if(!back&&c.sub)return top+main+`<div class="fc-tr">${fmtPrompt(c.sub)}</div>`;
+ if(!back)return top+main+(c.sub?`<div class="fc-tr">${fmtPrompt(c.sub)}</div>`:'')+fcAsk(c);
  return top+main+full;
 }
 function fcShow(){
@@ -80,7 +89,7 @@ function fcShow(){
  <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte">
   <div class="fc-in" id="fcin"><div class="fc-face fc-front fc-k${c.kind}">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
  </div></div>
- <p class="hint fc-hint" id="fchint">Fais glisser la carte pour la retourner, ou touche-la · <span class="ar" lang="ar">اِقْلِبِ الْبِطاقَةَ</span></p>
+ <p class="hint fc-hint" id="fchint">Réfléchis, puis touche la carte pour la retourner. Tu avais trouvé ? <b>✓ Je savais</b>. Sinon : <b>↺ À revoir</b>.</p>
  <div class="actions fc-act"><button class="btn ghost" id="fcagain" type="button">↺ À revoir</button><button class="btn" id="fcok" type="button">✓ Je savais</button></div>
  <div class="actions"><button class="btn ghost" id="fcquit" type="button">Arrêter</button></div>`;
  const fc=$('#fc'),inn=$('#fcin'),back=$('#fcback');

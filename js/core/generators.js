@@ -66,7 +66,7 @@ function mk(q,ok,bad,ex,L,g,ar){const seen=new Set([ok]);const b=[];for(const x 
 const artFr=x=>{x=x.split('/')[0].trim();return /^[aeiouyhâàéèêîïôû]/i.test(x)?"l'"+x:'le/la '+x};
 /* « de l'élève », « du/de la directeur » ; pluriel français simple ; « de » / « d' » */
 const deFr=x=>{x=x.split('/')[0].trim();return /^[aeiouyhâàéèêîïôû]/i.test(x)?"de l'"+x:'du/de la '+x};
-const plFr=x=>{x=x.split('/')[0].replace(/\s*\(.*\)/,'').trim();return x.split(' ').map((w,i)=>i?w:/[sxz]$/.test(w)?w:/(eau|au|eu)$/.test(w)?w+'x':/al$/.test(w)?w.slice(0,-2)+'aux':w+'s').join(' ')};
+const plFr=x=>{x=x.split('/')[0].replace(/\s*\(.*\)/,'').trim();let stop=false;return x.split(' ').map(w=>{if(/^(de|du|d'|à|en)$/.test(w)||/^d'/.test(w))stop=true;return stop?w:/[sxz]$/.test(w)?w:/(eau|au|eu)$/.test(w)?w+'x':/al$/.test(w)?w.slice(0,-2)+'aux':w+'s'}).join(' ')};
 const deW=x=>/^[aeiouyhâàéèêîïôû]/i.test(x)?"d'"+x:'de '+x;
 /* Pronom indépendant correspondant à chaque suffixe (pour les questions en arabe) */
 const SUF_PRON={'ي':'أَنا','كَ':'أَنْتَ','كِ':'أَنْتِ','هُ':'هُوَ','ها':'هِيَ','نا':'نَحْنُ','كُمْ':'أَنْتُمْ','هُمْ':'هُمْ','كُنَّ':'أَنْتُنَّ','هُنَّ':'هُنَّ'};
