@@ -46,7 +46,7 @@ function cardsView(){
  <p class="hint" style="margin-top:0">Une carte, une question. Touche la carte pour la retourner et voir la réponse.</p>
  <div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div><div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>
  ${lbl('Côté visible','وَجْهُ الْبِطاقَةِ')}${seg('fcSide',[['ar',bi('الْعَرَبِيَّةُ','Arabe d\'abord')],['fr',bi('الْفَرَنْسِيَّةُ','Français d\'abord')]],'bis')}
- ${lbl('Difficulté','الْمُسْتَوىٰ')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · sans voyelles')],['hard',bi('صَعْبٌ','Difficile · mots compliqués')]],'diff bis')}
+ ${lbl('Difficulté','الْمُسْتَوَى')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · sans voyelles')],['hard',bi('صَعْبٌ','Difficile · mots compliqués')]],'diff bis')}
  <p class="hint">${{easy:'Phrases courtes et exemples des règles, avec les voyelles.',medium:'Sans voyelles (elles sont au dos) : toutes les phrases, les règles et de la grammaire en arabe.',hard:'Sans voyelles + mots compliqués : longues phrases, mots difficiles, pluriels / duels / féminins à trouver, grammaire 100 % arabe.'}[S.fcLvl||'easy']}</p>
  ${lbl('Quelles cartes ?','أَيُّ بِطاقاتٍ ؟')}${seg('fcWhat',[['all',bi('الْكُلُّ','Tout')],['p',bi('الْجُمَلُ','Phrases à traduire')],['g',bi('الْقَواعِدُ','Règles de grammaire')]],'bis what')}
  <p class="hint">${S.fcWhat==='g'?'Règles : une phrase en arabe, retrouve la règle de grammaire qu\'elle montre.':S.fcWhat==='p'?'Phrases : traduis la phrase dans ta tête, puis retourne la carte.':'Phrases à traduire et règles de grammaire mélangées.'}</p>

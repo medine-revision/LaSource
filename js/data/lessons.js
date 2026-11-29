@@ -52,7 +52,7 @@ q:[["« Qui est-ce ? » (en montrant un homme)","مَنْ هٰذا؟","ما هٰ
 ["« Est-ce une mosquée ? »","أَهٰذا مَسْجِدٌ؟","ما هٰذا مَسْجِدٌ؟","مَنْ هٰذا مَسْجِدٌ؟","هٰذا أَمَسْجِدٌ؟","أَ se place en tête de phrase."],
 ["Que marque le tanwīn dans كِتابٌ ?","L'indéfini : « un livre »","Le défini : « le livre »","Le pluriel : « des livres »","Le féminin","ـٌ = indéfini."],
 ["Réponse correcte à « أَهٰذا قَلَمٌ؟ » si c'est une clé","لا، هٰذا مِفْتاحٌ.","نَعَمْ، هٰذا مِفْتاحٌ.","لا، ما هٰذا مِفْتاحٌ.","لا، مَنْ هٰذا مِفْتاحٌ.","Ce n'est pas un stylo → لا, puis on corrige."],
-["On emploie ما هٰذا ؟ pour…","un objet ou un animal","une personne","un lieu","une question oui / non","ما = quoi ; مَنْ = qui."]]},
+["On emploie ما هٰذا ؟ pour…","un objet ou un animal","une personne","demander l'heure","une question oui / non","ما = quoi ; مَنْ = qui."]]},
 
 {n:2,p:12,t:"Cela — ذٰلِكَ",
 s:"Cela (ذٰلِكَ)",
@@ -137,7 +137,7 @@ q:[["« La porte est ouverte »","البابُ مَفْتُوحٌ.","بابٌ م
 {n:4,p:27,t:"Les prépositions, أَيْنَ, هُوَ / هِيَ",
 s:"Les prépositions et أَيْنَ",
 w:`في|dans/en/à
-عَلىٰ|sur
+عَلَى|sur
 أَيْنَ|où
 غُرْفَةٌ|chambre/pièce
 مَطْبَخٌ|cuisine
@@ -148,7 +148,7 @@ w:`في|dans/en/à
 أَنا|je/moi
 أَنْتَ|tu/toi
 مِنْ|de/depuis (provenance)
-إِلىٰ|vers/à/jusqu'à
+إِلَى|vers/à/jusqu'à
 مَدْرَسَةٌ|école
 جامِعَةٌ|université
 فَصْلٌ|classe/salle de classe
@@ -164,27 +164,28 @@ w:`في|dans/en/à
 الفِلِبِّينُ|Philippines`,
 ph:`أَيْنَ مُحَمَّدٌ؟ هُوَ في الغُرْفَةِ.|Où est Mohammed ? Il est dans la chambre.
 أَيْنَ آمِنَةُ؟ هِيَ في المَطْبَخِ.|Où est Amina ? Elle est dans la cuisine.
-أَيْنَ الكِتابُ؟ هُوَ عَلىٰ المَكْتَبِ.|Où est le livre ? Il est sur le bureau.
-السّاعَةُ عَلىٰ السَّرِيرِ.|La montre est sur le lit.
+أَيْنَ الكِتابُ؟ هُوَ عَلَى المَكْتَبِ.|Où est le livre ? Il est sur le bureau.
+السّاعَةُ عَلَى السَّرِيرِ.|La montre est sur le lit.
 مِنْ أَيْنَ أَنْتَ؟ أَنا مِنَ اليابانِ.|D'où es-tu ? Je suis du Japon.
 خَرَجَ المُدَرِّسُ مِنَ الفَصْلِ.|L'enseignant est sorti de la classe.
-ذَهَبَ مُحَمَّدٌ إِلىٰ المُدِيرِ.|Mohammed est allé chez le directeur.
-ذَهَبَ الطّالِبُ مِنَ المَدْرَسَةِ إِلىٰ السُّوقِ.|L'étudiant est allé de l'école au marché.
-أَيْنَ ذَهَبَ عَلِيٌّ؟ ذَهَبَ إِلىٰ المِرْحاضِ.|Où est allé Ali ? Il est allé aux toilettes.
+ذَهَبَ مُحَمَّدٌ إِلَى المُدِيرِ.|Mohammed est allé chez le directeur.
+ذَهَبَ الطّالِبُ مِنَ المَدْرَسَةِ إِلَى السُّوقِ.|L'étudiant est allé de l'école au marché.
+أَيْنَ ذَهَبَ عَلِيٌّ؟ ذَهَبَ إِلَى المِرْحاضِ.|Où est allé Ali ? Il est allé aux toilettes.
 الشَّمْسُ وَالقَمَرُ في السَّماءِ.|Le soleil et la lune sont dans le ciel.
 التّاجِرُ في الدُّكّانِ.|Le commerçant est dans la boutique.
-ذَهَبَ الطَّبِيبُ إِلىٰ الجامِعَةِ.|Le médecin est allé à l'université.
+ذَهَبَ الطَّبِيبُ إِلَى الجامِعَةِ.|Le médecin est allé à l'université.
 أَيْنَ أَنْتَ؟ أَنا في الحَمّامِ.|Où es-tu ? Je suis dans la salle de bain.`,
-g:[["Prépositions + génitif","Après <b>في، عَلىٰ، مِنْ، إِلىٰ</b>, le nom est au génitif (majrūr) : il se termine par <b>i</b> (ـِ).",[["في البَيْتِ","dans la maison"],["عَلىٰ المَكْتَبِ","sur le bureau"]]],
-["هُوَ / هِيَ","Les choses ont aussi un genre : الكِتابُ → هُوَ ; الغُرْفَةُ → هِيَ.",[["أَيْنَ السّاعَةُ؟ هِيَ عَلىٰ السَّرِيرِ.","Où est la montre ? Elle est sur le lit."]]],
+g:[["Prépositions + génitif","Après <b>في، عَلَى، مِنْ، إِلَى</b>, le nom est au génitif (majrūr) : il se termine par <b>i</b> (ـِ).",[["في البَيْتِ","dans la maison"],["عَلَى المَكْتَبِ","sur le bureau"]]],
+["هُوَ / هِيَ","Les choses ont aussi un genre : الكِتابُ → هُوَ ; الغُرْفَةُ → هِيَ.",[["أَيْنَ السّاعَةُ؟ هِيَ عَلَى السَّرِيرِ.","Où est la montre ? Elle est sur le lit."]]],
 ["مِنْ + ال → مِنَ","Devant ال, مِنْ prend un a de liaison.",[["مِنَ المَسْجِدِ","de la mosquée"]]],
-["Le verbe au passé","ذَهَبَ (il est allé), خَرَجَ (il est sorti). Le verbe vient souvent avant le sujet.",[["خَرَجَ المُدَرِّسُ.","L'enseignant est sorti."]]]],
+["Le verbe au passé","ذَهَبَ (il est allé), خَرَجَ (il est sorti). Le verbe vient souvent avant le sujet.",[["خَرَجَ المُدَرِّسُ.","L'enseignant est sorti."]]],
+["Prénoms féminins : pas de tanwīn","Les prénoms féminins (آمِنَةُ، فاطِمَةُ، زَيْنَبُ) ne prennent <b>pas</b> de tanwīn (mamnū' min aṣ-ṣarf). Les prénoms masculins comme مُحَمَّدٌ ou عَلِيٌّ le prennent.",[["أَيْنَ آمِنَةُ؟","Où est Amina ?"],["أَيْنَ مُحَمَّدٌ؟","Où est Mohammed ?"]]]],
 q:[["« dans la maison »","في البَيْتِ","في البَيْتُ","في بَيْتُ","في البَيْتٌ","Après une préposition : génitif en ـِ."],
-["Pourquoi المَكْتَبِ finit par i dans عَلىٰ المَكْتَبِ ?","Après une préposition, le nom est au génitif","Parce qu'il est féminin","Parce que c'est un pluriel","Parce qu'il est indéfini","عَلىٰ est une préposition (ḥarf jarr)."],
-["« Il est allé à la mosquée »","ذَهَبَ إِلىٰ المَسْجِدِ.","خَرَجَ مِنَ المَسْجِدِ.","ذَهَبَ مِنَ المَسْجِدِ.","ذَهَبَ إِلىٰ المَسْجِدُ.","إِلىٰ = vers ; génitif ـِ."],
-["« D'où es-tu ? »","مِنْ أَيْنَ أَنْتَ؟","أَيْنَ أَنْتَ؟","إِلىٰ أَيْنَ أَنْتَ؟","مَنْ أَيْنَ أَنْتَ؟","مِنْ (de) ≠ مَنْ (qui)."],
+["Pourquoi المَكْتَبِ finit par i dans عَلَى المَكْتَبِ ?","Après une préposition, le nom est au génitif","Parce qu'il est féminin","Parce que c'est un pluriel","Parce qu'il est indéfini","عَلَى est une préposition (ḥarf jarr)."],
+["« Il est allé à la mosquée »","ذَهَبَ إِلَى المَسْجِدِ.","خَرَجَ مِنَ المَسْجِدِ.","ذَهَبَ مِنَ المَسْجِدِ.","ذَهَبَ إِلَى المَسْجِدُ.","إِلَى = vers ; génitif ـِ."],
+["« D'où es-tu ? »","مِنْ أَيْنَ أَنْتَ؟","أَيْنَ أَنْتَ؟","إِلَى أَيْنَ أَنْتَ؟","مَنْ أَيْنَ أَنْتَ؟","مِنْ (de) ≠ مَنْ (qui)."],
 ["مِنْ devant ال devient…","مِنَ","مِنِ","مِنُ","مِنْ (inchangé)","مِنَ المَسْجِدِ."],
-["« Elle est dans la cuisine »","هِيَ في المَطْبَخِ.","هُوَ في المَطْبَخِ.","هِيَ في المَطْبَخُ.","هِيَ عَلىٰ المَطْبَخِ.","هِيَ = elle ; في = dans."]]},
+["« Elle est dans la cuisine »","هِيَ في المَطْبَخِ.","هُوَ في المَطْبَخِ.","هِيَ في المَطْبَخُ.","هِيَ عَلَى المَطْبَخِ.","هِيَ = elle ; في = dans."]]},
 
 {n:5,p:36,t:"L'annexion (iḍāfa), هُناكَ, يا",
 s:"L'annexion (iḍāfa)",
@@ -206,7 +207,7 @@ w:`دَفْتَرٌ|cahier
 أُسْتاذٌ|professeur
 يا|ô (pour interpeller)`,
 ph:`هٰذا كِتابُ مُحَمَّدٍ.|Ceci est le livre de Mohammed.
-أَيْنَ دَفْتَرُ عَمّارٍ؟ هُوَ عَلىٰ مَكْتَبِ المُدَرِّسِ.|Où est le cahier d'Ammar ? Il est sur le bureau de l'enseignant.
+أَيْنَ دَفْتَرُ عَمّارٍ؟ هُوَ عَلَى مَكْتَبِ المُدَرِّسِ.|Où est le cahier d'Ammar ? Il est sur le bureau de l'enseignant.
 حَقِيبَةُ المُدَرِّسِ تَحْتَ المَكْتَبِ.|Le sac de l'enseignant est sous le bureau.
 الكَعْبَةُ بَيْتُ اللهِ.|La Kaaba est la maison d'Allah.
 مُحَمَّدٌ رَسُولُ اللهِ.|Mohammed est le Messager d'Allah.
@@ -225,7 +226,7 @@ q:[["« La maison de l'enseignant »","بَيْتُ المُدَرِّسِ","ا�
 ["Dans l'iḍāfa, le premier nom (muḍāf)…","ne prend ni ال ni tanwīn","prend toujours ال","est toujours au génitif","prend toujours le tanwīn","C'est le 2e nom qui est au génitif."],
 ["« Le livre d'Allah »","كِتابُ اللهِ","الكِتابُ اللهِ","كِتابٌ اللهِ","كِتابُ اللهُ","اللهِ au génitif."],
 ["« Ô Yasser ! »","يا ياسِرُ","يا ياسِرٌ","يا الياسِرُ","يا ياسِرِ","Nom propre après يا : ـُ sans tanwīn."],
-["« Le sac est sous le bureau »","الحَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ تَحْتَ المَكْتَبُ.","حَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ عَلىٰ المَكْتَبِ.","تَحْتَ = sous, suivi du génitif."],
+["« Le sac est sous le bureau »","الحَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ تَحْتَ المَكْتَبُ.","حَقِيبَةُ تَحْتَ المَكْتَبِ.","الحَقِيبَةُ عَلَى المَكْتَبِ.","تَحْتَ = sous, suivi du génitif."],
 ["« La clé de la voiture »","مِفْتاحُ السَّيّارَةِ","المِفْتاحُ السَّيّارَةِ","مِفْتاحٌ السَّيّارَةُ","مِفْتاحُ سَيّارَةٌ","Iḍāfa : مِفْتاحُ + السَّيّارَةِ."]]},
 
 {n:6,p:45,t:"Le féminin — هٰذِهِ",
@@ -312,7 +313,7 @@ w:`لِمَنْ|à qui
 لِـ|à/pour (appartenance)
 أَمامَ|devant
 خَلْفَ|derrière
-مُسْتَشْفىٰ|hôpital
+مُسْتَشْفَى|hôpital
 الآنَ|maintenant
 سَبُّورَةٌ|tableau (noir)
 المِحْرابُ|mihrab/niche de prière
@@ -329,10 +330,10 @@ ph:`هٰذا الرَّجُلُ تاجِرٌ وَذٰلِكَ الرَّجُلُ
 هٰذِهِ السَّيّارَةُ مِنَ اليابانِ وَتِلْكَ مِنْ أَمْرِيكا.|Cette voiture vient du Japon et celle-là d'Amérique.
 بَيْتُ التّاجِرِ أَمامَ المَسْجِدِ.|La maison du commerçant est devant la mosquée.
 بَيْتُ الطَّبِيبِ خَلْفَ المَدْرَسَةِ.|La maison du médecin est derrière l'école.
-الطَّبِيبُ الآنَ في المُسْتَشْفىٰ.|Le médecin est maintenant à l'hôpital.
+الطَّبِيبُ الآنَ في المُسْتَشْفَى.|Le médecin est maintenant à l'hôpital.
 هٰذا الكِتابُ لِمُحَمَّدٍ.|Ce livre est à Mohammed.
 جَلَسَ المُدَرِّسُ أَمامَ السَّبُّورَةِ.|L'enseignant s'est assis devant le tableau.
-ذَهَبَ حامِدٌ إِلىٰ فَرَنْسا.|Hamid est allé en France.
+ذَهَبَ حامِدٌ إِلَى فَرَنْسا.|Hamid est allé en France.
 الإِمامُ في المِحْرابِ.|L'imam est dans le mihrab.
 هٰذِهِ الحَقِيبَةُ لِلْمُدَرِّسِ.|Ce sac est à l'enseignant.`,
 g:[["هٰذا + nom défini = « ce / cet »","<b>هٰذا الرَّجُلُ</b> = cet homme ; <b>هٰذا رَجُلٌ</b> = ceci est un homme.",[["هٰذا الرَّجُلُ تاجِرٌ.","Cet homme est commerçant."]]],
@@ -381,8 +382,8 @@ ph:`العَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ.|L'arabe est une 
 أَنا جَوْعانُ وَعَطْشانُ.|J'ai faim et j'ai soif.
 الكُوبُ مَلْآنُ.|Le verre est plein.
 اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ.|La langue arabe est facile.
-ذَهَبَ الطّالِبُ الجَدِيدُ إِلىٰ المَكْتَبَةِ.|Le nouvel étudiant est allé à la bibliothèque.
-القَلَمُ المَكْسُورُ عَلىٰ المَكْتَبِ.|Le stylo cassé est sur le bureau.
+ذَهَبَ الطّالِبُ الجَدِيدُ إِلَى المَكْتَبَةِ.|Le nouvel étudiant est allé à la bibliothèque.
+القَلَمُ المَكْسُورُ عَلَى المَكْتَبِ.|Le stylo cassé est sur le bureau.
 خالِدٌ طَبِيبٌ شَهِيرٌ.|Khalid est un médecin célèbre.
 الدَّرْسُ اليَوْمَ صَعْبٌ.|La leçon d'aujourd'hui est difficile.`,
 g:[["L'adjectif épithète (na't)","Il se place <b>après</b> le nom et s'accorde en <b>définitude, genre et cas</b>.",[["طالِبٌ مُجْتَهِدٌ","un étudiant studieux"],["المَدِينَةُ الكَبِيرَةُ","la grande ville"]]],
@@ -420,7 +421,7 @@ ph:`ما اسْمُكَ؟ اسْمِي مُحَمَّدٌ.|Comment t'appelles-tu
 مِنْ أَيْنَ أَنْتَ؟ أَنا مِنَ الهِنْدِ.|D'où es-tu ? Je suis d'Inde.
 أَيْنَ أَبُوكَ؟ أَبِي في الكُوَيْتِ.|Où est ton père ? Mon père est au Koweït.
 أَبِي طَبِيبٌ شَهِيرٌ.|Mon père est un médecin célèbre.
-مَنْ هٰذا الفَتىٰ الَّذِي مَعَكَ؟ هُوَ زَمِيلِي.|Qui est ce jeune homme qui est avec toi ? C'est mon camarade.
+مَنْ هٰذا الفَتَى الَّذِي مَعَكَ؟ هُوَ زَمِيلِي.|Qui est ce jeune homme qui est avec toi ? C'est mon camarade.
 لِي أَخٌ واحِدٌ، اسْمُهُ أُسامَةُ.|J'ai un seul frère, il s'appelle Oussama.
 لِي أُخْتٌ واحِدَةٌ، اسْمُها زَيْنَبُ.|J'ai une seule sœur, elle s'appelle Zaynab.
 زَوْجُها مُهَنْدِسٌ.|Son mari est ingénieur.
@@ -431,14 +432,14 @@ ph:`ما اسْمُكَ؟ اسْمِي مُحَمَّدٌ.|Comment t'appelles-tu
 مَعِي طِفْلٌ صَغِيرٌ.|J'ai un petit enfant avec moi.
 أَيْنَ أَنْتِ يا آمِنَةُ؟ أَنا هُنا.|Où es-tu, Amina ? Je suis ici.`,
 g:[["Les pronoms suffixes","ـِي (mon), ـكَ (ton, m), ـكِ (ton, f), ـهُ (son, à lui), ـها (son, à elle). Un nom avec suffixe est défini : jamais de ال.",[["كِتابِي، كِتابُكَ، كِتابُكِ، كِتابُهُ، كِتابُها","mon / ton / ton / son / son livre"]]],
-["أَبٌ et أَخٌ","Avec un suffixe (sauf ـِي) ils s'allongent : أَبُو، أَخُو.",[["أَبُوكَ، أَخُوهُ — مَعَ — أَبِي","ton père, son frère — mais : mon père"]]],
+["أَبٌ et أَخٌ","Avec un suffixe (sauf ـِي) ils s'allongent : أَبُو، أَخُو.",[["أَبُوكَ، أَخُوهُ","ton père, son frère"],["أَبِي","mon père (avec ـِي : pas d'allongement)"]]],
 ["Avoir : عِنْدِي / لِي","عِنْدَ + suffixe (chez) ; لِـ + suffixe (pour les liens familiaux). Négation : ما عِنْدِي.",[["عِنْدِي سَيّارَةٌ.","J'ai une voiture."],["لِي أَخٌ.","J'ai un frère."]]]],
 q:[["« ton livre » (à un garçon)","كِتابُكَ","كِتابُكِ","الكِتابُكَ","كِتابٌكَ","ـكَ pour un homme, sans ال ni tanwīn."],
 ["« son père » (à lui)","أَبُوهُ","أَبُوها","أَبُهُ","أَبُوكَ","أَبٌ + ـهُ → أَبُوهُ."],
 ["« J'ai une voiture »","عِنْدِي سَيّارَةٌ.","عِنْدِي السَّيّارَةُ.","أَنا سَيّارَةٌ.","لِي السَّيّارَةُ.","عِنْدِي + nom indéfini."],
 ["« Elle s'appelle Zaynab » (son nom à elle)","اسْمُها زَيْنَبُ.","اسْمُهُ زَيْنَبُ.","اسْمِي زَيْنَبُ.","الاسْمُها زَيْنَبُ.","ـها = à elle."],
 ["« Je n'ai pas de stylo »","ما عِنْدِي قَلَمٌ.","لا عِنْدِي قَلَمٌ.","عِنْدِي ما قَلَمٌ.","عِنْدِي لا قَلَمٌ.","Négation : ما عِنْدِي."],
-["« ton frère » (à une fille)","أَخُوكِ","أَخُوكَ","أَخِيكِ","أَخُكِ","ـكِ = toi (féminin)."]]},
+["« ton frère » (à une fille)","أَخُوكِ","أَخُوكَ","أَخُوهُ","أَخُكِ","ـكِ = toi (féminin)."]]},
 
 {n:11,p:86,t:"Le nom annexant le pronom (ـِي), أُحِبُّ",
 s:"Mon, ma (ـِي) et أُحِبُّ",
@@ -451,7 +452,7 @@ ph:`هٰذا بَيْتِي.|Ceci est ma maison.
 بَيْتِي جَمِيلٌ، فِيهِ حَدِيقَةٌ صَغِيرَةٌ.|Ma maison est belle, il y a un petit jardin.
 هٰذِهِ غُرْفَتِي، فِيها نافِذَةٌ كَبِيرَةٌ.|Voici ma chambre, il y a une grande fenêtre.
 هٰذا سَرِيرِي وَهٰذا كُرْسِيِّي.|Ceci est mon lit et ceci est ma chaise.
-كِتابِي وَقَلَمِي عَلىٰ المَكْتَبِ.|Mon livre et mon stylo sont sur le bureau.
+كِتابِي وَقَلَمِي عَلَى المَكْتَبِ.|Mon livre et mon stylo sont sur le bureau.
 حَقِيبَتِي تَحْتَ المَكْتَبِ.|Mon sac est sous le bureau.
 غُرْفَةُ أَخِي كَبِيرَةٌ وَغُرْفَةُ أُخْتِي صَغِيرَةٌ.|La chambre de mon frère est grande et la chambre de ma sœur est petite.
 أَنا أُحِبُّ أَبِي وَأُمِّي.|J'aime mon père et ma mère.
@@ -476,7 +477,7 @@ w:`كَيْفَ|comment
 خالٌ|oncle maternel
 خالَةٌ|tante maternelle
 سَيِّدِي|monsieur
-مُسْتَشْفىٰ الوِلادَةِ|maternité
+مُسْتَشْفَى الوِلادَةِ|maternité
 مُفَتِّشٌ|inspecteur
 المَدْرَسَةُ الثّانَوِيَّةُ|lycée/école secondaire
 المَدْرَسَةُ المُتَوَسِّطَةُ|collège
@@ -484,15 +485,15 @@ w:`كَيْفَ|comment
 الَّتِي|qui (relatif féminin)
 أَيْضًا|aussi
 بِنْتُ عَمِّي|ma cousine (fille de mon oncle paternel)`,
-ph:`كَيْفَ حالُكِ يا بِنْتُ؟|Comment vas-tu, ma fille ?
+ph:`كَيْفَ حالُكِ يا بِنْتُ؟|Comment vas-tu, jeune fille ?
 أَنا بِخَيْرٍ وَالحَمْدُ لِلّٰهِ.|Je vais bien, louange à Allah.
 أَبِي هُنا في المَدِينَةِ المُنَوَّرَةِ.|Mon père est ici, à Médine.
 هُوَ مُفَتِّشٌ في المَدْرَسَةِ الثّانَوِيَّةِ.|Il est inspecteur au lycée.
-أُمِّي طَبِيبَةٌ في مُسْتَشْفىٰ الوِلادَةِ.|Ma mère est médecin à la maternité.
+أُمِّي طَبِيبَةٌ في مُسْتَشْفَى الوِلادَةِ.|Ma mère est médecin à la maternité.
 مَنْ هٰذِهِ الفَتاةُ الَّتِي مَعَكِ؟ أَهِيَ أُخْتُكِ؟|Qui est cette jeune fille qui est avec toi ? Est-ce ta sœur ?
 لا، هِيَ بِنْتُ عَمِّي.|Non, c'est ma cousine.
 أَنا أَيْضًا طالِبَةٌ.|Moi aussi, je suis étudiante.
-ذَهَبَتْ أُمِّي إِلىٰ المُسْتَشْفىٰ.|Ma mère est allée à l'hôpital.
+ذَهَبَتْ أُمِّي إِلَى المُسْتَشْفَى.|Ma mère est allée à l'hôpital.
 جَلَسَتِ الطّالِبَةُ في الفَصْلِ.|L'étudiante s'est assise en classe.
 خَرَجَتْ آمِنَةُ مِنَ البَيْتِ.|Amina est sortie de la maison.
 السَّلامُ عَلَيْكَ يا سَيِّدِي.|Que la paix soit sur vous, monsieur.
@@ -575,10 +576,10 @@ ph:`مَنْ هٰؤُلاءِ؟ هُمْ طُلّابٌ جُدُدٌ.|Qui sont-i
 أَهُمْ زُمَلاؤُكَ؟ نَعَمْ، هُمْ زُمَلائِي.|Sont-ils tes camarades ? Oui, ce sont mes camarades.
 هٰؤُلاءِ طُلّابٌ مُجْتَهِدُونَ.|Ce sont des étudiants studieux.
 بَعْضُهُمْ مِنَ الصِّينِ وَبَعْضُهُمْ مِنَ اليابانِ.|Certains viennent de Chine et d'autres du Japon.
-أَيْنَ الطُّلّابُ؟ ذَهَبُوا إِلىٰ المَطْعَمِ.|Où sont les étudiants ? Ils sont allés au restaurant.
+أَيْنَ الطُّلّابُ؟ ذَهَبُوا إِلَى المَطْعَمِ.|Où sont les étudiants ? Ils sont allés au restaurant.
 هٰؤُلاءِ الرِّجالُ ضُيُوفٌ.|Ces hommes sont des invités.
 هٰؤُلاءِ الفَتَياتُ بَناتُ المُدِيرِ.|Ces jeunes filles sont les filles du directeur.
-أَيْنَ البَناتُ؟ ذَهَبْنَ إِلىٰ المَدْرَسَةِ.|Où sont les filles ? Elles sont allées à l'école.
+أَيْنَ البَناتُ؟ ذَهَبْنَ إِلَى المَدْرَسَةِ.|Où sont les filles ? Elles sont allées à l'école.
 الفَلّاحُونَ في الحُقُولِ.|Les paysans sont dans les champs.
 هُنَّ مُدَرِّساتٌ في المَدْرَسَةِ الابْتِدائِيَّةِ.|Elles sont enseignantes à l'école primaire.
 هٰؤُلاءِ حُجّاجٌ مِنْ تُرْكِيا.|Ce sont des pèlerins de Turquie.
@@ -588,7 +589,7 @@ g:[["Pluriel masculin régulier : ـُونَ","Pour beaucoup de noms de personne
 ["Pluriel féminin régulier : ـاتٌ","ة est remplacé par ـاتٌ.",[["طالِبَةٌ ← طالِباتٌ","étudiante → étudiantes"]]],
 ["Pluriel brisé","Le mot change de l'intérieur : il faut l'apprendre avec le singulier.",[["طالِبٌ ← طُلّابٌ","étudiant → étudiants"],["رَجُلٌ ← رِجالٌ","homme → hommes"]]],
 ["هٰؤُلاءِ / أُولٰئِكَ, هُمْ / هُنَّ","هٰؤُلاءِ (proche) et أُولٰئِكَ (éloigné) servent pour les personnes, au masculin et au féminin. هُمْ = ils, هُنَّ = elles.",[["هٰؤُلاءِ طالِباتٌ.","Ce sont des étudiantes."]]],
-["Passé au pluriel","ذَهَبُوا (ils sont allés), ذَهَبْنَ (elles sont allées).",[["الطُّلّابُ ذَهَبُوا إِلىٰ المَطْعَمِ.","Les étudiants sont allés au restaurant."]]]],
+["Passé au pluriel","ذَهَبُوا (ils sont allés), ذَهَبْنَ (elles sont allées).",[["الطُّلّابُ ذَهَبُوا إِلَى المَطْعَمِ.","Les étudiants sont allés au restaurant."]]]],
 q:[["« Ils sont allés »","ذَهَبُوا","ذَهَبْنَ","ذَهَبَتْ","ذَهَبُونَ","ـُوا = ils."],
 ["« Elles sont sorties »","خَرَجْنَ","خَرَجُوا","خَرَجَتْ","خَرَجُونَ","ـْنَ = elles."],
 ["« Ce sont des musulmans » (des hommes)","هٰؤُلاءِ مُسْلِمُونَ.","هٰذا مُسْلِمُونَ.","هٰؤُلاءِ مُسْلِمٌ.","هٰؤُلاءِ مُسْلِماتٌ.","مُسْلِماتٌ = musulmanes."],
@@ -613,38 +614,44 @@ w:`نَحْنُ|nous
 دِينٌ|religion
 رَبٌّ|seigneur
 نَصْرانِيٌّ|chrétien
-أَحَدُهُمْ|l'un d'eux`,
-f:`نَصْرانِيٌّ|نَصارىٰ|chrétien|pl
+أَحَدُهُمْ|l'un d'eux
+أَيُّ|quel/quelle/lequel
+هِنْدِيٌّ|indien`,
+f:`نَصْرانِيٌّ|نَصارَى|chrétien|pl
 كُلِّيَّةٌ|كُلِّيّاتٌ|faculté|pl`,
 ph:`السَّلامُ عَلَيْكُمْ.|Que la paix soit sur vous.
 وَعَلَيْكُمُ السَّلامُ وَرَحْمَةُ اللهِ وَبَرَكاتُهُ.|Et sur vous la paix, la miséricorde d'Allah et Ses bénédictions.
 كَيْفَ حالُكُمْ؟ نَحْنُ بِخَيْرٍ وَالحَمْدُ لِلّٰهِ.|Comment allez-vous ? Nous allons bien, louange à Allah.
-مَنْ أَنْتُمْ؟ نَحْنُ أَبْناءُ الدُّكْتُورِ مُوسىٰ.|Qui êtes-vous ? Nous sommes les fils du docteur Moussa.
+مَنْ أَنْتُمْ؟ نَحْنُ أَبْناءُ الدُّكْتُورِ مُوسَى.|Qui êtes-vous ? Nous sommes les fils du docteur Moussa.
 أَهْلًا وَسَهْلًا وَمَرْحَبًا.|Soyez les bienvenus.
 أَيْنَ بَيْتُكُمْ؟ بَيْتُنا قَرِيبٌ مِنَ المَطارِ.|Où est votre maison ? Notre maison est près de l'aéroport.
 نَحْنُ طُلّابٌ في كُلِّيَّةِ الطِّبِّ.|Nous sommes étudiants à la faculté de médecine.
 أَخِي في كُلِّيَّةِ الهَنْدَسَةِ.|Mon frère est à la faculté d'ingénierie.
 أَبُوهُمْ مُدَرِّسٌ وَأُمُّهُمْ طَبِيبَةٌ.|Leur père est enseignant et leur mère est médecin.
-ذَهَبْنا إِلىٰ المُسْتَشْفىٰ لِزِيارَةِ عَمِّكُمْ.|Nous sommes allés à l'hôpital pour rendre visite à votre oncle.
-أَأَنْتُمْ مُسْلِمُونَ؟ لا، نَحْنُ نَصارىٰ.|Êtes-vous musulmans ? Non, nous sommes chrétiens.
+ذَهَبْنا إِلَى المُسْتَشْفَى لِزِيارَةِ عَمِّكُمْ.|Nous sommes allés à l'hôpital pour rendre visite à votre oncle.
+أَأَنْتُمْ مُسْلِمُونَ؟ لا، نَحْنُ نَصارَى.|Êtes-vous musulmans ? Non, nous sommes chrétiens.
 الإِسْلامُ دِينُنا وَاللهُ رَبُّنا.|L'islam est notre religion et Allah est notre Seigneur.
-أَيْنَ ذَهَبْتُمْ؟ ذَهَبْنا إِلىٰ السُّوقِ.|Où êtes-vous allés ? Nous sommes allés au marché.
-أَحَدُهُمْ مِنَ الهِنْدِ.|L'un d'eux vient d'Inde.`,
+أَيْنَ ذَهَبْتُمْ؟ ذَهَبْنا إِلَى السُّوقِ.|Où êtes-vous allés ? Nous sommes allés au marché.
+أَحَدُهُمْ مِنَ الهِنْدِ.|L'un d'eux vient d'Inde.
+في أَيِّ كُلِّيَّةٍ أَنْتَ؟ أَنا في كُلِّيَّةِ الطِّبِّ.|Dans quelle faculté es-tu ? Je suis à la faculté de médecine.
+هُوَ هِنْدِيٌّ.|Il est indien.`,
 g:[["Pronoms pluriels","<b>نَحْنُ</b> nous — <b>أَنْتُمْ</b> vous — <b>هُمْ</b> ils.",[["نَحْنُ طُلّابٌ.","Nous sommes étudiants."]]],
 ["Suffixes pluriels","<b>ـنا</b> notre — <b>ـكُمْ</b> votre — <b>ـهُمْ</b> leur.",[["بَيْتُنا، بَيْتُكُمْ، بَيْتُهُمْ","notre / votre / leur maison"]]],
-["Passé","ذَهَبْنا (nous), ذَهَبْتُمْ (vous), ذَهَبُوا (ils).",[["أَيْنَ ذَهَبْتُمْ؟","Où êtes-vous allés ?"]]]],
+["Passé","ذَهَبْنا (nous), ذَهَبْتُمْ (vous), ذَهَبُوا (ils).",[["أَيْنَ ذَهَبْتُمْ؟","Où êtes-vous allés ?"]]],
+["L'adjectif de relation (nisba) : ـِيٌّ","On ajoute ـِيٌّ au nom d'un pays ou d'un lieu pour dire d'où l'on vient (sans ال) ; au féminin ـِيَّةٌ.",[["الهِنْدُ ← هِنْدِيٌّ","l'Inde → indien"],["اليابانُ ← يابانِيٌّ","le Japon → japonais"]]],
+["أَيُّ = quel ?","أَيُّ est suivi d'un nom indéfini au génitif (iḍāfa).",[["في أَيِّ كُلِّيَّةٍ أَنْتَ؟","Dans quelle faculté es-tu ?"]]]],
 q:[["« notre maison »","بَيْتُنا","بَيْتُكُمْ","بَيْتُهُمْ","البَيْتُنا","ـنا = notre."],
 ["« Où êtes-vous allés ? »","أَيْنَ ذَهَبْتُمْ؟","أَيْنَ ذَهَبْنا؟","أَيْنَ ذَهَبُوا؟","أَيْنَ ذَهَبْتَ؟","ـتُمْ = vous."],
 ["« Leur père est médecin »","أَبُوهُمْ طَبِيبٌ.","أَبُوكُمْ طَبِيبٌ.","أَبُوهُ طَبِيبٌ.","أَبُهُمْ طَبِيبٌ.","أَبٌ + ـهُمْ → أَبُوهُمْ."],
 ["« Nous sommes musulmans » (des hommes)","نَحْنُ مُسْلِمُونَ.","نَحْنُ مُسْلِمٌ.","أَنْتُمْ مُسْلِمُونَ.","نَحْنُ مُسْلِماتٌ.","Pluriel masculin : مُسْلِمُونَ."],
-["Réponse à « السَّلامُ عَلَيْكُمْ »","وَعَلَيْكُمُ السَّلامُ","وَعَلَيْكُمْ سَلامٌ","السَّلامُ عَلَيْنا","أَهْلًا وَعَلَيْكُمْ","On répond وَعَلَيْكُمُ السَّلامُ."]]},
+["Réponse à « السَّلامُ عَلَيْكُمْ »","وَعَلَيْكُمُ السَّلامُ","وَعَلَيْكُمُ السَّلامِ","السَّلامُ عَلَيْنا","أَهْلًا وَعَلَيْكُمْ","On répond وَعَلَيْكُمُ السَّلامُ."]]},
 
-{n:15,p:125,t:"Vous au féminin (أَنْتُنَّ), مَتىٰ, قَبْلَ",
+{n:15,p:125,t:"Vous au féminin (أَنْتُنَّ), مَتَى, قَبْلَ",
 s:"Vous (féminin), quand ?",
 w:`أَنْتُنَّ|vous (féminin pluriel)
 قَبْلَ|avant/il y a
 بَعْدَ|après/dans
-مَتىٰ|quand
+مَتَى|quand
 شَهْرٌ|mois
 أُسْبُوعٌ|semaine
 دَرْسٌ|leçon/cours
@@ -656,17 +663,17 @@ w:`أَنْتُنَّ|vous (féminin pluriel)
 ph:`مَنْ أَنْتُنَّ؟ نَحْنُ بَناتُ الشَّيْخِ عَبّاسٍ.|Qui êtes-vous ? Nous sommes les filles du cheikh Abbas.
 أَيْنَ أُمُّكُنَّ؟ هِيَ في البَيْتِ.|Où est votre mère ? Elle est à la maison.
 أَأَنْتُنَّ طالِباتٌ؟ نَعَمْ، نَحْنُ طالِباتٌ.|Êtes-vous étudiantes ? Oui, nous sommes étudiantes.
-مَتىٰ اخْتِبارُكُنَّ؟ اخْتِبارُنا بَعْدَ شَهْرٍ.|Quand est votre examen ? Notre examen est dans un mois.
-أَذَهَبْتُنَّ إِلىٰ المَدْرَسَةِ اليَوْمَ؟|Êtes-vous allées à l'école aujourd'hui ?
-ذَهَبْتُ إِلىٰ القاهِرَةِ قَبْلَ أُسْبُوعٍ.|Je suis allé au Caire il y a une semaine.
-مَتىٰ رَجَعْتَ مِنَ الرِّياضِ؟|Quand es-tu revenu de Riyad ?
+مَتَى اخْتِبارُكُنَّ؟ اخْتِبارُنا بَعْدَ شَهْرٍ.|Quand est votre examen ? Notre examen est dans un mois.
+أَذَهَبْتُنَّ إِلَى المَدْرَسَةِ اليَوْمَ؟|Êtes-vous allées à l'école aujourd'hui ?
+ذَهَبْتُ إِلَى القاهِرَةِ قَبْلَ أُسْبُوعٍ.|Je suis allé au Caire il y a une semaine.
+مَتَى رَجَعْتَ مِنَ الرِّياضِ؟|Quand es-tu revenu de Riyad ?
 خَرَجْتُ مِنَ الفَصْلِ بَعْدَ الدَّرْسِ.|Je suis sorti de la classe après le cours.
-ذَهَبْنا إِلىٰ المَسْجِدِ قَبْلَ الأَذانِ.|Nous sommes allés à la mosquée avant l'appel à la prière.
-مَتىٰ رَجَعَ أَبُوكِ؟ رَجَعَ بَعْدَ الصَّلاةِ.|Quand ton père est-il revenu ? Il est revenu après la prière.
+ذَهَبْنا إِلَى المَسْجِدِ قَبْلَ الأَذانِ.|Nous sommes allés à la mosquée avant l'appel à la prière.
+مَتَى رَجَعَ أَبُوكِ؟ رَجَعَ بَعْدَ الصَّلاةِ.|Quand ton père est-il revenu ? Il est revenu après la prière.
 أَيْنَ ذَهَبْتِ يا زَيْنَبُ؟|Où es-tu allée, Zaynab ?
 البَناتُ رَجَعْنَ مِنَ المَدْرَسَةِ.|Les filles sont revenues de l'école.`,
 g:[["Pronoms féminins","<b>أَنْتِ</b> (tu, f), <b>أَنْتُنَّ</b> (vous, f), <b>هُنَّ</b> (elles). Suffixes : <b>ـكُنَّ</b> (votre), <b>ـهُنَّ</b> (leur).",[["أُمُّكُنَّ","votre mère (à des femmes)"]]],
-["Conjugaison complète du passé","<table class=cj><tr><td>أَنا ذَهَبْتُ</td><td>نَحْنُ ذَهَبْنا</td></tr><tr><td>أَنْتَ ذَهَبْتَ</td><td>أَنْتُمْ ذَهَبْتُمْ</td></tr><tr><td>أَنْتِ ذَهَبْتِ</td><td>أَنْتُنَّ ذَهَبْتُنَّ</td></tr><tr><td>هُوَ ذَهَبَ</td><td>هُمْ ذَهَبُوا</td></tr><tr><td>هِيَ ذَهَبَتْ</td><td>هُنَّ ذَهَبْنَ</td></tr></table>",[["ذَهَبْتُ إِلىٰ المَسْجِدِ.","Je suis allé à la mosquée."]]],
+["Conjugaison complète du passé","<table class=cj><tr><td>أَنا ذَهَبْتُ</td><td>نَحْنُ ذَهَبْنا</td></tr><tr><td>أَنْتَ ذَهَبْتَ</td><td>أَنْتُمْ ذَهَبْتُمْ</td></tr><tr><td>أَنْتِ ذَهَبْتِ</td><td>أَنْتُنَّ ذَهَبْتُنَّ</td></tr><tr><td>هُوَ ذَهَبَ</td><td>هُمْ ذَهَبُوا</td></tr><tr><td>هِيَ ذَهَبَتْ</td><td>هُنَّ ذَهَبْنَ</td></tr></table>",[["ذَهَبْتُ إِلَى المَسْجِدِ.","Je suis allé à la mosquée."]]],
 ["قَبْلَ / بَعْدَ + génitif","قَبْلَ أُسْبُوعٍ = il y a une semaine ; بَعْدَ شَهْرٍ = dans un mois.",[["بَعْدَ الصَّلاةِ","après la prière"]]]],
 q:[["« Je suis allé »","ذَهَبْتُ","ذَهَبْتَ","ذَهَبَتْ","ذَهَبْتِ","ـتُ = je."],
 ["« Tu es allée » (à une femme)","ذَهَبْتِ","ذَهَبْتَ","ذَهَبَتْ","ذَهَبْتُ","ـتِ = tu (f)."],
@@ -708,7 +715,7 @@ f:`كِتابٌ|كُتُبٌ|livre|pl
 مِنْدِيلٌ|مَنادِيلُ|mouchoir|pl`,
 ph:`لِمَنْ هٰذِهِ الأَقْلامُ يا مُحَمَّدُ؟ هِيَ لِي.|À qui sont ces stylos, Mohammed ? Ils sont à moi.
 هٰذِهِ كُتُبٌ جَدِيدَةٌ.|Ce sont des livres neufs.
-أَيْنَ المَفاتِيحُ؟ هِيَ عَلىٰ المَكْتَبِ.|Où sont les clés ? Elles sont sur le bureau.
+أَيْنَ المَفاتِيحُ؟ هِيَ عَلَى المَكْتَبِ.|Où sont les clés ? Elles sont sur le bureau.
 تِلْكَ بُيُوتٌ كَبِيرَةٌ.|Ce sont de grandes maisons, là-bas.
 النُّجُومُ جَمِيلَةٌ.|Les étoiles sont belles.
 الدُّرُوسُ سَهْلَةٌ.|Les leçons sont faciles.
@@ -760,7 +767,7 @@ s:"Le duel et « combien ? »",
 w:`كَمْ|combien
 عِيدٌ|fête
 عِيدُ الفِطْرِ|Aïd al-Fitr (fête de la rupture du jeûne)
-عِيدُ الأَضْحىٰ|Aïd al-Adha (fête du sacrifice)
+عِيدُ الأَضْحَى|Aïd al-Adha (fête du sacrifice)
 سَنَةٌ|année/an
 عَجَلَةٌ|roue
 حَيٌّ|quartier
@@ -793,7 +800,7 @@ ph:`كَمْ أَخًا لَكَ يا مُحَمَّدُ؟ لِي أَخٌ وا�
 كَمْ أُخْتًا لَكَ؟ لِي أُخْتانِ.|Combien de sœurs as-tu ? J'ai deux sœurs.
 كَمْ عَجَلَةً لِلدَّرّاجَةِ؟ لَها عَجَلَتانِ.|Combien de roues a le vélo ? Il a deux roues.
 كَمْ عِيدًا في السَّنَةِ؟ في السَّنَةِ عِيدانِ.|Combien de fêtes y a-t-il dans l'année ? Il y a deux fêtes dans l'année.
-هُما عِيدُ الفِطْرِ وَعِيدُ الأَضْحىٰ.|Ce sont l'Aïd al-Fitr et l'Aïd al-Adha.
+هُما عِيدُ الفِطْرِ وَعِيدُ الأَضْحَى.|Ce sont l'Aïd al-Fitr et l'Aïd al-Adha.
 عِنْدَهُ سَيّارَتانِ صَغِيرَتانِ.|Il a deux petites voitures.
 كَمْ نافِذَةً في غُرْفَتِكَ؟ فِيها نافِذَتانِ.|Combien de fenêtres y a-t-il dans ta chambre ? Il y en a deux.
 لِمَنْ هٰذانِ الدَّفْتَرانِ؟ هُما لِي.|À qui sont ces deux cahiers ? Ils sont à moi.
@@ -843,7 +850,7 @@ f:`بَلَدٌ|بِلادٌ|pays|pl
 راكِبٌ|رُكّابٌ|passager|pl
 سُؤالٌ|أَسْئِلَةٌ|question|pl
 جَيْبٌ|جُيُوبٌ|poche|pl
-قَدِيمٌ|قُدامىٰ|ancien (personne)|pl`,
+قَدِيمٌ|قُدامَى|ancien (personne)|pl`,
 ph:`كَمْ طالِبًا جَدِيدًا في فَصْلِكَ يا شَيْخُ؟|Combien de nouveaux étudiants y a-t-il dans ta classe, cheikh ?
 فِيهِ عَشَرَةُ طُلّابٍ جُدُدٍ.|Il y a dix nouveaux étudiants.
 هُمْ مِنْ بِلادٍ مُخْتَلِفَةٍ.|Ils viennent de pays différents.
@@ -884,7 +891,7 @@ ph:`كَمْ طالِبَةً في فَصْلِكِ؟|Combien d'étudiantes y a-
 لِي خَمْسَةُ إِخْوَةٍ وَأَرْبَعُ أَخَواتٍ.|J'ai cinq frères et quatre sœurs.
 في هٰذِهِ الكَلِمَةِ ثَلاثَةُ حُرُوفٍ.|Il y a trois lettres dans ce mot.
 عِنْدِي عَشْرُ مَجَلّاتٍ.|J'ai dix revues.
-في المُسْتَشْفىٰ سَبْعُ طَبِيباتٍ وَتِسْعُ مُمَرِّضاتٍ.|À l'hôpital, il y a sept femmes médecins et neuf infirmières.
+في المُسْتَشْفَى سَبْعُ طَبِيباتٍ وَتِسْعُ مُمَرِّضاتٍ.|À l'hôpital, il y a sept femmes médecins et neuf infirmières.
 عِنْدَ عَبّاسٍ ثَمانِي دَجاجاتٍ.|Abbas a huit poules.
 في هٰذِهِ الجامِعَةِ عَشْرُ كُلِّيّاتٍ.|Il y a dix facultés dans cette université.
 عِنْدِي سِتُّ ساعاتٍ.|J'ai six montres.`,
@@ -904,7 +911,8 @@ w:`لٰكِنَّ|mais
 لَوْنٌ|couleur
 قِبْلَةٌ|qibla (direction de la prière)
 نَبِيٌّ|prophète
-ذاكَ|cela (= ذٰلِكَ)`,
+ذاكَ|cela (= ذٰلِكَ)
+أَمْ|ou (dans une question)`,
 f:`لَوْنٌ|أَلْوانٌ|couleur|pl
 كُرْسِيٌّ|كَراسِيُّ|chaise|pl
 فَصْلٌ|فُصُولٌ|classe|pl`,
@@ -918,11 +926,15 @@ ph:`مَدْرَسَتِي قَرِيبَةٌ مِنَ المَسْجِدِ.|Mon
 وَلٰكِنَّ دِينَهُمْ واحِدٌ.|Mais leur religion est une.
 رَبُّهُمْ واحِدٌ وَنَبِيُّهُمْ واحِدٌ وَقِبْلَتُهُمْ واحِدَةٌ.|Leur Seigneur est un, leur prophète est un et leur qibla est une.
 هُمْ مُسْلِمُونَ، وَالمُسْلِمُونَ إِخْوَةٌ.|Ils sont musulmans, et les musulmans sont frères.
-ذاكَ مَكْتَبُ المُدَرِّسِ.|Ça, c'est le bureau de l'enseignant.`,
+ذاكَ مَكْتَبُ المُدَرِّسِ.|Ça, c'est le bureau de l'enseignant.
+أَهٰذا قَلَمٌ أَمْ مِفْتاحٌ؟ هٰذا مِفْتاحٌ.|Est-ce un stylo ou une clé ? C'est une clé.
+أَأَنْتَ مِنَ الهِنْدِ أَمْ مِنَ الصِّينِ؟|Es-tu d'Inde ou de Chine ?`,
 g:[["لٰكِنَّ + accusatif","Le nom qui suit لٰكِنَّ prend <b>a</b> (ـَ) ; l'attribut reste au nominatif.",[["وَلٰكِنَّ دِينَهُمْ واحِدٌ.","Mais leur religion est une."]]],
 ["ذاكَ","Autre forme de ذٰلِكَ.",[["ذاكَ مَكْتَبُ المُدَرِّسِ.","Ça, c'est le bureau de l'enseignant."]]],
+["أَمْ = ou (dans une question)","Dans une question avec أَ, on relie deux choix par أَمْ. On ne répond pas par نَعَمْ / لا : on choisit.",[["أَهٰذا قَلَمٌ أَمْ مِفْتاحٌ؟","Est-ce un stylo ou une clé ?"]]],
 ["لَهُ / لَها","Il a / elle a (pour une chose aussi).",[["لِلْمَدْرَسَةِ ثَلاثَةُ أَبْوابٍ.","L'école a trois portes."]]]],
-q:[["« Mais leur religion est une »","وَلٰكِنَّ دِينَهُمْ واحِدٌ.","وَلٰكِنَّ دِينُهُمْ واحِدٌ.","وَلٰكِنَّ دِينَهُمْ واحِدًا.","وَلٰكِنَّ دِينِهِمْ واحِدٌ.","Nom après لٰكِنَّ à l'accusatif, attribut au nominatif."],
+q:[["« Est-ce un livre ou un cahier ? »","أَهٰذا كِتابٌ أَمْ دَفْتَرٌ؟","أَهٰذا كِتابٌ وَدَفْتَرٌ؟","مَنْ هٰذا كِتابٌ أَمْ دَفْتَرٌ؟","هٰذا كِتابٌ أَمْ دَفْتَرٌ.","أَمْ relie deux choix dans une question avec أَ."],
+["« Mais leur religion est une »","وَلٰكِنَّ دِينَهُمْ واحِدٌ.","وَلٰكِنَّ دِينُهُمْ واحِدٌ.","وَلٰكِنَّ دِينَهُمْ واحِدًا.","وَلٰكِنَّ دِينِهِمْ واحِدٌ.","Nom après لٰكِنَّ à l'accusatif, attribut au nominatif."],
 ["« L'école a trois portes »","لِلْمَدْرَسَةِ ثَلاثَةُ أَبْوابٍ.","لِلْمَدْرَسَةِ ثَلاثُ أَبْوابٍ.","لِلْمَدْرَسَةِ ثَلاثَةُ بابٍ.","لِلْمَدْرَسَةُ ثَلاثَةُ أَبْوابٍ.","بابٌ masculin → ثَلاثَةُ ; pluriel au génitif."],
 ["« Leurs langues sont différentes »","لُغاتُهُمْ مُخْتَلِفَةٌ.","لُغاتُهُمْ مُخْتَلِفُونَ.","لُغاتُهُمْ مُخْتَلِفٌ.","لُغاتِهِمْ مُخْتَلِفَةٌ.","Pluriel non-humain → féminin singulier."],
 ["ذاكَ est équivalent à…","ذٰلِكَ","هٰذا","تِلْكَ","هٰذِهِ","ذاكَ = ذٰلِكَ."]]},
@@ -960,7 +972,7 @@ ph:`عِنْدِي قَلَمٌ أَحْمَرُ.|J'ai un stylo rouge.
 البَقَرَةُ الصَّفْراءُ في الحَقْلِ.|La vache jaune est dans le champ.
 هٰؤُلاءِ أَطِبّاءُ وَهُمْ عُلَماءُ كِبارٌ.|Ce sont des médecins et ce sont de grands savants.`,
 g:[["Les couleurs","Masculin <b>أَفْعَلُ</b>, féminin <b>فَعْلاءُ</b>.",[["قَلَمٌ أَحْمَرُ","un stylo rouge"],["سَيّارَةٌ حَمْراءُ","une voiture rouge"]]],
-["Les diptotes (al-mamnū' min aṣ-ṣarf)","Ils ne prennent <b>jamais de tanwīn</b>. Principales catégories : noms propres féminins (زَيْنَبُ، مَكَّةُ) et masculins en ة (حَمْزَةُ، أُسامَةُ) ; en ـانُ (عُثْمانُ، كَسْلانُ) ; sur أَفْعَلُ (أَحْمَدُ، أَحْمَرُ) ; noms étrangers (إِبْراهِيمُ، لَنْدَنُ) ; pluriels en ـاءُ (أَصْدِقاءُ، فُقَراءُ) ; pluriels مَفاعِلُ / مَفاعِيلُ (مَساجِدُ، مَفاتِيحُ) ; فَعْلاءُ (حَمْراءُ).",[["فاطِمَةُ طالِبَةٌ.","Fatima est étudiante."]]],
+["Les diptotes (al-mamnū' min aṣ-ṣarf)","Ils ne prennent <b>jamais de tanwīn</b>. Principales catégories : noms propres féminins (زَيْنَبُ، مَكَّةُ) et masculins en ة (حَمْزَةُ، أُسامَةُ) ; en ـانُ (عُثْمانُ، كَسْلانُ) ; sur أَفْعَلُ (أَحْمَدُ، أَحْمَرُ) ; noms étrangers (إِبْراهِيمُ، لَنْدَنُ) ; pluriels أَفْعِلاءُ / فُعَلاءُ (أَصْدِقاءُ، فُقَراءُ — mais أَبْناءٌ، آباءٌ prennent le tanwīn) ; pluriels مَفاعِلُ / مَفاعِيلُ (مَساجِدُ، مَفاتِيحُ) ; فَعْلاءُ (حَمْراءُ).",[["فاطِمَةُ طالِبَةٌ.","Fatima est étudiante."]]],
 ["قالَ / قالَتْ","Il a dit / elle a dit.",[["قالَتْ زَيْنَبُ","Zaynab a dit"]]]],
 q:[["« une voiture rouge »","سَيّارَةٌ حَمْراءُ","سَيّارَةٌ أَحْمَرُ","سَيّارَةٌ حَمْراءٌ","سَيّارَةٌ أَحْمَرَةٌ","Féminin de أَحْمَرُ = حَمْراءُ (sans tanwīn)."],
 ["« un stylo noir »","قَلَمٌ أَسْوَدُ","قَلَمٌ أَسْوَدٌ","قَلَمٌ سَوْداءُ","قَلَمٌ السَّوْداءُ","أَسْوَدُ est diptote : pas de tanwīn."],
@@ -982,18 +994,18 @@ w:`هاتِ|donne(-moi)
 ph:`مَنْ أَنْتَ يا أَخِي؟ أَنا طالِبٌ جَدِيدٌ.|Qui es-tu, mon frère ? Je suis un nouvel étudiant.
 ما اسْمُكَ؟ اسْمِي أَحْمَدُ.|Comment t'appelles-tu ? Je m'appelle Ahmad.
 مِنْ أَيْنَ أَنْتَ؟ أَنا مِنْ باكِسْتانَ.|D'où es-tu ? Je suis du Pakistan.
-هاتِ دَفْتَرَكَ يا عَبّاسُ.|Donne ton cahier, Abbas.
-أَيْنَ عَلِيٌّ؟ ذَهَبَ إِلىٰ الرِّياضِ.|Où est Ali ? Il est allé à Riyad.
-وَأَيْنَ يَعْقُوبُ؟ ذَهَبَ إِلىٰ مَكَّةَ.|Et où est Yaqoub ? Il est allé à La Mecque.
-مَتىٰ خَرَجَ؟ خَرَجَ قَبْلَ خَمْسِ دَقائِقَ.|Quand est-il sorti ? Il est sorti il y a cinq minutes.
+هاتِ دَفْتَرَكَ يا عَبّاسُ.|Donne-moi ton cahier, Abbas.
+أَيْنَ عَلِيٌّ؟ ذَهَبَ إِلَى الرِّياضِ.|Où est Ali ? Il est allé à Riyad.
+وَأَيْنَ يَعْقُوبُ؟ ذَهَبَ إِلَى مَكَّةَ.|Et où est Yaqoub ? Il est allé à La Mecque.
+مَتَى خَرَجَ؟ خَرَجَ قَبْلَ خَمْسِ دَقائِقَ.|Quand est-il sorti ? Il est sorti il y a cinq minutes.
 هٰذا الكِتابُ لِأَحْمَدَ.|Ce livre est à Ahmad.
-ذَهَبَ خالِدٌ إِلىٰ جُدَّةَ.|Khalid est allé à Djeddah.
+ذَهَبَ خالِدٌ إِلَى جُدَّةَ.|Khalid est allé à Djeddah.
 أَبِي في لَنْدَنَ.|Mon père est à Londres.
 هٰذا بَيْتُ إِبْراهِيمَ.|C'est la maison d'Ibrahim.
-ذَهَبْتُ إِلىٰ مَساجِدَ كَثِيرَةٍ.|Je suis allé dans beaucoup de mosquées.`,
+ذَهَبْتُ إِلَى مَساجِدَ كَثِيرَةٍ.|Je suis allé dans beaucoup de mosquées.`,
 g:[["Diptote au génitif : ـَ au lieu de ـِ","Après une préposition ou en iḍāfa, le diptote prend un <b>fatha</b>.",[["مِنْ مَكَّةَ","de La Mecque"],["بَيْتُ فاطِمَةَ","la maison de Fatima"]]],
 ["Avec ال ou en iḍāfa, retour au kasra","Si le diptote a ال ou est lui-même muḍāf, il reprend ـِ.",[["في المَساجِدِ","dans les mosquées"],["في مَساجِدِ المَدِينَةِ","dans les mosquées de la ville"]]]],
-q:[["« Il est allé à La Mecque »","ذَهَبَ إِلىٰ مَكَّةَ.","ذَهَبَ إِلىٰ مَكَّةِ.","ذَهَبَ إِلىٰ مَكَّةٍ.","ذَهَبَ إِلىٰ مَكَّةُ.","Diptote au génitif → ـَ."],
+q:[["« Il est allé à La Mecque »","ذَهَبَ إِلَى مَكَّةَ.","ذَهَبَ إِلَى مَكَّةِ.","ذَهَبَ إِلَى مَكَّةٍ.","ذَهَبَ إِلَى مَكَّةُ.","Diptote au génitif → ـَ."],
 ["« la maison de Fatima »","بَيْتُ فاطِمَةَ","بَيْتُ فاطِمَةِ","بَيْتُ فاطِمَةٍ","البَيْتُ فاطِمَةَ","Diptote en muḍāf ilayhi → ـَ."],
 ["« dans les mosquées »","في المَساجِدِ","في المَساجِدَ","في المَساجِدُ","في مَساجِدٍ","Avec ال, retour au kasra."],
 ["« Je suis du Pakistan »","أَنا مِنْ باكِسْتانَ.","أَنا مِنْ باكِسْتانِ.","أَنا مِنْ باكِسْتانٍ.","أَنا مِنْ باكِسْتانُ.","Nom étranger en ـانُ → diptote."],

@@ -54,7 +54,7 @@ function gloss(){
  if(GLOSS)return GLOSS;GLOSS=new Map();
  const put=(k,v)=>{k=nAr(k).replace(/^ال/,'');if(k&&!GLOSS.has(k))GLOSS.set(k,v)};
  GLOSS.set('السلام','la paix');GLOSS.set('سلام','la paix');GLOSS.set('عليكم','sur vous');GLOSS.set('عليك','sur toi');
- 'مُحَمَّد حامِد عَلِيّ ياسِر عَمّار آمِنَة فاطِمَة زَيْنَب خالِد سَعِيد مَحْمُود أُسامَة عَبّاس يُوسُف أَحْمَد يَعْقُوب إِبْراهِيم مُوسىٰ أَنَس مَرْيَم حَمْزَة عُثْمان'.split(' ').forEach(n=>put(n,'prénom'));
+ 'مُحَمَّد حامِد عَلِيّ ياسِر عَمّار آمِنَة فاطِمَة زَيْنَب خالِد سَعِيد مَحْمُود أُسامَة عَبّاس يُوسُف أَحْمَد يَعْقُوب إِبْراهِيم مُوسَى أَنَس مَرْيَم حَمْزَة عُثْمان'.split(' ').forEach(n=>put(n,'prénom'));
  ITEMS.forEach(i=>{if(i.type==='w')put(i.ar,i.fr.split('/')[0]);if(i.type==='f')put(i.form,i.fr+(i.kind==='pl'?' (pluriel)':i.kind==='du'?' (deux)':''))});
  return GLOSS;
 }

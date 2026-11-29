@@ -55,7 +55,7 @@ function homeView(){
  const genN=withGram()?Math.max(20,c.g*2):0;
  const last=D.find(L=>L.n===S.to);
  app.innerHTML=heroCard()+`<section class="card">
- <h2 class="bil"><span>Jusqu'où as-tu étudié ?</span><span class="ar" lang="ar">إِلىٰ أَيْنَ وَصَلْتَ ؟</span></h2>
+ <h2 class="bil"><span>Jusqu'où as-tu étudié ?</span><span class="ar" lang="ar">إِلَى أَيْنَ وَصَلْتَ ؟</span></h2>
  ${seg('pick',[['lesson',bi('حَسَبَ الدَّرْسِ','Par leçon')],['page',bi('صَفْحَةٌ مُحَدَّدَةٌ','Page précise')]],'bis')}
  ${S.pick==='page'?`${lbl('Jusqu\'à la page du livre','إِلَى الصَّفْحَةِ')}
  <div class="stepper"><button type="button" id="pm" aria-label="Page précédente">−</button><input type="number" id="page" inputmode="numeric" min="${BOOK.min}" max="${BOOK.max}" step="1" placeholder="ex. 45" value="${S.page||''}" aria-label="Page du livre"><button type="button" id="pp" aria-label="Page suivante">+</button><button type="button" id="pok" class="btn" disabled>Valider</button></div>
@@ -63,7 +63,7 @@ function homeView(){
  :`<div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div>
  <div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>`}
  <p class="hint">${S.pick==='page'?(S.page?`Rien après la page ${S.page} (leçon ${S.to}) n'apparaîtra dans les questions.`:'Tu peux choisir n\'importe quelle page de 1 à '+BOOK.max+'.'):`Rien après la leçon ${S.to} n'apparaîtra dans les questions.`}</p>
- ${lbl('Difficulté','الْمُسْتَوىٰ')}${seg('diff',[['easy',bi('سَهْلٌ','Facile · 6 choix')],['medium',bi('مُتَوَسِّطٌ','Moyen · glisser-déposer')],['hard',bi('صَعْبٌ','Difficile · tout en arabe')]],'diff bis')}
+ ${lbl('Difficulté','الْمُسْتَوَى')}${seg('diff',[['easy',bi('سَهْلٌ','Facile · 6 choix')],['medium',bi('مُتَوَسِّطٌ','Moyen · glisser-déposer')],['hard',bi('صَعْبٌ','Difficile · tout en arabe')]],'diff bis')}
  <p class="hint">${{easy:'Choix multiple, en français et en arabe.',medium:'Réponses en arabe, consignes en arabe, phrases à trous.',hard:'100 % arabe : consignes, questions et explications. Tu écris la réponse.'}[S.diff]||''}</p>
  ${lbl('Que réviser ?','ماذا تُراجِعُ ؟')}${seg('what',[['all',bi('الْمُفْرَداتُ وَالْقَواعِدُ','Vocabulaire + grammaire')],['vocab',bi('الْمُفْرَداتُ','Vocabulaire')],['gram',bi('الْقَواعِدُ','Grammaire')]],'what bis')}
  ${S.what!=='gram'?`${lbl('Dans le vocabulaire :','فِي الْمُفْرَداتِ :','sublbl')}${seg('vsub',[['both',bi('الْكَلِماتُ وَالْجُمَلُ','Mots et phrases')],['words',bi('الْكَلِماتُ','Mots')],['phrases',bi('الْجُمَلُ','Phrases')]],'sub bis')}

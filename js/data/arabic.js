@@ -25,6 +25,7 @@ const arDigits=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* Règle en arabe pour les questions de grammaire écrites à la main (lessons.js, champ q),
    choisie d'après des mots-clés de la question / de l'explication française. Premier motif trouvé = règle utilisée. */
 const TOPIC_AR=[
+ [/أَمْ/,'« أَمْ » تَرْبِطُ بَيْنَ اخْتِيارَيْنِ فِي السُّؤالِ : أَهٰذا قَلَمٌ أَمْ مِفْتاحٌ ؟'],
  [/lettre (solaire|lunaire)|ne se prononce/i,'الْحُرُوفُ الشَّمْسِيَّةُ : لا نَنْطِقُ لامَ « ال » (الشَّمْسُ). الْحُرُوفُ الْقَمَرِيَّةُ : نَنْطِقُها (الْقَمَرُ).'],
  [/iḍāfa|muḍāf|2e nom|اللهِ/i,'الْمُضافُ : بِلا « ال » وَلا تَنْوِينٍ. الْمُضافُ إِلَيْهِ : مَجْرُورٌ (ـِ).'],
  [/diptote|كَسْلانُ|n'a pas de tanwīn|sans tanwīn|pas de tanwīn|PAS de tanwīn|Nom propre féminin|étranger/i,'الْمَمْنُوعُ مِنَ الصَّرْفِ : لا تَنْوِينَ لَهُ ، وَجَرُّهُ بِالْفَتْحَةِ (ـَ) ، إِلّا مَعَ « ال » أَوْ فِي الإِضافَةِ.'],
