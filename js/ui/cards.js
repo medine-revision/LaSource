@@ -26,7 +26,7 @@ function fcDeck(){
   for(const it of P)out.push(card(it,'p'))}
  if(what==='all'||what==='g'){
   for(const L of D){if(L.n<S.from||L.n>S.to)continue;
-   for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:AR(a),frontAr:true,back:t,backAr:false,rule:d,tr:f,full:bare?a:''})}
+   for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:a,frontAr:true,back:t,backAr:false,rule:d,tr:f,full:''})/* règles : voyelles TOUJOURS visibles (beaucoup de règles portent sur les terminaisons, ex. tanwīn) */}
   /* (les cartes « questions de grammaire » générées ont été retirées à la demande de l'utilisateur : « ça sert à rien ») */
  }
  if(hard&&what==='all'){

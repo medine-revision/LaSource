@@ -179,7 +179,7 @@ g:[["Prépositions + génitif","Après <b>في، عَلَى، مِنْ، إِل�
 ["هُوَ / هِيَ","Les choses ont aussi un genre : الكِتابُ → هُوَ ; الغُرْفَةُ → هِيَ.",[["أَيْنَ السّاعَةُ؟ هِيَ عَلَى السَّرِيرِ.","Où est la montre ? Elle est sur le lit."]]],
 ["مِنْ + ال → مِنَ","Devant ال, مِنْ prend un a de liaison.",[["مِنَ المَسْجِدِ","de la mosquée"]]],
 ["Le verbe au passé","ذَهَبَ (il est allé), خَرَجَ (il est sorti). Le verbe vient souvent avant le sujet.",[["خَرَجَ المُدَرِّسُ.","L'enseignant est sorti."]]],
-["Prénoms féminins : pas de tanwīn","Les prénoms féminins (آمِنَةُ، فاطِمَةُ، زَيْنَبُ) ne prennent <b>pas</b> de tanwīn (mamnū' min aṣ-ṣarf). Les prénoms masculins comme مُحَمَّدٌ ou عَلِيٌّ le prennent.",[["أَيْنَ آمِنَةُ؟","Où est Amina ?"],["أَيْنَ مُحَمَّدٌ؟","Où est Mohammed ?"]]]],
+["Prénoms féminins : pas de tanwīn","Les prénoms féminins (آمِنَةُ، فاطِمَةُ، زَيْنَبُ) ne prennent <b>pas</b> de tanwīn (mamnū' min aṣ-ṣarf). Les prénoms masculins comme مُحَمَّدٌ ou عَلِيٌّ le prennent.",[["أَيْنَ آمِنَةُ؟","Où est Amina ?"],["أَيْنَ فاطِمَةُ؟","Où est Fatima ?"]]]],
 q:[["« dans la maison »","في البَيْتِ","في البَيْتُ","في بَيْتُ","في البَيْتٌ","Après une préposition : génitif en ـِ."],
 ["Pourquoi المَكْتَبِ finit par i dans عَلَى المَكْتَبِ ?","Après une préposition, le nom est au génitif","Parce qu'il est féminin","Parce que c'est un pluriel","Parce qu'il est indéfini","عَلَى est une préposition (ḥarf jarr)."],
 ["« Il est allé à la mosquée »","ذَهَبَ إِلَى المَسْجِدِ.","خَرَجَ مِنَ المَسْجِدِ.","ذَهَبَ مِنَ المَسْجِدِ.","ذَهَبَ إِلَى المَسْجِدُ.","إِلَى = vers ; génitif ـِ."],
