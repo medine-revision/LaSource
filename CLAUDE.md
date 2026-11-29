@@ -110,6 +110,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 - **Phrases à trous** (`build.js`) : `BANK` = phrases des leçons + exemples des règles (jamais d'une leçon après `S.to`). `cloze(it)` choisit une phrase contenant le mot (de préférence une seule fois ; si répété, toutes les occurrences sont cachées), garde « الـ » devant le trou, indice `q.hint`. `PARTICLES` = petits mots jamais mis en trou. Vérification : `check` avec `q.cloze` (sans voyelles, ال facultatif).
 
+- **Pièges des mots (Facile)** : `wordGroup(it)` range chaque mot dans une famille (`gram` petits mots, `num`, `col`, `adj`, `verb`, `geo` noms propres/pays, `expr`, `misc`, `n-<catégorie>` noms) ; `distract()` prend d'abord des pièges de la **même famille** (`sameFamily`), puis des mots qui se ressemblent (un mot avec tanwīn n'est jamais `gram` : إِمامٌ ≠ أَمامَ).
 - **Pièges** : `distract()` (mots/phrases ressemblants, jamais de traduction qui se chevauche ni d'homographe), `fakeForms()` (faux pluriels/duels), `mutations()` (change la voyelle finale, ajoute/enlève ال), `fillOpts()` complète toujours à 5 mauvaises réponses.
 - **Vérification écrite** (`check`) : normalisation sans voyelles ; ال optionnel ; français sans accents/articles, alternatives séparées par `/` ; homographes acceptés si voyelles masquées ; « presque » (0.5) = compté faux mais bouton « J'avais juste ».
 - **Grammaire générée** (`generators.js`) : ~2 × le nombre de QCM fixes à chaque série. Chaque générateur a un `min` (leçon minimale). Les catégories `CAT` + `ADJOK` empêchent les phrases absurdes (« rapide » seulement pour véhicule/animal, etc.). Pour ajouter un mot à une catégorie, l'écrire **exactement** comme dans `lessons.js` (avec harakāt et tanwīn).
@@ -260,5 +261,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v29 | Onglets : S'entraîner · Cartes · Cours · Erreurs (Erreurs en dernier) | ; Page précise : message clair (« Pour l'instant : jusqu'à la leçon N… Tu peux choisir n'importe quelle page de 1 à 171 ») au lieu de « Rien après la leçon 6 »
 | v30 | Relecture complète du contenu (voir §9) : orthographe عَلَى/إِلَى, règles ajoutées (tanwīn des prénoms, nisba, أَيُّ, أَمْ), pièges et générateur corrigés |
 | v31 | Grammaire écrite : badge clair « voyelles obligatoires / pas obligatoires » + message « lettres justes, voyelle fausse » |
+| v32 | Facile plus dur : pièges de la même famille de mots (pays avec pays, adjectifs avec adjectifs, personnes avec personnes…) |
 
 Ajouter une ligne ici à chaque évolution importante.

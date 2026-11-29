@@ -3,11 +3,29 @@
 /* ---------- construction des questions ---------- */
 const dirPick=()=>S.dir==='both'?(Math.random()<.5?'ar-fr':'fr-ar'):S.dir;
 const frSet=x=>new Set(x.split('/').map(nFr).filter(Boolean));
+/* Famille d'un mot (pour des pièges du même genre : un pays avec d'autres pays, un nombre avec d'autres nombres…).
+   En Facile, les 5 mauvaises réponses viennent d'abord de la même famille, puis des mots qui se ressemblent. */
+const GRAMW=new Set('هذا هذه ذلك تلك ذاك هؤلاء اولئك هو هي انا انت نحن انتم هم هن انتن ما من اين كيف متي كم لمن اي في علي الي عند مع تحت امام خلف قبل بعد ل و ام لكن نعم لا يا هنا هناك الان اليوم ايضا جدا الذي التي فيه فيها لي عندي هذان هاتان هما بعضهم احدهم شكرا مرحبا'.split(' '));
+const NUMW=new Set('واحد واحده ثلاثه اربعه خمسه سته سبعه ثمانيه تسعه عشره ثلاث عشر نصف'.split(' '));
+const ADJW=new Set(ADJ.map(a=>nAr(a[0])).concat(COL.map(c=>nAr(c[0]))).concat('كسلان جوعان عطشان غضبان ملان سهل صعب شهير لذيذ حلو مريض حار بارد سريع رخيص واسع قليل كثير مختلف مغلق جالس واقف غني فقير مجتهد قوي ضعيف'.split(' ')));
+function wordGroup(it){
+ const k=nAr(it.ar),fr=it.fr;
+ if(/\s/.test(it.ar.trim()))return 'expr';
+ if(NUMW.has(k))return 'num';
+ if(COL.some(c=>nAr(c[0])===k))return 'col';
+ if((GRAMW.has(k)&&!/[ٌٍ]/.test(it.ar))||/^(tu|il|elle|je|nous|vous|ils|elles)\/|relatif|démonstratif|ceci|cela|celle|celui|ceux/i.test(fr))return 'gram';
+ if(/^(il |j'aime|donne)/.test(fr))return 'verb';
+ if(ADJW.has(k))return 'adj';
+ if(/^([A-ZÉÎ]|l[ae] [A-Z]|l'[A-Z])/.test(fr)&&!/^Allah/.test(fr))return 'geo';
+ const c=catOf(it.ar);return c==='skip'?'misc':'n-'+c;
+}
+const sameFamily=(a,b)=>a===b?1.2:(a.startsWith('n-')&&b.startsWith('n-'))||(a.startsWith('n-')&&b==='misc')||(a==='misc'&&b.startsWith('n-'))?.45:0;
 function distract(it,field,n=5){
  const mf=frSet(it.fr),ma=nAr(it.ar);
  const same=ITEMS.filter(o=>o.type===it.type&&o.id!==it.id&&inRange(o)&&nAr(o.ar)!==ma&&![...frSet(o.fr)].some(x=>mf.has(x)));
  const key=field==='ar'?nAr:nFr;const mine=key(it[field]);const seen=new Set([mine]);
- const scored=same.map(o=>{let s=sim(key(o[field]),mine)+(Math.abs(o.L-it.L)<=2?.25:0)+Math.random()*.25;
+ const G=it.type==='w'?wordGroup(it):null;
+ const scored=same.map(o=>{let s=sim(key(o[field]),mine)+(Math.abs(o.L-it.L)<=2?.25:0)+Math.random()*.25+(G?sameFamily(G,wordGroup(o)):0);
   if(it.type==='p'){const a=new Set(nAr(o.ar).split(' ')),b=nAr(it.ar).split(' ');s+=b.filter(x=>a.has(x)).length/b.length}
   return[s,o]}).sort((a,b)=>b[0]-a[0]);
  const res=[];for(const[,o] of shuf(scored.slice(0,9)).concat(scored.slice(9))){const k=key(o[field]);if(seen.has(k))continue;seen.add(k);res.push(o[field]);if(res.length===n)break}
