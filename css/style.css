@@ -434,3 +434,11 @@ body.noaudio [data-say]{cursor:auto}
 
 .fc-front.fc-kw{background:linear-gradient(140deg,#4a2a7a 0%,#6b3fb8 50%,#a07af0 100%)}
 .fc-ask{font-size:22px;line-height:1.8;color:#fff;background:rgba(255,255,255,.16);padding:2px 14px;border-radius:999px}
+
+/* Badge « voyelles obligatoires / pas obligatoires » sous une question à écrire */
+.harb{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;margin:4px auto 10px;padding:8px 12px;border-radius:12px;font-size:13px;max-width:100%}
+.harb .ar{font-size:18px;font-weight:700;line-height:1.7}
+.harb.on{background:light-dark(#fff3d6,#3a2f12);color:light-dark(#7a4a00,#ffd98a);border:1px solid light-dark(#f0c060,#7a5a1a)}
+.harb.on b{color:inherit}
+.harb.off{background:var(--tile2);color:var(--mut)}
+.harb .ar .ar,.harb span .ar{font-size:20px}

@@ -44,7 +44,7 @@ function show(){
  <div class="qhead"><span>Question ${qi+1} / ${Q.length} · Leçon ${q.it.L}${streak>=2?` · <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>${streak}</span>`:''}</span><span class="tag">${tagName} · ${q.it.type==='g'?(q.lv||lvl).replace(' · 6 choix',''):(q.lv||lvl)}</span></div>
  <section class="qcard">${q.askAr?`<div class="ask askar" dir="rtl" lang="ar">${esc(q.askAr)}</div>${q.askFr?`<div class="askfr">${esc(q.askFr)}</div>`:''}`:`<div class="ask">${esc(q.ask)}</div>`}
  <div class="prompt ${q.pAr?'ar':''} ${long?'long':''}" ${q.pAr?'dir="rtl"':''}>${q.pAr?esc(q.keepHar?q.prompt:showAr(q.prompt)):fmtPrompt(q.prompt)}</div>
- ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
+ ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.kind==='write'&&q.oAr?harBadge(q):''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
  ${q.pAr&&!q.cloze&&!q.it.gen?sayBtn(stripH(q.prompt)):''}
  ${body}<div id="out"></div></section>
  <div class="actions"><button class="btn ghost" id="quit">Arrêter</button></div>`;
@@ -77,9 +77,10 @@ function done(q,res,user){
  const A=q.real||q.ans;/* bonne réponse « réelle » (même quand « Aucune » était juste) */
  const sol=(q.real?`<div class="ex" style="margin:2px 0 4px">Aucune des réponses proposées n'était juste. La bonne réponse est :</div>`:'')+(q.oAr?`<div class="sol ar">${esc(q.keepHar?A:showAr(A))}</div>`:`<div class="sol">${esc(A.split('/').join(' / '))}</div>`);
  const AR=q.lvl==='medium'||q.lvl==='hard';/* Moyen / Difficile : correction en arabe */
+ const vowelOnly=!ok&&q.exact&&q.strict&&Object.keys(q.strict).length&&nAr(String(user||''))===nAr(q.ans);/* lettres justes, voyelle de fin fausse */
  const msg=AR?(ok?pick(AR_OK):res===.5?AR_NEAR:AR_BAD):ok?pick(['Correct !','Bravo !','Parfait !','Excellent !','Bien joué !']):res===.5?'Presque… vérifie l\'orthographe':'Pas tout à fait';
  const showSol=!ok||q.kind!=='qcm'||q.it.type==='p';
- $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b ${AR?'class="ar" dir="rtl"':''}>${esc(msg)}</b>${showSol||q.real?`${q.real?'':AR?`<span class="muted ar" dir="rtl">${AR_ANS}</span>`:'<span class="muted">Réponse attendue :</span>'}${sol}${q.cloze?`<div class="ex ar" dir="rtl">${esc(q.cloze.full)}</div>`:''}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok?exHTML(q):''}</div>${ok?'':whyHTML(q)}
+ $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b ${AR?'class="ar" dir="rtl"':''}>${esc(msg)}</b>${vowelOnly?`<div class="ex exar ar" dir="rtl">الْحُرُوفُ صَحِيحَةٌ ، وَلٰكِنَّ الْحَرَكَةَ فِي آخِرِ الْكَلِمَةِ خَطَأٌ.</div><div class="ex exfr">Les lettres sont justes, mais la voyelle de fin est fausse.</div>`:''}${showSol||q.real?`${q.real?'':AR?`<span class="muted ar" dir="rtl">${AR_ANS}</span>`:'<span class="muted">Réponse attendue :</span>'}${sol}${q.cloze?`<div class="ex ar" dir="rtl">${esc(q.cloze.full)}</div>`:''}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok?exHTML(q):''}</div>${ok?'':whyHTML(q)}
  <div class="actions">${!ok&&q.kind==='write'?'<button class="btn ghost" id="ovr">J\'avais juste</button>':''}<button class="btn" id="nx">${qi+1<Q.length?'Suivant':'Voir le résultat'}</button></div>`;
  if(ok)score++;else errs.push({q,user});
  logMistake(q,user,ok);
@@ -103,4 +104,14 @@ function finish(){window.scrollTo(0,0);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const pr=app.querySelector('.ring .pr');if(pr)pr.style.strokeDashoffset=326.7*(1-pct/100)}));
  {const el=$('#pc'),t0=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=t=>{const k=red?1:Math.min(1,(t-t0)/1100);el.textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  const r=$('#redo');if(r)r.onclick=()=>start(null,shuf(items));
+}
+
+/* Réponse écrite en arabe : badge clair « voyelles obligatoires ou non ».
+   Grammaire stricte (q.strict) : voyelle de fin obligatoire sur les mots indiqués ; sinon les voyelles sont facultatives. */
+function harBadge(q){
+ const P=q.strict?Object.keys(q.strict).map(Number):[];
+ if(!P.length)return `<div class="harb off"><span class="ar" dir="rtl" lang="ar">الْحَرَكاتُ غَيْرُ مَطْلُوبَةٍ</span><span>Voyelles pas obligatoires : écris juste les lettres.</span></div>`;
+ const n=gWords(q.ans).length,ord=i=>i===0?'1er':(i+1)+'e';
+ const where=n===1?'':P.length===n?' sur chaque mot':' sur le '+P.sort((x,y)=>x-y).map(ord).join(' et le ')+' mot (en lisant de droite à gauche)';
+ return `<div class="harb on"><span class="ar" dir="rtl" lang="ar">الْحَرَكَةُ فِي آخِرِ الْكَلِمَةِ مَطْلُوبَةٌ</span><span>Voyelle de fin <b>obligatoire</b>${where}. Les autres voyelles ne sont pas obligatoires.</span></div>`;
 }
