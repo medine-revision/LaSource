@@ -12,4 +12,6 @@ idx.write_text(s, encoding='utf-8')
 m = ROOT / 'js' / 'main.js'
 t = re.sub(r"const APP_VERSION='[^']*'", f"const APP_VERSION='{v}'", m.read_text(encoding='utf-8'))
 m.write_text(t, encoding='utf-8')
+sw = ROOT / 'sw.js'
+sw.write_text(re.sub(r"const V='[^']*'", f"const V='{v}'", sw.read_text(encoding='utf-8')), encoding='utf-8')
 print('Version :', v)

@@ -446,3 +446,6 @@ body.noaudio [data-say]{cursor:auto}
 
 /* Consignes sur le devant des cartes : lisibles sur le dégradé */
 .fc-front .fc-tr{color:rgba(255,255,255,.9)}
+
+/* PWA : bouton « Installer l'appli » (bas de page, discret) */
+.instbtn{margin:10px 0 6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}

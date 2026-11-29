@@ -42,6 +42,7 @@
 16 ter. **Cours bilingue** : chaque leçon affiche le titre **français à gauche** (`L.tf`, sans arabe, `TITLE_FR`) et le titre **arabe à droite** (`L.ta`, `TITLE_AR`), dans `js/data/toc.js` ; les infos (pages, mots, règles) dessous. Rubriques aussi bilingues : Dans le livre / فِي الْكِتابِ, Résumé / الْخُلاصَةُ, Grammaire / الْقَواعِدُ, Vocabulaire / الْمُفْرَداتُ, Phrases / أَمْثِلَةٌ. `L.t` (titre mixte) reste utilisé ailleurs.
 16 quater. **Onglet « Cartes » (flash cards)** (`js/ui/cards.js`) : on choisit les leçons (mêmes `S.from`/`S.to`, via `pickLesson` qui appelle `render()`), le **côté visible** (`S.fcSide` = `ar` / `fr`) et le **type** (`S.fcWhat` = `all` / `p` phrases à traduire / `g` règles : exemple arabe → retrouver la règle ; **les mots ont été retirés** à la demande de l'utilisateur, ancien `w` → `all`). **Vraie carte** : on la fait glisser du doigt (swipe sur téléphone : `touch-action:none` sur `.fc`, un petit coup rapide suffit) et elle suit (rotation 3D en direct, reflet de lumière `--shine`), au lâcher elle finit de se retourner (> 60°) ou revient ; un simple toucher la retourne dans le sens de l'endroit touché (gauche/droite → axe Y, haut/bas → axe X ; clavier : espace, flèches) ; petit soulèvement (`.lift`). Perspective sur `.fc` (sinon pas de 3D). **Niveaux des cartes** (`S.fcLvl`) : Facile = phrases courtes (≤ 5 mots) + exemples des règles, **avec** voyelles ; Moyen = **sans voyelles** côté arabe (voyelles au dos, `full`) : toutes les phrases + règles (les cartes de questions de grammaire générées, kind `q`, ont été **retirées** : « ça sert à rien ») ; Difficile = sans voyelles + **contenu compliqué** : phrases longues (≥ 6 mots), **mots difficiles** (kind `w`, `wordScore` ≥ 2 : longueur, hamza, shadda, leçon ≥ 13 ; dégradé violet `.fc-kw`), pluriels brisés / duels / féminins à trouver (kind `f`). Mots et formes seulement avec « Tout ». Couleurs en **dégradés vifs, texte blanc** : devant bleu La Source pour les phrases (`.fc-kp`), bleu-turquoise pour les règles (`.fc-kg`), dos **vert émeraude** ; halo de lumière (`.fc-face::before`) et étiquette en pastille. Animations coupées si `prefers-reduced-motion`. « ✓ Je savais » → carte suivante ; « ↺ À revoir » → la carte revient à la fin du paquet. **Consigne claire sur chaque carte** (`FC_ASK`/`fcAsk`, arabe + français même en Difficile) : règle → « ما الْقاعِدَةُ فِي هٰذا الْمِثالِ ؟ · Quelle règle… », grammaire générée → « اُكْتُبْهُ صَحِيحًا… · Mets ces mots ensemble… », phrases/mots → traduis ; au dos d'une règle « La règle · الْقاعِدَةُ ». Rien n'est noté dans « Mes erreurs ». L'onglet « Mes erreurs » s'appelle « Erreurs » dans la barre (place).
 16 quinquies. **Son désactivé partout** (« ça ne fonctionne pas très bien ») : `AUDIO=false` dans `theme-audio.js` → `sayBtn()` renvoie '', les clics `data-say` sont ignorés, classe `noaudio` sur body cache `.say` et `.sayhint`. Remettre `AUDIO=true` pour le réactiver.
+16 sexies. **PWA (appli installable, marche sans internet)** : `manifest.webmanifest` (nom « Médine 1 », couleurs La Source, icônes `icons/` faites à partir du logo) + `sw.js` (service worker). Page = réseau d'abord puis copie ; CSS/JS (`?v=`) = copie d'abord ; polices Google gardées dans `m1-fonts`. `bump_version.py` met aussi à jour `V` dans `sw.js` → nouveau cache, ancien effacé, la page se recharge toute seule (pas pendant une série). Enregistré dans `main.js` seulement en https/localhost et hors claude.ai. Bas de page : bouton discret « 📲 Installer l'appli » (Android/PC, `beforeinstallprompt`) ou aide iPhone (Partager → Sur l'écran d'accueil). `build_single.py` retire manifest/icône (pas de PWA dans la version un seul fichier). **Tout nouveau fichier JS doit être ajouté à la liste `JS` de `sw.js`.**
 17. Toujours **pousser sur `main`** après une modification demandée (l'utilisateur veut voir la dernière version en ligne directement).
 
 ## 3. Arborescence
@@ -66,7 +67,10 @@ js/quiz/session.js      Tirage (draw), affichage (show), correction (done), rés
 js/ui/cours.js          Onglet Cours (« Dans le livre », résumé, grammaire, vocabulaire), « Revoir la leçon », « Pourquoi ? »
 js/ui/errors.js         Onglet « Mes erreurs » (errorsView)
 js/ui/cards.js          Onglet « Cartes » (flash cards : fcDeck, cardsView, fcShow, fcEnd)
-js/main.js              APP_VERSION + démarrage
+js/main.js              APP_VERSION + démarrage + enregistrement PWA / bouton « Installer »
+sw.js                   Service worker (hors ligne) — liste des fichiers gardés, version V
+manifest.webmanifest    Description de l'appli installable (nom, icônes, couleurs)
+icons/                  Icônes de l'appli (192, 512, maskable, apple 180)
 tools/check_data.mjs    Vérifie le contenu (format, doublons, résumés manquants)
 tools/smoke_test.py     Test navigateur complet (3 niveaux, 160 questions, pas d'erreur)
 tools/bump_version.py   Met à jour ?v= et APP_VERSION (à lancer avant chaque push)
@@ -193,7 +197,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 **Corriger une page du livre** → `js/data/toc.js` (`TOC[n] = [début, fin, sommaire]`). Rien d'autre à changer.
 
-**Ajouter un onglet** → bouton `<button role="tab" id="tab-x">` dans index.html, vue `xView()` dans un fichier `js/ui/x.js` (ajouté à index.html avant main.js), entrée `x:()=>xView()` dans `TABS` (home.js).
+**Ajouter un onglet** → bouton `<button role="tab" id="tab-x">` dans index.html, vue `xView()` dans un fichier `js/ui/x.js` (ajouté à index.html avant main.js **et à la liste `JS` de sw.js**), entrée `x:()=>xView()` dans `TABS` (home.js).
 
 **Ajouter une fenêtre** → `openPanel(entête, contenu, (e,close)=>{…})` (utils.js).
 
@@ -264,5 +268,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v32 | Facile plus dur : pièges de la même famille de mots (pays avec pays, adjectifs avec adjectifs, personnes avec personnes…) |
 | v33 | Cartes : consigne claire sur chaque carte (trouve la règle / mets ensemble correctement / traduis), « Je savais / À revoir » expliqué ; pluriel français corrigé (« deux jeunes filles ») |
 | v34 | Cartes : questions de grammaire générées retirées ; swipe sur téléphone (dans tous les sens, petit coup rapide) |
+| v35 | **PWA** : appli installable (icône La Source sur l'écran d'accueil), marche sans internet, mises à jour automatiques ; bouton « Installer l'appli » / aide iPhone en bas de page |
 
 Ajouter une ligne ici à chaque évolution importante.

@@ -13,6 +13,7 @@ Site gratuit de révision du **Tome 1 de Médine** (vocabulaire + grammaire, fra
 - **Cartes** (flash cards) : phrases à traduire ou règles de grammaire à reconnaître, arabe ou français d'abord ; on retourne la carte en la faisant glisser du doigt (ou d'un toucher).
 - **Mes erreurs** : toutes les fautes gardées sur l'appareil avec leur explication, et un bouton pour les réviser.
 - **Cours** : pour chaque leçon, le sommaire du livre avec les pages, un résumé, la grammaire, le vocabulaire et des phrases.
+- **Appli installable (PWA)** : « Installer l'appli » (Android / PC) ou, sur iPhone, Partager → Sur l'écran d'accueil. Après une première ouverture avec internet, **tout marche hors ligne** ; les mises à jour arrivent toutes seules.
 - Clavier arabe à l'écran (téléphone) et clavier du PC converti en arabe ; mode nuit ; aucun compte nécessaire (prénom facultatif pour les appareils partagés).
 
 ## Structure
@@ -23,7 +24,9 @@ js/data/            CONTENU : leçons, pages du livre (version française), rés
 js/core/            outils, liste des questions, générateur de grammaire, réglages et profils
 js/quiz/            construction des questions, clavier arabe, glisser-déposer, déroulement d'une série
 js/ui/              thème et voix, accueil, cours, « Mes erreurs »
-js/main.js          démarrage
+js/main.js          démarrage (+ PWA)
+sw.js               service worker : garde le site sur le téléphone (hors ligne)
+manifest.webmanifest, icons/   appli installable (nom, icônes)
 tools/              vérification du contenu, test complet dans le navigateur, version, fichier unique
 docs/CONTENU.md     comment corriger ou ajouter du contenu
 CLAUDE.md           documentation technique complète (architecture, règles, procédures)
