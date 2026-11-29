@@ -447,5 +447,11 @@ body.noaudio [data-say]{cursor:auto}
 /* Consignes sur le devant des cartes : lisibles sur le dégradé */
 .fc-front .fc-tr{color:rgba(255,255,255,.9)}
 
-/* PWA : bouton « Installer l'appli » (bas de page, discret) */
-.instbtn{margin:10px 0 6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+/* PWA : bouton « Télécharger l'application » (bas de page) + fenêtre d'explication */
+.instbtn{margin:14px 0 8px;min-height:52px;padding:10px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#4fa6ee,#2f6fd0);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 22px -12px rgba(47,111,208,.8);display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}
+.instbtn small{font-weight:400;font-size:12px;opacity:.9}
+.ihead{display:flex;gap:14px;align-items:center;margin-bottom:12px}.ihead img{border-radius:16px;flex:none}
+.ititle{font-size:16px;margin:14px 0 4px}
+.isteps{margin:6px 0 12px;padding-left:22px;line-height:1.6}.isteps li{margin:6px 0}
+.ikey{display:inline-block;min-width:24px;text-align:center;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--tile)}
+.iother{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}.iother summary{cursor:pointer;font-weight:600;min-height:28px}
