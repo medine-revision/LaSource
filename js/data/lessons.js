@@ -498,7 +498,7 @@ ph:`كَيْفَ حالُكِ يا بِنْتُ؟|Comment vas-tu, jeune fille ?
 خَرَجَتْ آمِنَةُ مِنَ البَيْتِ.|Amina est sortie de la maison.
 السَّلامُ عَلَيْكَ يا سَيِّدِي.|Que la paix soit sur vous, monsieur.
 خالَتِي مُدَرِّسَةٌ في المَدْرَسَةِ المُتَوَسِّطَةِ.|Ma tante maternelle est enseignante au collège.`,
-g:[["Verbe au passé avec un sujet féminin","On ajoute <b>تْ</b>. Devant ال : <b>تِ</b>.",[["ذَهَبَتْ أُمِّي.","Ma mère est allée."],["جَلَسَتِ الطّالِبَةُ.","L'étudiante s'est assise."]]],
+g:[["Verbe au passé avec un sujet féminin","On ajoute <b>تْ</b>. Devant ال : <b>تِ</b>.",[["ذَهَبَتْ أُمِّي.","Ma mère est partie."],["جَلَسَتِ الطّالِبَةُ.","L'étudiante s'est assise."]]],
 ["Le sujet du verbe (fā'il)","Il est au nominatif (ـُ).",[["خَرَجَ المُدَرِّسُ.","L'enseignant est sorti."]]],
 ["الَّتِي","Relatif féminin singulier (« qui »).",[["الفَتاةُ الَّتِي مَعَكِ","la jeune fille qui est avec toi"]]],
 ["La famille","Côté père : <b>عَمٌّ / عَمَّةٌ</b>. Côté mère : <b>خالٌ / خالَةٌ</b>.",[["الخالُ أَخُو الأُمِّ.","Le khāl est le frère de la mère."]]]],
@@ -804,13 +804,13 @@ ph:`كَمْ أَخًا لَكَ يا مُحَمَّدُ؟ لِي أَخٌ وا�
 عِنْدَهُ سَيّارَتانِ صَغِيرَتانِ.|Il a deux petites voitures.
 كَمْ نافِذَةً في غُرْفَتِكَ؟ فِيها نافِذَتانِ.|Combien de fenêtres y a-t-il dans ta chambre ? Il y en a deux.
 لِمَنْ هٰذانِ الدَّفْتَرانِ؟ هُما لِي.|À qui sont ces deux cahiers ? Ils sont à moi.
-لِمَنْ هاتانِ المِسْطَرَتانِ؟|À qui sont ces deux règles ?
+لِمَنْ هاتانِ المِسْطَرَتانِ؟|À qui sont ces deux règles (à tracer) ?
 صَلاةُ الفَجْرِ رَكْعَتانِ.|La prière de l'aube fait deux rak'as.
 في هٰذا الحَيِّ مَدْرَسَتانِ.|Dans ce quartier, il y a deux écoles.
 لِي عَيْنانِ وَأُذُنانِ وَيَدانِ وَرِجْلانِ.|J'ai deux yeux, deux oreilles, deux mains et deux pieds.
 هٰذانِ الطَّبِيبانِ مِنْ إِنْجِلْتَرا.|Ces deux médecins sont d'Angleterre.`,
 g:[["Le duel (muthannā)","<b>ـانِ</b> au nominatif, <b>ـَيْنِ</b> à l'accusatif / génitif. ة devient ت.",[["كِتابٌ ← كِتابانِ","un livre → deux livres"],["سَيّارَةٌ ← سَيّارَتانِ","une voiture → deux voitures"]]],
-["هٰذانِ / هاتانِ / هُما","Ces deux (m / f) ; eux deux.",[["هاتانِ المِسْطَرَتانِ","ces deux règles"]]],
+["هٰذانِ / هاتانِ / هُما","Ces deux (m / f) ; eux deux.",[["هاتانِ المِسْطَرَتانِ","ces deux règles (à tracer)"]]],
 ["Accord au duel","L'adjectif se met aussi au duel.",[["سَيّارَتانِ صَغِيرَتانِ","deux petites voitures"]]],
 ["كَمْ + singulier à l'accusatif","Après كَمْ : nom <b>singulier, indéfini, en ـًا</b>.",[["كَمْ أَخًا لَكَ؟","Combien de frères as-tu ?"]]]],
 q:[["« Combien de frères as-tu ? »","كَمْ أَخًا لَكَ؟","كَمْ أَخٌ لَكَ؟","كَمْ إِخْوَةً لَكَ؟","كَمْ الأَخُ لَكَ؟","كَمْ + singulier accusatif indéfini."],
@@ -923,18 +923,18 @@ ph:`مَدْرَسَتِي قَرِيبَةٌ مِنَ المَسْجِدِ.|Mon
 فِيهِ نافِذَتانِ كَبِيرَتانِ.|Il y a deux grandes fenêtres.
 في فَصْلِنا عَشَرَةُ طُلّابٍ مِنْ بِلادٍ مُخْتَلِفَةٍ.|Dans notre classe, il y a dix étudiants de pays différents.
 لُغاتُهُمْ مُخْتَلِفَةٌ وَأَلْوانُهُمْ مُخْتَلِفَةٌ.|Leurs langues sont différentes et leurs couleurs sont différentes.
-وَلٰكِنَّ دِينَهُمْ واحِدٌ.|Mais leur religion est une.
-رَبُّهُمْ واحِدٌ وَنَبِيُّهُمْ واحِدٌ وَقِبْلَتُهُمْ واحِدَةٌ.|Leur Seigneur est un, leur prophète est un et leur qibla est une.
+وَلٰكِنَّ دِينَهُمْ واحِدٌ.|Mais leur religion est la même.
+رَبُّهُمْ واحِدٌ وَنَبِيُّهُمْ واحِدٌ وَقِبْلَتُهُمْ واحِدَةٌ.|Ils ont le même Seigneur, le même prophète et la même qibla.
 هُمْ مُسْلِمُونَ، وَالمُسْلِمُونَ إِخْوَةٌ.|Ils sont musulmans, et les musulmans sont frères.
 ذاكَ مَكْتَبُ المُدَرِّسِ.|Ça, c'est le bureau de l'enseignant.
 أَهٰذا قَلَمٌ أَمْ مِفْتاحٌ؟ هٰذا مِفْتاحٌ.|Est-ce un stylo ou une clé ? C'est une clé.
 أَأَنْتَ مِنَ الهِنْدِ أَمْ مِنَ الصِّينِ؟|Es-tu d'Inde ou de Chine ?`,
-g:[["لٰكِنَّ + accusatif","Le nom qui suit لٰكِنَّ prend <b>a</b> (ـَ) ; l'attribut reste au nominatif.",[["وَلٰكِنَّ دِينَهُمْ واحِدٌ.","Mais leur religion est une."]]],
+g:[["لٰكِنَّ + accusatif","Le nom qui suit لٰكِنَّ prend <b>a</b> (ـَ) ; l'attribut reste au nominatif.",[["وَلٰكِنَّ دِينَهُمْ واحِدٌ.","Mais leur religion est la même."]]],
 ["ذاكَ","Autre forme de ذٰلِكَ.",[["ذاكَ مَكْتَبُ المُدَرِّسِ.","Ça, c'est le bureau de l'enseignant."]]],
 ["أَمْ = ou (dans une question)","Dans une question avec أَ, on relie deux choix par أَمْ. On ne répond pas par نَعَمْ / لا : on choisit.",[["أَهٰذا قَلَمٌ أَمْ مِفْتاحٌ؟","Est-ce un stylo ou une clé ?"]]],
-["لَهُ / لَها","Il a / elle a (pour une chose aussi).",[["لِلْمَدْرَسَةِ ثَلاثَةُ أَبْوابٍ.","L'école a trois portes."]]]],
+["لِـ / لَهُ / لَها = avoir","لِـ + nom, ou لَهُ (il a) / لَها (elle a), sert aussi pour une chose : « l'école a… ».",[["هِيَ مَدْرَسَةٌ كَبِيرَةٌ، لَها ثَلاثَةُ أَبْوابٍ.","C'est une grande école, elle a trois portes."],["لِلْمَدْرَسَةِ ثَلاثَةُ أَبْوابٍ.","L'école a trois portes."]]]],
 q:[["« Est-ce un livre ou un cahier ? »","أَهٰذا كِتابٌ أَمْ دَفْتَرٌ؟","أَهٰذا كِتابٌ وَدَفْتَرٌ؟","مَنْ هٰذا كِتابٌ أَمْ دَفْتَرٌ؟","هٰذا كِتابٌ أَمْ دَفْتَرٌ.","أَمْ relie deux choix dans une question avec أَ."],
-["« Mais leur religion est une »","وَلٰكِنَّ دِينَهُمْ واحِدٌ.","وَلٰكِنَّ دِينُهُمْ واحِدٌ.","وَلٰكِنَّ دِينَهُمْ واحِدًا.","وَلٰكِنَّ دِينِهِمْ واحِدٌ.","Nom après لٰكِنَّ à l'accusatif, attribut au nominatif."],
+["« Mais leur religion est la même »","وَلٰكِنَّ دِينَهُمْ واحِدٌ.","وَلٰكِنَّ دِينُهُمْ واحِدٌ.","وَلٰكِنَّ دِينَهُمْ واحِدًا.","وَلٰكِنَّ دِينِهِمْ واحِدٌ.","Nom après لٰكِنَّ à l'accusatif, attribut au nominatif."],
 ["« L'école a trois portes »","لِلْمَدْرَسَةِ ثَلاثَةُ أَبْوابٍ.","لِلْمَدْرَسَةِ ثَلاثُ أَبْوابٍ.","لِلْمَدْرَسَةِ ثَلاثَةُ بابٍ.","لِلْمَدْرَسَةُ ثَلاثَةُ أَبْوابٍ.","بابٌ masculin → ثَلاثَةُ ; pluriel au génitif."],
 ["« Leurs langues sont différentes »","لُغاتُهُمْ مُخْتَلِفَةٌ.","لُغاتُهُمْ مُخْتَلِفُونَ.","لُغاتُهُمْ مُخْتَلِفٌ.","لُغاتِهِمْ مُخْتَلِفَةٌ.","Pluriel non-humain → féminin singulier."],
 ["ذاكَ est équivalent à…","ذٰلِكَ","هٰذا","تِلْكَ","هٰذِهِ","ذاكَ = ذٰلِكَ."]]},
