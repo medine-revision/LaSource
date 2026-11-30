@@ -131,7 +131,7 @@ q:[["« La porte est ouverte »","البابُ مَفْتُوحٌ.","بابٌ م
 ["كِتابٌ avec l'article devient…","الكِتابُ","الكِتابٌ","كِتابُ","الكِتابٌّ","Avec ال, jamais de tanwīn."],
 ["Dans quel mot le ل de ال ne se prononce PAS ?","السُّكَّرُ","القَمَرُ","البابُ","الوَلَدُ","س est une lettre solaire : as-sukkaru."],
 ["Dans quel mot le ل de ال se prononce ?","القَلَمُ","الطّالِبُ","الرَّجُلُ","النَّجْمُ","ق est une lettre lunaire : al-qalamu."],
-["« Le garçon est assis »","الوَلَدُ جالِسٌ.","وَلَدٌ جالِسٌ.","الوَلَدُ جالِسُ.","جالِسٌ الوَلَدُ.","Le sujet vient en premier, défini."],
+["« Le garçon est assis »","الوَلَدُ جالِسٌ.","وَلَدٌ جالِسٌ.","الوَلَدُ جالِسُ.","الوَلَدُ الجالِسُ.","Sujet défini + attribut indéfini (الوَلَدُ الجالِسُ = « le garçon assis », ce n'est pas une phrase)."],
 ["Dans السُّكَّرُ حُلْوٌ, l'attribut (khabar) est…","حُلْوٌ","السُّكَّرُ","ال","il n'y en a pas","Le khabar est la partie indéfinie qui informe sur le sujet."]]},
 
 {n:4,p:27,t:"Les prépositions, أَيْنَ, هُوَ / هِيَ",
@@ -313,7 +313,7 @@ w:`لِمَنْ|à qui
 لِـ|à/pour (appartenance)
 أَمامَ|devant
 خَلْفَ|derrière
-مُسْتَشْفَى|hôpital
+مُسْتَشْفًى|hôpital
 الآنَ|maintenant
 سَبُّورَةٌ|tableau (noir)
 المِحْرابُ|mihrab/niche de prière
@@ -376,7 +376,7 @@ ph:`العَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ.|L'arabe est une 
 التُّفّاحُ فاكِهَةٌ لَذِيذَةٌ.|La pomme est un fruit délicieux.
 العُصْفُورُ طائِرٌ صَغِيرٌ.|Le moineau est un petit oiseau.
 أَيْنَ المُدَرِّسُ الجَدِيدُ؟ هُوَ في الفَصْلِ.|Où est le nouvel enseignant ? Il est en classe.
-مَنْ ذٰلِكَ الرَّجُلُ الطَّوِيلُ الَّذِي خَرَجَ الآنَ مِنَ الفَصْلِ؟|Qui est cet homme grand qui vient de sortir de la classe ?
+مَنْ ذٰلِكَ الرَّجُلُ الطَّوِيلُ الَّذِي خَرَجَ الآنَ مِنَ الفَصْلِ؟|Qui est cet homme de grande taille qui vient de sortir de la classe ?
 هُوَ المُدِيرُ الجَدِيدُ.|C'est le nouveau directeur.
 القاهِرَةُ مَدِينَةٌ كَبِيرَةٌ.|Le Caire est une grande ville.
 أَنا جَوْعانُ وَعَطْشانُ.|J'ai faim et j'ai soif.
@@ -410,7 +410,7 @@ w:`اسْمِي|mon nom
 واحِدٌ|un (seul)
 واحِدَةٌ|une (seule)
 طِفْلٌ|enfant/bébé
-فَتىً|jeune homme
+فَتًى|jeune homme
 مَعَ|avec
 عِنْدَ|chez/auprès de
 عِنْدِي|j'ai
@@ -432,7 +432,7 @@ ph:`ما اسْمُكَ؟ اسْمِي مُحَمَّدٌ.|Comment t'appelles-tu
 مَعِي طِفْلٌ صَغِيرٌ.|J'ai un petit enfant avec moi.
 أَيْنَ أَنْتِ يا آمِنَةُ؟ أَنا هُنا.|Où es-tu, Amina ? Je suis ici.`,
 g:[["Les pronoms suffixes","ـِي (mon), ـكَ (ton, m), ـكِ (ton, f), ـهُ (son, à lui), ـها (son, à elle). Un nom avec suffixe est défini : jamais de ال.",[["كِتابِي، كِتابُكَ، كِتابُكِ، كِتابُهُ، كِتابُها","mon / ton / ton / son / son livre"]]],
-["أَبٌ et أَخٌ","Avec un suffixe (sauf ـِي) ils s'allongent : أَبُو، أَخُو.",[["أَبُوكَ، أَخُوهُ","ton père, son frère"],["أَبِي","mon père (avec ـِي : pas d'allongement)"]]],
+["أَبٌ et أَخٌ","Avec un suffixe (sauf ـِي), au nominatif, ils s'allongent : أَبُوكَ، أَخُوهُ.",[["أَبُوكَ، أَخُوهُ","ton père, son frère"],["أَبِي","mon père (avec ـِي : pas d'allongement)"]]],
 ["Avoir : عِنْدِي / لِي","عِنْدَ + suffixe (chez) ; لِـ + suffixe (pour les liens familiaux). Négation : ما عِنْدِي.",[["عِنْدِي سَيّارَةٌ.","J'ai une voiture."],["لِي أَخٌ.","J'ai un frère."]]]],
 q:[["« ton livre » (à un garçon)","كِتابُكَ","كِتابُكِ","الكِتابُكَ","كِتابٌكَ","ـكَ pour un homme, sans ال ni tanwīn."],
 ["« son père » (à lui)","أَبُوهُ","أَبُوها","أَبُهُ","أَبُوكَ","أَبٌ + ـهُ → أَبُوهُ."],
@@ -554,7 +554,7 @@ f:`طالِبٌ|طُلّابٌ|étudiant|pl
 طَوِيلٌ|طِوالٌ|grand (taille)|pl
 قَصِيرٌ|قِصارٌ|petit (taille)|pl
 جَدِيدٌ|جُدُدٌ|nouveau|pl
-فَتىً|فِتْيانٌ|jeune homme|pl
+فَتًى|فِتْيانٌ|jeune homme|pl
 بِنْتٌ|بَناتٌ|fille|pl
 طالِبَةٌ|طالِباتٌ|étudiante|pl
 مُدَرِّسَةٌ|مُدَرِّساتٌ|enseignante|pl
@@ -571,7 +571,7 @@ f:`طالِبٌ|طُلّابٌ|étudiant|pl
 ضَعِيفٌ|ضُعَفاءُ|faible|pl
 عالِمٌ|عُلَماءُ|savant|pl
 وَزِيرٌ|وُزَراءُ|ministre|pl`,
-ph:`مَنْ هٰؤُلاءِ؟ هُمْ طُلّابٌ جُدُدٌ.|Qui sont-ils ? Ce sont de nouveaux étudiants.
+ph:`مَنْ هٰؤُلاءِ؟ هُمْ طُلّابٌ جُدُدٌ.|Qui sont ces gens ? Ce sont de nouveaux étudiants.
 مِنْ أَيْنَ هُمْ؟ هُمْ مِنْ أَمْرِيكا.|D'où sont-ils ? Ils sont d'Amérique.
 أَهُمْ زُمَلاؤُكَ؟ نَعَمْ، هُمْ زُمَلائِي.|Sont-ils tes camarades ? Oui, ce sont mes camarades.
 هٰؤُلاءِ طُلّابٌ مُجْتَهِدُونَ.|Ce sont des étudiants studieux.

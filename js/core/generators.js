@@ -87,7 +87,7 @@ const LONGOK=new Set('قَلَمٌ سِكِّينٌ مِسْطَرَةٌ شار�
 const NOT_OWNED=new Set('حافِلَةٌ طائِرَةٌ'.split(' '));/* on ne dit pas « le bus du médecin » */
 /* personnes qu'on peut « avoir » : « mon frère », « ton professeur » — pas « son pèlerin » ; زَوْجٌ seulement pour une femme */
 const SUF_HUM=new Set('أُمٌّ أَبٌ أَخٌ أُخْتٌ بِنْتٌ ابْنٌ عَمٌّ خالٌ عَمَّةٌ خالَةٌ زَوْجٌ وَلَدٌ طِفْلٌ صَدِيقٌ زَمِيلٌ مُدَرِّسٌ مُدَرِّسَةٌ أُسْتاذٌ مُدِيرٌ طَبِيبٌ'.split(' '));
-const KIDS=new Set('وَلَدٌ طِفْلٌ بِنْتٌ فَتاةٌ فَتىً'.split(' '));
+const KIDS=new Set('وَلَدٌ طِفْلٌ بِنْتٌ فَتاةٌ فَتًى'.split(' '));
 const ADULT_ONLY=new Set('دُكّانٌ سَيّارَةٌ شَرِكَةٌ فُنْدُقٌ طائِرَةٌ حافِلَةٌ مَكْتَبٌ'.split(' '));
 function nouns(){
  return ITEMS.filter(i=>i.type==='w'&&i.L<=S.to&&!/\s/.test(i.ar)&&/ٌ/.test(i.ar)&&!i.ar.startsWith('ال')&&!NOTN.has(i.ar))
@@ -106,7 +106,7 @@ const deW=x=>/^[aeiouyhâàéèêîïôû]/i.test(x)?"d'"+x:'de '+x;
 /* Pronom indépendant correspondant à chaque suffixe (pour les questions en arabe) */
 const SUF_PRON={'ي':'أَنا','كَ':'أَنْتَ','كِ':'أَنْتِ','هُ':'هُوَ','ها':'هِيَ','نا':'نَحْنُ','كُمْ':'أَنْتُمْ','هُمْ':'هُمْ','كُنَّ':'أَنْتُنَّ','هُنَّ':'هُنَّ'};
 const GENS=[
- {min:1,f(N){const n=pick(N);const far=S.to>=2&&Math.random()<.4&&(!n.f||S.to>=7);const D4=[['هٰذا',1,0,0],['هٰذِهِ',6,1,0],['ذٰلِكَ',2,0,1],['تِلْكَ',7,1,1]].filter(d=>d[1]<=S.to);
+ {min:1,f(N){const n=pick(N.filter(x=>!['skip','abs'].includes(catOf(x.ar))));if(!n)return null;/* pas « Ceci est une visite » */const far=S.to>=2&&Math.random()<.4&&(!n.f||S.to>=7);const D4=[['هٰذا',1,0,0],['هٰذِهِ',6,1,0],['ذٰلِكَ',2,0,1],['تِلْكَ',7,1,1]].filter(d=>d[1]<=S.to);
   const ok=D4.find(d=>d[2]===(n.f?1:0)&&d[3]===(far?1:0))[0]+' '+n.ar;
   const bad=D4.map(d=>d[0]+' '+n.ar).concat([S.to>=8?(far?'ذٰلِكَ':'هٰذا')+' '+defN(n.ar):n.ar+' هٰذا',(n.f?'هٰذا':'هٰذِهِ')+' '+nom(n.ar),'هٰذا '+nom(n.ar)]);
   return mk(`« ${far?'Cela (loin)':'Ceci'} est … » avec ${n.ar} (${n.fr})`,ok,shuf(bad),`${n.ar} est ${n.f?'féminin':'masculin'} et ${far?'éloigné':'proche'}.`,n.L,'dem',{q:`اسْمُ إِشارَةٍ لِلْ${far?'بَعِيدِ':'قَرِيبِ'} + ${n.ar}`,ex:`${n.ar} ${n.f?'مُؤَنَّثٌ':'مُذَكَّرٌ'} وَ${far?'بَعِيدٌ':'قَرِيبٌ'} ← ${ok.split(' ')[0]}.`})}},
@@ -130,7 +130,7 @@ const GENS=[
   return mk(`« Combien ${deW(plFr(n.fr))} ? » — ${n.ar}`,'كَمْ '+accI(n.ar)+'؟',shuf(['كَمْ '+n.ar+'؟','كَمْ '+defN(n.ar)+'؟',pl?'كَمْ '+pl.form+'؟':'كَمْ '+genI(n.ar)+'؟','كَمْ '+genI(n.ar)+'؟']),'كَمْ + nom singulier, indéfini, à l\'accusatif (ـًا).',Math.max(18,n.L),'kam',{q:`كَمْ + ${n.ar} ؟`,ex:'بَعْدَ « كَمْ » : اسْمٌ مُفْرَدٌ ، نَكِرَةٌ ، مَنْصُوبٌ (ـًا).'})}},
  {min:19,f(){const P=ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&i.L<=S.to&&/[ٌُ]$/.test(i.form)).filter(i=>!ADJBASE.has(i.base)).map(i=>({...i,f:FEM.has(i.base)||stem(i.base).endsWith('ة')})).filter(i=>S.to>=20||!i.f);if(!P.length)return null;
   const p=pick(P);const k=Math.random()*8|0;const pg=p.form.endsWith('ٌ')?p.form.replace(/ٌ$/,'ٍ'):p.form.replace(/ُ$/,'َ');const R=p.f?NUM_F:NUM_M,W=p.f?NUM_M:NUM_F;
-  return mk(`« ${k+3} × ${p.fr} » — ${p.base} (pluriel : ${p.form})`,R[k]+' '+pg,shuf([W[k]+' '+pg,R[k]+' '+genI(p.base),W[k]+' '+p.form,R[k]+' '+p.form]),`${p.base} est ${p.f?'féminin → nombre sans ة':'masculin → nombre avec ة'} ; nom au pluriel et au génitif.`,Math.max(19,p.L),'num',{q:`${arDigits(k+3)} + ${p.base} (الْجَمْعُ : ${p.form})`,ex:`${p.base} ${p.f?'مُؤَنَّثٌ ← الْعَدَدُ بِلا ة':'مُذَكَّرٌ ← الْعَدَدُ بِـ ة'} ، وَالْمَعْدُودُ جَمْعٌ مَجْرُورٌ.`})}},
+  return mk(`« ${['trois','quatre','cinq','six','sept','huit','neuf','dix'][k]} ${plFr(p.fr)} » — ${p.base} (pluriel : ${p.form})`,R[k]+' '+pg,shuf([W[k]+' '+pg,R[k]+' '+genI(p.base),W[k]+' '+p.form,R[k]+' '+p.form]),`${p.base} est ${p.f?'féminin → nombre sans ة':'masculin → nombre avec ة'} ; nom au pluriel et au génitif.`,Math.max(19,p.L),'num',{q:`${arDigits(k+3)} + ${p.base} (الْجَمْعُ : ${p.form})`,ex:`${p.base} ${p.f?'مُؤَنَّثٌ ← الْعَدَدُ بِلا ة':'مُذَكَّرٌ ← الْعَدَدُ بِـ ة'} ، وَالْمَعْدُودُ جَمْعٌ مَجْرُورٌ.`})}},
  {min:16,f(){const P=ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&i.L<=S.to&&!/ى$/.test(i.form)&&!ADJBASE.has(i.base));if(!P.length)return null;const p=pick(P);
   const hum=(p.L===13&&p.base!=='حَقْلٌ')||p.base==='راكِبٌ';const ok=(hum?'هٰؤُلاءِ ':'هٰذِهِ ')+p.form;
   return mk(`« Ce sont des … » (proche) avec ${p.form}, pluriel de ${p.base} (${p.fr})`,ok,shuf([(hum?'هٰذِهِ ':'هٰؤُلاءِ ')+p.form,'هٰذا '+p.form,(hum?'هٰؤُلاءِ ':'هٰذِهِ ')+p.base]),hum?'Personnes → هٰؤُلاءِ.':'Choses / animaux au pluriel → féminin singulier : هٰذِهِ.',Math.max(16,p.L),'hum',{q:`اسْمُ إِشارَةٍ لِلْقَرِيبِ + ${p.form}`,ex:hum?'لِلْعاقِلِ فِي الْجَمْعِ : هٰؤُلاءِ.':'جَمْعُ غَيْرِ الْعاقِلِ مِثْلُ الْمُفْرَدِ الْمُؤَنَّثِ ← هٰذِهِ.'})}},

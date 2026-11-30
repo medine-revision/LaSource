@@ -190,6 +190,11 @@ function buildQ(it){
 }
 
 /* ---------- vérification ---------- */
+/* Tous les mots / formes connus (sans voyelles) : une réponse qui est un AUTRE vrai mot (مَسْجِدٌ au lieu de مَساجِدُ,
+   مُدَرِّسٌ au lieu de مَدْرَسَةٌ) est fausse, pas « presque » (le « presque » est pour une faute de frappe). */
+let KNOWN_AR=null;
+const knownAr=()=>KNOWN_AR||(KNOWN_AR=new Set(ITEMS.flatMap(i=>[i.ar,i.base,i.form].filter(Boolean).map(x=>nAr(x).replace(/^ال/,'')))));
+const otherWord=(u,a)=>{const k=knownAr(),x=u.replace(/^ال/,'');return x!==a.replace(/^ال/,'')&&k.has(x)};
 function check(q,user){
  if(q.target==='fr'){
   const u=nFr(user);if(!u)return 0;const alts=q.ans.split('/').map(nFr).filter(Boolean);
@@ -198,9 +203,9 @@ function check(q,user){
   if(alts.includes(u)||homo.includes(u))return 1;return alts.some(a=>a.length>4&&sim(a,u)>=.85)?.5:0;
  }
  const u=nAr(user);if(!u)return 0;const a=nAr(q.ans);
- if(q.cloze){const st=x=>x.replace(/^ال/,'');return st(u)===st(a)?1:lev(st(u),st(a))===1&&a.length>4?.5:0}
+ if(q.cloze){const st=x=>x.replace(/^ال/,'');return st(u)===st(a)?1:lev(st(u),st(a))===1&&a.length>4&&!otherWord(u,a)?.5:0}
  const strip=x=>x.split(' ').map(w=>w.replace(/^(و?)ال/,'$1')).join(' ');
  if(u===a||strip(u)===strip(a))return 1;
  if(q.it.type==='p'){const s=sim(u,a);return s>=.92?1:s>=.75?.5:0}
- return sim(strip(u),strip(a))>=.8&&a.length>3?.5:0;
+ return sim(strip(u),strip(a))>=.8&&a.length>3&&!otherWord(u,a)?.5:0;
 }
