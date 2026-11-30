@@ -15,13 +15,23 @@ JS = r"""()=>{const bad=[];let n=0;
  const AR=[[/[ًٌٍ][ء-ئب-وي]/,'tanwīn au milieu'],[/[َُِْ][َُِْ]/,'deux voyelles collées'],[/(^|\s)ال[تثدذرزسشصضطظلن][َُِْ]/,'ال solaire sans shadda']];
  const FR=[[/le\/la|un\(e\)|\(e\)|mon \/ ma|son \/ sa|ton \/ ta| × /,'français mal formé']];
  const ABS=[[/في الدَّرّاجَةِ/,'dans le vélo'],[/(مَنادِيلُ|المِنْدِيلُ|القَمِيصُ|الكِتابُ|قُمْصانُ|القُمْصانُ|الكُتُبُ|المَجَلّاتُ) .*مَكْسُور/,'tissu/papier cassé'],[/^(فَمانِ|أَنْفانِ)$/,'deux bouches/nez'],[/زَوْجُ(هُمْ|هُنَّ|كُمْ|كُنَّ|نا)/,'mari partagé'],[/(أَزْواجٍ|آباءٍ|أُمَّهاتٍ)$/,'nombre absurde'],[/^كَمْ ا/,'كَمْ devant hamzat al-waṣl']];
- for(let to=1;to<=23;to++){S.from=1;S.to=to;for(let r=0;r<60;r++)for(const g of genQ(20)){n++;const all=[g.ok,...g.bad];
+ for(let to=1;to<=23;to++){S.from=1;S.to=to;for(let r=0;r<60;r++)for(const g of genLive(20)){n++;const all=[g.ok,...g.bad];
   if(all.slice(1).some(x=>x.trim()===g.ok.trim()))bad.push('réponse aussi parmi les pièges : '+g.q+' → '+g.ok);
   if(new Set(all.map(x=>x.trim())).size!==all.length)bad.push('doublon : '+all.join(' / '));
   for(const x of all)for(const[re,m] of AR)if(re.test(x))bad.push(m+' : '+x+'   ('+g.q+')');
   for(const[re,m] of FR)if(re.test(g.q))bad.push(m+' : '+g.q);
   for(const[re,m] of ABS)if(re.test(g.ok))bad.push(m+' : '+g.ok);
   if(!g.qa||!g.exa)bad.push('pas de version arabe : '+g.q);}}
+ /* banque fixe : mêmes contrôles sur les 1000 questions */
+ for(const r of GBANK){n++;const g={q:r[2],ok:r[3],bad:r[4],qa:r[6],exa:r[7]};const all=[g.ok,...g.bad];
+  if(all.slice(1).some(x=>x.trim()===g.ok.trim()))bad.push('BANQUE réponse parmi les pièges : '+g.q);
+  if(new Set(all.map(x=>x.trim())).size!==all.length)bad.push('BANQUE doublon : '+all.join(' / '));
+  for(const x of all)for(const[re,m] of AR)if(re.test(x))bad.push('BANQUE '+m+' : '+x);
+  for(const[re,m] of FR)if(re.test(g.q))bad.push('BANQUE '+m+' : '+g.q);
+  for(const[re,m] of ABS)if(re.test(g.ok))bad.push('BANQUE '+m+' : '+g.ok);
+  if(!g.qa||!g.exa)bad.push('BANQUE pas de version arabe : '+g.q);
+  if(all.length<4)bad.push('BANQUE moins de 3 pièges : '+g.q);}
+ if(GBANK.length!==1000)bad.push('la banque doit contenir 1000 questions : '+GBANK.length);
  return {n,bad:[...new Set(bad)]}}"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'))
