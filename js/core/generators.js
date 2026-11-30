@@ -21,7 +21,7 @@ const CAT={hum:'مُدَرِّسٌ طالِبٌ طَبِيبٌ تاجِرٌ رَ
  abs:'دَرْسٌ كَلِمَةٌ لُغَةٌ اخْتِبارٌ سُؤالٌ',
  nature:'جَبَلٌ بَحْرٌ نَهْرٌ حَقْلٌ',
  cont:'حَقِيبَةٌ ثَلّاجَةٌ قِدْرٌ كُوبٌ جَيْبٌ فِنْجانٌ دُرْجٌ',
- surf:'مَكْتَبٌ سَرِيرٌ كُرْسِيٌّ سَبُّورَةٌ',
+ surf:'مَكْتَبٌ سَرِيرٌ كُرْسِيٌّ سَبُّورَةٌ دَرّاجَةٌ',
  open:'بابٌ نافِذَةٌ حَقِيبَةٌ دُكّانٌ مَسْجِدٌ مَكْتَبَةٌ ثَلّاجَةٌ مَطْعَمٌ',
  skip:'دَقِيقَةٌ قَهْوَةٌ فاكِهَةٌ بَيْضَةٌ رِيالٌ قِرْشٌ اسْمٌ عِيدٌ سَنَةٌ شَهْرٌ أُسْبُوعٌ يَوْمٌ ثَمَنٌ نِصْفٌ زِيارَةٌ دِينٌ رَبٌّ رَسُولٌ نَبِيٌّ حالٌ لَوْنٌ قِبْلَةٌ رَكْعَةٌ حَرْفٌ نَجْمٌ قَمَرٌ شَمْسٌ حَجَرٌ إِمامٌ'};
 const CATS={};for(const[k,v] of Object.entries(CAT))v.split(' ').forEach(w=>{(CATS[w]=CATS[w]||new Set()).add(k)});
@@ -29,7 +29,7 @@ const catOf=a=>{const c=CATS[a];if(!c)return 'obj';for(const k of ['hum','nature
 const isOpen=a=>!!(CATS[a]&&CATS[a].has('open'));
 const hasTag=(a,t)=>!!(CATS[a]&&CATS[a].has(t));
 /* Prépositions : on n'associe que des noms qui ont du sens (« dans la chambre », pas « vers le sac »). */
-const PREPS=[['في','dans',n=>['place','veh'].includes(catOf(n.ar))||hasTag(n.ar,'cont')],
+const PREPS=[['في','dans',n=>(['place','veh'].includes(catOf(n.ar))&&n.ar!=='دَرّاجَةٌ')||hasTag(n.ar,'cont')],/* « sur le vélo », pas « dans le vélo » */
  ['عَلَى','sur',n=>hasTag(n.ar,'surf')],
  ['مِنْ','de',n=>catOf(n.ar)==='place'],
  ['إِلَى','vers',n=>['place','hum'].includes(catOf(n.ar))]];
@@ -45,6 +45,9 @@ const plain=N=>N.filter(x=>catOf(x.ar)!=='skip'&&!FAMILY.has(x.ar));
 const ADJOK={'grand':'hum place veh ani body obj nature','petit':'hum place veh ani body obj nature','nouveau':'hum place veh obj','ancien':'place veh obj','beau':'hum place veh ani body obj nature','propre':'place veh obj','sale':'place veh obj','loin':'place nature','proche':'place nature','cassé':'veh obj','lourd':'obj','léger':'obj','long':'hum obj','court':'hum obj','rapide':'veh ani','facile':'abs','difficile':'abs','bon marché':'veh obj','spacieux':'place'};
 const adjFits=(a,n)=>{if(a[2]==='ouvert'||a[2]==='fermé')return isOpen(n.ar);if(KIN.has(n.ar))return false;/* pas « un petit mari », « l'oncle est nouveau » */
  if(['nouveau'].includes(a[2])&&catOf(n.ar)==='hum'&&!ROLES.has(n.ar))return false;/* « nouveau » : seulement un rôle (étudiant, enseignant…) */
+ if(a[2]==='cassé'&&SOFT.has(n.ar))return false;/* pas « les mouchoirs sont cassés » */
+ if(['lourd','léger'].includes(a[2])&&n.ar==='جَيْبٌ')return false;
+ if(['nouveau','ancien'].includes(a[2])&&n.ar==='بَلَدٌ')return false;
  if(['long','court'].includes(a[2])&&catOf(n.ar)!=='hum'&&!LONGOK.has(n.ar))return false;/* pas « les chaises sont courtes » */const c=catOf(n.ar);return c!=='skip'&&(ADJOK[a[2]]||'').split(' ').includes(c)};
 function pairNA(N){const As=ADJ.filter(x=>x[3]<=S.to);for(let t=0;t<40;t++){const n=pick(N),a=pick(As);if(adjFits(a,n))return[n,a]}return[null,null]}
 const ADJBASE=new Set(ADJ.map(a=>a[0]).concat(['غَنِيٌّ','فَقِيرٌ','مُجْتَهِدٌ','قَوِيٌّ','ضَعِيفٌ','قَدِيمٌ']));
@@ -87,6 +90,8 @@ const LONGOK=new Set('قَلَمٌ سِكِّينٌ مِسْطَرَةٌ شار�
 const NOT_OWNED=new Set('حافِلَةٌ طائِرَةٌ'.split(' '));/* on ne dit pas « le bus du médecin » */
 /* personnes qu'on peut « avoir » : « mon frère », « ton professeur » — pas « son pèlerin » ; زَوْجٌ seulement pour une femme */
 const SUF_HUM=new Set('أُمٌّ أَبٌ أَخٌ أُخْتٌ بِنْتٌ ابْنٌ عَمٌّ خالٌ عَمَّةٌ خالَةٌ زَوْجٌ وَلَدٌ طِفْلٌ صَدِيقٌ زَمِيلٌ مُدَرِّسٌ مُدَرِّسَةٌ أُسْتاذٌ مُدِيرٌ طَبِيبٌ'.split(' '));
+const SOFT=new Set('مِنْدِيلٌ قَمِيصٌ مَجَلَّةٌ دَفْتَرٌ كِتابٌ جَيْبٌ وَرَقٌ'.split(' '));/* tissu / papier : jamais « cassé » */
+const ODD_COUNT=new Set('فَمٌ أَنْفٌ أَبٌ أُمٌّ زَوْجٌ'.split(' '));/* pas « deux bouches », « dix maris », « trois mères » */
 const KIDS=new Set('وَلَدٌ طِفْلٌ بِنْتٌ فَتاةٌ فَتًى'.split(' '));
 const ADULT_ONLY=new Set('دُكّانٌ سَيّارَةٌ شَرِكَةٌ فُنْدُقٌ طائِرَةٌ حافِلَةٌ مَكْتَبٌ'.split(' '));
 function nouns(){
@@ -101,8 +106,9 @@ function mk(q,ok,bad,ex,L,g,ar){const seen=new Set([ok]);const b=[];for(const x 
 const artFr=x=>{x=x.split('/')[0].trim();return /^[aeiouyhâàéèêîïôû]/i.test(x)?"l'"+x:'le/la '+x};
 /* « de l'élève », « du/de la directeur » ; pluriel français simple ; « de » / « d' » */
 const deFr=x=>{x=x.split('/')[0].trim();return /^[aeiouyhâàéèêîïôû]/i.test(x)?"de l'"+x:'du/de la '+x};
-const plFr=x=>{x=x.split('/')[0].replace(/\s*\(.*\)/,'').trim();let stop=false;return x.split(' ').map(w=>{if(/^(de|du|d'|à|en)$/.test(w)||/^d'/.test(w))stop=true;return stop?w:/[sxz]$/.test(w)?w:/(eau|au|eu)$/.test(w)?w+'x':/al$/.test(w)?w.slice(0,-2)+'aux':w+'s'}).join(' ')};
-const deW=x=>/^[aeiouyhâàéèêîïôû]/i.test(x)?"d'"+x:'de '+x;
+const PL_IRR={'œil':'yeux','ciel':'cieux'};
+const plFr=x=>{x=x.split('/')[0].replace(/\s*\(.*\)/,'').trim();if(PL_IRR[x])return PL_IRR[x];let stop=false;return x.split(' ').map(w=>{if(/^(de|du|d'|à|en)$/.test(w)||/^d'/.test(w))stop=true;return stop?w:/[sxz]$/.test(w)?w:/(eau|au|eu)$/.test(w)?w+'x':/al$/.test(w)?w.slice(0,-2)+'aux':w+'s'}).join(' ')};
+const deW=x=>/^[aeiouyhâàéèêîïôûœ]/i.test(x)?"d'"+x:'de '+x;
 /* Pronom indépendant correspondant à chaque suffixe (pour les questions en arabe) */
 const SUF_PRON={'ي':'أَنا','كَ':'أَنْتَ','كِ':'أَنْتِ','هُ':'هُوَ','ها':'هِيَ','نا':'نَحْنُ','كُمْ':'أَنْتُمْ','هُمْ':'هُمْ','كُنَّ':'أَنْتُنَّ','هُنَّ':'هُنَّ'};
 const GENS=[
@@ -121,14 +127,15 @@ const GENS=[
  {min:5,f(N){let A,B;for(let t=0;t<40&&!B;t++){A=pick(N);const NB=N.filter(x=>x.ar!==A.ar&&idafaOk(A,x));if(NB.length)B=pick(NB)}if(!B)return null;
   return mk(`« ${frNP(A,true)} ${deN(B)} » — ${A.ar} + ${B.ar}`,nom(A.ar)+' '+defG(B.ar),shuf([defN(A.ar)+' '+defG(B.ar),A.ar+' '+defG(B.ar),nom(A.ar)+' '+defN(B.ar)]),'Iḍāfa : 1er nom sans ال ni tanwīn, 2e nom au génitif.',Math.max(A.L,B.L),'idafa',{q:`إِضافَةٌ : ${A.ar} + ${defN(B.ar)}`,ex:'الْمُضافُ : بِلا « ال » وَلا تَنْوِينٍ. الْمُضافُ إِلَيْهِ : مَجْرُورٌ (ـِ).'})}},
  {min:10,f(N){const n=pick(N.filter(x=>!/[يى]ّ?$/.test(stem(x.ar))&&(catOf(x.ar)!=='skip'||x.ar==='اسْمٌ')&&catOf(x.ar)!=='nature'&&!frPl(x)&&(catOf(x.ar)!=='hum'||SUF_HUM.has(x.ar))));if(!n)return null;const av=SUF.filter(s=>s[2]<=S.to&&!(n.ar==='زَوْجٌ'&&!['ي','كِ','ها'].includes(s[0]))&&!(catOf(n.ar)==='body'&&['نا','كُمْ','هُمْ','كُنَّ','هُنَّ'].includes(s[0])));/* pas « leur pied » */const s=pick(av);const ok=withSuf(n.ar,s[0]);
-  return mk(`« ${possFr(s[0],n)} » (${n.ar})`,ok,shuf(shuf(av.filter(x=>x!==s)).slice(0,2).map(x=>withSuf(n.ar,x[0])).concat(['ال'+ok,tStem(n.ar)+'ٌ'+s[0]])),`Suffixe ـ${s[0]} ; pas de ال${stem(n.ar).endsWith('ة')?', et ة devient ت':''}.`,n.L,'suf',{q:`${n.ar} + ${SUF_PRON[s[0]]}`,ex:`${SUF_PRON[s[0]]} ← ـ${s[0]} ؛ لا « ال » وَلا تَنْوِينَ${stem(n.ar).endsWith('ة')?' ، وَالتّاءُ الْمَرْبُوطَةُ ← ت':''}.`})}},
+  const oth=shuf(av.filter(x=>x!==s));const defRaw=x=>SUN.includes(x[0])?'ال'+x[0]+'ّ'+x.slice(1):'ال'+x;
+  return mk(`« ${possFr(s[0],n)} » (${n.ar})`,ok,shuf(oth.slice(0,3).map(x=>withSuf(n.ar,x[0])).concat([defRaw(ok)])),`Suffixe ـ${s[0]} ; pas de ال${stem(n.ar).endsWith('ة')?', et ة devient ت':''}.`,n.L,'suf',{q:`${n.ar} + ${SUF_PRON[s[0]]}`,ex:`${SUF_PRON[s[0]]} ← ـ${s[0]} ؛ لا « ال » وَلا تَنْوِينَ${stem(n.ar).endsWith('ة')?' ، وَالتّاءُ الْمَرْبُوطَةُ ← ت':''}.`})}},
  {min:13,f(){const v=pick(VERB.filter(x=>x[3]<=S.to));const av=PRON.filter(p=>p[2]<=S.to);const p=pick(av);const F=x=>v[0]+v[1]+x[3];
   return mk(`Passé de ${v[0]+v[1]+'َ'} (${v[2]}) avec ${p[0]} (${p[1]})`,F(p),shuf(shuf(av.filter(x=>x!==p)).map(F)),`${p[0]} → terminaison ـ${p[3]}`,Math.max(p[2],v[3]),'conj',{q:`الْماضِي : ${p[0]} + ${v[0]+v[1]+'َ'}`,ex:`مَعَ « ${p[0]} » يَنْتَهِي الْفِعْلُ الْماضِي بِـ ـ${p[3]} : ${F(p)}.`})}},
- {min:18,f(N){const n=pick(plain(N));if(!n)return null;const t=tStem(n.ar);const pl=ITEMS.find(i=>i.type==='f'&&i.kind==='pl'&&i.base===n.ar);
+ {min:18,f(N){const n=pick(plain(N).filter(x=>!ODD_COUNT.has(x.ar)));if(!n)return null;const t=tStem(n.ar);const pl=ITEMS.find(i=>i.type==='f'&&i.kind==='pl'&&i.base===n.ar);
   return mk(`« deux ${plFr(n.fr)} » (sujet de la phrase) — ${n.ar}`,t+'انِ',shuf([t+'َيْنِ',stem(n.ar)+(stem(n.ar).endsWith('ة')?'انِ':'ونَ'),pl?pl.form:t+'اتٌ',t+'انُ']),'Duel sujet : ـانِ (ة devient ت). ـَيْنِ seulement après préposition ou en complément.',Math.max(18,n.L),'du',{q:`الْمُثَنّى (مُبْتَدَأٌ) : ${n.ar}`,ex:'الْمُثَنّى : ـانِ فِي الرَّفْعِ ، وَـَيْنِ فِي النَّصْبِ وَالْجَرِّ. التّاءُ الْمَرْبُوطَةُ ← ت.'})}},
- {min:18,f(N){const n=pick(plain(N));if(!n)return null;const pl=ITEMS.find(i=>i.type==='f'&&i.kind==='pl'&&i.base===n.ar);
-  return mk(`« Combien ${deW(plFr(n.fr))} ? » — ${n.ar}`,'كَمْ '+accI(n.ar)+'؟',shuf(['كَمْ '+n.ar+'؟','كَمْ '+defN(n.ar)+'؟',pl?'كَمْ '+pl.form+'؟':'كَمْ '+genI(n.ar)+'؟','كَمْ '+genI(n.ar)+'؟']),'كَمْ + nom singulier, indéfini, à l\'accusatif (ـًا).',Math.max(18,n.L),'kam',{q:`كَمْ + ${n.ar} ؟`,ex:'بَعْدَ « كَمْ » : اسْمٌ مُفْرَدٌ ، نَكِرَةٌ ، مَنْصُوبٌ (ـًا).'})}},
- {min:19,f(){const P=ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&i.L<=S.to&&/[ٌُ]$/.test(i.form)).filter(i=>!ADJBASE.has(i.base)).map(i=>({...i,f:FEM.has(i.base)||stem(i.base).endsWith('ة')})).filter(i=>S.to>=20||!i.f);if(!P.length)return null;
+ {min:18,f(N){const n=pick(plain(N).filter(x=>!ODD_COUNT.has(x.ar)));if(!n)return null;const K=/^ا/.test(n.ar)?'كَمِ ':'كَمْ ';/* كَمِ ابْنًا : liaison devant hamzat al-waṣl */const pl=ITEMS.find(i=>i.type==='f'&&i.kind==='pl'&&i.base===n.ar);
+  return mk(`« Combien ${deW(plFr(n.fr))} ? » — ${n.ar}`,K+accI(n.ar)+'؟',shuf([K+n.ar+'؟','كَمِ '+defN(n.ar)+'؟',pl?'كَمْ '+pl.form+'؟':K+genI(n.ar)+'؟',K+genI(n.ar)+'؟']),'كَمْ + nom singulier, indéfini, à l\'accusatif (ـًا).',Math.max(18,n.L),'kam',{q:`كَمْ + ${n.ar} ؟`,ex:'بَعْدَ « كَمْ » : اسْمٌ مُفْرَدٌ ، نَكِرَةٌ ، مَنْصُوبٌ (ـًا).'})}},
+ {min:19,f(){const P=ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&i.L<=S.to&&/[ٌُ]$/.test(i.form)).filter(i=>!ADJBASE.has(i.base)&&!ODD_COUNT.has(i.base)).map(i=>({...i,f:FEM.has(i.base)||stem(i.base).endsWith('ة')})).filter(i=>S.to>=20||!i.f);if(!P.length)return null;
   const p=pick(P);const k=Math.random()*8|0;const pg=p.form.endsWith('ٌ')?p.form.replace(/ٌ$/,'ٍ'):p.form.replace(/ُ$/,'َ');const R=p.f?NUM_F:NUM_M,W=p.f?NUM_M:NUM_F;
   return mk(`« ${['trois','quatre','cinq','six','sept','huit','neuf','dix'][k]} ${plFr(p.fr)} » — ${p.base} (pluriel : ${p.form})`,R[k]+' '+pg,shuf([W[k]+' '+pg,R[k]+' '+genI(p.base),W[k]+' '+p.form,R[k]+' '+p.form]),`${p.base} est ${p.f?'féminin → nombre sans ة':'masculin → nombre avec ة'} ; nom au pluriel et au génitif.`,Math.max(19,p.L),'num',{q:`${arDigits(k+3)} + ${p.base} (الْجَمْعُ : ${p.form})`,ex:`${p.base} ${p.f?'مُؤَنَّثٌ ← الْعَدَدُ بِلا ة':'مُذَكَّرٌ ← الْعَدَدُ بِـ ة'} ، وَالْمَعْدُودُ جَمْعٌ مَجْرُورٌ.`})}},
  {min:16,f(){const P=ITEMS.filter(i=>i.type==='f'&&i.kind==='pl'&&i.L<=S.to&&!/ى$/.test(i.form)&&!ADJBASE.has(i.base));if(!P.length)return null;const p=pick(P);
