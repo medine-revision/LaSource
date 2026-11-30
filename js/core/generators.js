@@ -47,7 +47,9 @@ const adjFits=(a,n)=>{if(a[2]==='ouvert'||a[2]==='fermé')return isOpen(n.ar);if
  if(['nouveau'].includes(a[2])&&catOf(n.ar)==='hum'&&!ROLES.has(n.ar))return false;/* « nouveau » : seulement un rôle (étudiant, enseignant…) */
  if(a[2]==='cassé'&&SOFT.has(n.ar))return false;/* pas « les mouchoirs sont cassés » */
  if(['grand','petit'].includes(a[2])&&catOf(n.ar)==='hum'&&!['وَلَدٌ','طِفْلٌ','بِنْتٌ'].includes(n.ar))return false;/* كَبِيرٌ / صَغِيرٌ pour un adulte = âgé / jeune : pas « le petit ministre » */
- if(['lourd','léger'].includes(a[2])&&NOHEAVY.has(n.ar))return false;/* pas « la fenêtre est lourde » *//* pas « les mouchoirs sont cassés » */
+ if(['lourd','léger'].includes(a[2])&&NOHEAVY.has(n.ar))return false;
+ if(a[2]==='léger'&&['مَكْتَبٌ','سَرِيرٌ','ثَلّاجَةٌ'].includes(n.ar))return false;/* pas « les bureaux sont légers » */
+ if(n.ar==='جَيْبٌ'&&['nouveau','ancien','bon marché'].includes(a[2]))return false;/* pas « la fenêtre est lourde » *//* pas « les mouchoirs sont cassés » */
  if(['lourd','léger'].includes(a[2])&&n.ar==='جَيْبٌ')return false;
  if(['nouveau','ancien'].includes(a[2])&&n.ar==='بَلَدٌ')return false;
  if(['long','court'].includes(a[2])&&catOf(n.ar)!=='hum'&&!LONGOK.has(n.ar))return false;/* pas « les chaises sont courtes » */const c=catOf(n.ar);return c!=='skip'&&(ADJOK[a[2]]||'').split(' ').includes(c)};
@@ -93,7 +95,7 @@ const LONGOK=new Set('قَلَمٌ سِكِّينٌ مِسْطَرَةٌ شار�
 const NOT_OWNED=new Set('حافِلَةٌ طائِرَةٌ'.split(' '));/* on ne dit pas « le bus du médecin » */
 /* personnes qu'on peut « avoir » : « mon frère », « ton professeur » — pas « son pèlerin » ; زَوْجٌ seulement pour une femme */
 const SUF_HUM=new Set('أُمٌّ أَبٌ أَخٌ أُخْتٌ بِنْتٌ ابْنٌ عَمٌّ خالٌ عَمَّةٌ خالَةٌ زَوْجٌ وَلَدٌ طِفْلٌ صَدِيقٌ زَمِيلٌ مُدَرِّسٌ مُدَرِّسَةٌ أُسْتاذٌ مُدِيرٌ طَبِيبٌ'.split(' '));
-const NOHEAVY=new Set('نافِذَةٌ مِلْعَقَةٌ شارِعٌ سَبُّورَةٌ مَجَلَّةٌ فِنْجانٌ جَيْبٌ'.split(' '));
+const NOHEAVY=new Set('نافِذَةٌ مِلْعَقَةٌ شارِعٌ سَبُّورَةٌ مَجَلَّةٌ فِنْجانٌ جَيْبٌ دَفْتَرٌ'.split(' '));
 const SOFT=new Set('مِنْدِيلٌ قَمِيصٌ مَجَلَّةٌ دَفْتَرٌ كِتابٌ جَيْبٌ وَرَقٌ'.split(' '));/* tissu / papier : jamais « cassé » */
 const ODD_COUNT=new Set('فَمٌ أَنْفٌ أَبٌ أُمٌّ زَوْجٌ'.split(' '));/* pas « deux bouches », « dix maris », « trois mères » */
 const KIDS=new Set('وَلَدٌ طِفْلٌ بِنْتٌ فَتاةٌ فَتًى'.split(' '));
@@ -132,7 +134,7 @@ const GENS=[
   return mk(`« ${P[0]==='مِنْ'?deN(n):P[1]+' '+frNP(n,true)} » (${n.ar})`,p+' '+defG(n.ar),shuf([p+' '+defN(n.ar),p+' '+def(n.ar)+'َ',p+' '+gen(n.ar),P[0]==='مِنْ'?'مِنْ '+defN(n.ar):p+' '+genI(n.ar)]),'Après une préposition : nom au génitif (ـِ).'+(P[0]==='مِنْ'?' مِنْ + ال → مِنَ.':''),n.L,'jar',{q:`${P[0]} + ${defN(n.ar)}`,ex:'الاِسْمُ بَعْدَ حَرْفِ الْجَرِّ مَجْرُورٌ (ـِ).'+(P[0]==='مِنْ'?' مِنْ + ال ← مِنَ.':'')})}},
  {min:5,f(N){let A,B;for(let t=0;t<40&&!B;t++){A=pick(N);const NB=N.filter(x=>x.ar!==A.ar&&idafaOk(A,x));if(NB.length)B=pick(NB)}if(!B)return null;
   return mk(`« ${frNP(A,true)} ${deN(B)} » — ${A.ar} + ${B.ar}`,nom(A.ar)+' '+defG(B.ar),shuf([defN(A.ar)+' '+defG(B.ar),A.ar+' '+defG(B.ar),nom(A.ar)+' '+defN(B.ar)]),'Iḍāfa : 1er nom sans ال ni tanwīn, 2e nom au génitif.',Math.max(A.L,B.L),'idafa',{q:`إِضافَةٌ : ${A.ar} + ${defN(B.ar)}`,ex:'الْمُضافُ : بِلا « ال » وَلا تَنْوِينٍ. الْمُضافُ إِلَيْهِ : مَجْرُورٌ (ـِ).'})}},
- {min:10,f(N){const n=pick(N.filter(x=>!/[يى]ّ?$/.test(stem(x.ar))&&(catOf(x.ar)!=='skip'||x.ar==='اسْمٌ')&&catOf(x.ar)!=='nature'&&!frPl(x)&&(catOf(x.ar)!=='hum'||SUF_HUM.has(x.ar))));if(!n)return null;const av=SUF.filter(s=>s[2]<=S.to&&!(n.ar==='زَوْجٌ'&&!['ي','كِ','ها'].includes(s[0]))&&!(catOf(n.ar)==='body'&&['نا','كُمْ','هُمْ','كُنَّ','هُنَّ'].includes(s[0])));/* pas « leur pied » */const s=pick(av);const ok=withSuf(n.ar,s[0]);
+ {min:10,f(N){const n=pick(N.filter(x=>!/[يى]ّ?$/.test(stem(x.ar))&&(catOf(x.ar)!=='skip'||x.ar==='اسْمٌ')&&catOf(x.ar)!=='nature'&&!frPl(x)&&x.ar!=='طائِرَةٌ'&&(catOf(x.ar)!=='hum'||SUF_HUM.has(x.ar))));if(!n)return null;const av=SUF.filter(s=>s[2]<=S.to&&!(n.ar==='زَوْجٌ'&&!['ي','كِ','ها'].includes(s[0]))&&!(catOf(n.ar)==='body'&&['نا','كُمْ','هُمْ','كُنَّ','هُنَّ'].includes(s[0])));/* pas « leur pied » */const s=pick(av);const ok=withSuf(n.ar,s[0]);
   const oth=shuf(av.filter(x=>x!==s));const defRaw=x=>SUN.includes(x[0])?'ال'+x[0]+'ّ'+x.slice(1):'ال'+x;
   return mk(`« ${possFr(s[0],n)} » (${n.ar})`,ok,shuf(oth.slice(0,3).map(x=>withSuf(n.ar,x[0])).concat([defRaw(ok)])),`Suffixe ـ${s[0]} ; pas de ال${stem(n.ar).endsWith('ة')?', et ة devient ت':''}.`,n.L,'suf',{q:`${n.ar} + ${SUF_PRON[s[0]]}`,ex:`${SUF_PRON[s[0]]} ← ـ${s[0]} ؛ لا « ال » وَلا تَنْوِينَ${stem(n.ar).endsWith('ة')?' ، وَالتّاءُ الْمَرْبُوطَةُ ← ت':''}.`})}},
  {min:13,f(){const v=pick(VERB.filter(x=>x[3]<=S.to));const av=PRON.filter(p=>p[2]<=S.to);const p=pick(av);const F=x=>v[0]+v[1]+x[3];
