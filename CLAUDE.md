@@ -284,7 +284,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v40 | Générateur de grammaire sécurisé : plus de « dans le vélo », « mouchoirs cassés », « deux bouches », « dix maris » ; كَمِ + hamzat al-waṣl ; pièges écrits correctement ; nouvel outil de vérification automatique (27 600 questions) |
 | v41 | Grammaire générée remplacée par une **banque fixe de 1000 questions relues une par une** (55 corrigées), réparties sur toutes les leçons |
 | v42 | 2e relecture complète des 1962 questions (feuille « Toutes les questions à vérifier » cochée) : 10 questions de la banque remplacées (« la jeune fille est grande/petite », « mon avion », « les bureaux sont légers », « poche ancienne/nouvelle/bon marché », « cahier lourd ») et 4 pièges corrigés (مُدَرِّسٌةٌ, كِبارٌ / جُدُدٌ / ثَمانُ qui pouvaient être justes) ; règles ajoutées au générateur |
-| v44 | Cartes : explication des règles aussi en arabe (79 règles) ; phrases à trous : indice pour savoir quel mot mettre (Moyen = sens en français, Difficile = 1re / dernière lettre et nombre de lettres en arabe) |
 | v43 | 3e relecture complète (A à Z) : سِكِّينٌ (couteau) est masculin **ou** féminin → 4 pièges au féminin retirés (ils pouvaient être justes) |
+| v44 | Cartes : explication des règles aussi en arabe (79 règles) ; phrases à trous : indice pour savoir quel mot mettre (Moyen = sens en français, Difficile = 1re / dernière lettre et nombre de lettres en arabe) |
 
 Ajouter une ligne ici à chaque évolution importante.
