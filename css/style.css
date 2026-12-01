@@ -458,3 +458,8 @@ body.noaudio [data-say]{cursor:auto}
 .isteps{margin:6px 0 12px;padding-left:22px;line-height:1.6}.isteps li{margin:6px 0}
 .ikey{display:inline-block;min-width:24px;text-align:center;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--tile)}
 .iother{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}.iother summary{cursor:pointer;font-weight:600;min-height:28px}
+/* Cartes : étiquettes « à revoir » / « je savais » quand on glisse la carte sur le côté */
+.fc-mark{position:absolute;top:14px;z-index:6;padding:7px 14px;border-radius:12px;font-weight:800;font-size:16px;color:#fff;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .1s}
+.fc-yes{left:14px;background:#1f9d55;opacity:var(--yes,0);transform:rotate(-8deg)}
+.fc-no{right:14px;background:#d9731a;opacity:var(--no,0);transform:rotate(8deg)}
+.fc-wrap{overflow-x:clip}

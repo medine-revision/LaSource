@@ -71,15 +71,16 @@ function glossWord(w){
 }
 /* Niveaux Moyen et Difficile : explications en arabe d'abord, français en petit dessous (choix de l'utilisateur). */
 const arMode=q=>q.lvl==='medium'||q.lvl==='hard';
+const arOnly=q=>q.lvl==='hard';/* Difficile = 100 % arabe : pas de français sous les explications */
 const ruleAr=it=>it.type==='g'?(it.exa||topicAr(it)):'';
 function exHTML(q){/* petite explication affichée quand la réponse est juste */
  const fr=q.ex||'';if(!arMode(q))return fr?`<div class="ex">${fmtPrompt(fr)}</div>`:'';
- const ar=ruleAr(q.it);return (ar?`<div class="ex exar ar" dir="rtl">${esc(ar)}</div>`:'')+(fr?`<div class="ex exfr">${fmtPrompt(fr)}</div>`:'');
+ const ar=ruleAr(q.it);return (ar?`<div class="ex exar ar" dir="rtl">${esc(ar)}</div>`:'')+(fr&&!arOnly(q)?`<div class="ex exfr">${fmtPrompt(fr)}</div>`:'');
 }
 const FORM_AR={du:'الْمُثَنّى : ـانِ ، وَالتّاءُ الْمَرْبُوطَةُ تَصِيرُ « ت ».',fe:'الأَلْوانُ : أَفْعَلُ لِلْمُذَكَّرِ ، فَعْلاءُ لِلْمُؤَنَّثِ.',reg:'جَمْعٌ سالِمٌ : ـُونَ لِلْمُذَكَّرِ الْعاقِلِ ، ـاتٌ لِلْمُؤَنَّثِ.',brk:'جَمْعُ تَكْسِيرٍ : يَتَغَيَّرُ شَكْلُ الْكَلِمَةِ ، فَنَحْفَظُهُ مَعَ الْمُفْرَدِ.'};
 function whyHTML(q){
  const it=q.it,L=D.find(x=>x.n===it.L);let body='';const AR=arMode(q);
- const arP=t=>`<p class="exar ar" dir="rtl">${t}</p>`,frP=t=>`<p class="exfr">${t}</p>`;
+ const arP=t=>`<p class="exar ar" dir="rtl">${t}</p>`,frP=t=>arOnly(q)?'':`<p class="exfr">${t}</p>`;
  if(it.type==='g'){const ar=AR?ruleAr(it):'';body=(ar?arP(esc(ar)):'')+(it.ex?(AR?frP(fmtPrompt(it.ex)):`<p>${fmtPrompt(it.ex)}</p>`):'')}
  else if(q.cloze){body=arP(`${AR_FULL} ${esc(q.cloze.full)}`)+frP(`${esc(q.cloze.fr||'')}${it.type==='w'?` — <span class="ar">${esc(it.ar)}</span> = ${esc(it.fr.split('/').join(', '))}`:''}`)}
  else if(it.type==='w')body=AR?arP(`الْكَلِمَةُ : ${esc(it.ar)}`)+frP(`= ${esc(it.fr.split('/').join(', '))} · leçon ${it.L} (pages ${L.p}–${pageEnd(L)})`):`<p><span class="ar">${esc(showAr(it.ar))}</span> = ${esc(it.fr.split('/').join(', '))}. Mot vu dans la leçon ${it.L} (pages ${L.p}–${pageEnd(L)}).</p>`;
@@ -89,6 +90,6 @@ function whyHTML(q){
  else{const toks=it.ar.split(/\s+/).filter(Boolean);
   body=`<p class="muted" style="margin:0 0 6px">${AR?'<span class="ar">كَلِمَةً كَلِمَةً</span> · ':''}Mot à mot :</p><div class="mam">${toks.map(t=>{const g=glossWord(t);return `<span class="mw"><span class="ar">${esc(showAr(t.replace(/[.،؟!]/g,'')))}</span><small>${esc(g||'—')}</small></span>`}).join('')}</div>`}
  const [,...pts]=(SUM[it.L]||'').split('|');
- return `<div class="why">${AR?`<b class="ar" dir="rtl">${AR_WHY}</b>`:'<b>Pourquoi ?</b>'}${body}${!AR&&pts.length&&it.type!=='w'?`<p class="muted" style="margin:8px 0 4px">À retenir de la leçon ${it.L} :</p><ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}<button class="btn ghost sm" type="button" data-sheet="${it.L}">${AR?`<span class="ar">راجِعِ الدَّرْسَ ${arDigits(it.L)}</span> · `:''}Revoir la leçon ${it.L}</button></div>`;
+ return `<div class="why">${AR?`<b class="ar" dir="rtl">${AR_WHY}</b>`:'<b>Pourquoi ?</b>'}${body}${!AR&&pts.length&&it.type!=='w'?`<p class="muted" style="margin:8px 0 4px">À retenir de la leçon ${it.L} :</p><ul>${pts.map(p=>`<li>${fmtPrompt(p)}</li>`).join('')}</ul>`:''}<button class="btn ghost sm" type="button" data-sheet="${it.L}">${AR?`<span class="ar">راجِعِ الدَّرْسَ ${arDigits(it.L)}</span>`:''}${arOnly(q)?'':`${AR?' · ':''}Revoir la leçon ${it.L}`}</button></div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)openSheet(+b.dataset.sheet)});

@@ -52,7 +52,7 @@ function cardsView(){
  const n=fcDeck().length;
  app.innerHTML=`<section class="card">
  <h2 class="bil"><span>Cartes mémoire</span><span class="ar" lang="ar">بِطاقاتُ الْمُراجَعَةِ</span></h2>
- <p class="hint" style="margin-top:0">Une carte, une question. Touche la carte pour la retourner et voir la réponse.</p>
+ <p class="hint" style="margin-top:0">Une carte, une question. Touche ou glisse la carte pour la retourner. Après avoir vu la réponse : glisse <b>à droite</b> si tu savais, <b>à gauche</b> pour la revoir plus tard.</p>
  <div class="row"><div>${lbl('De la leçon','مِنَ الدَّرْسِ')}${lessonBtn('from',S.from)}</div><div>${lbl('Jusqu\'à la leçon','إِلَى الدَّرْسِ')}${lessonBtn('to',S.to)}</div></div>
  ${lbl('Côté visible','وَجْهُ الْبِطاقَةِ')}${seg('fcSide',[['ar',bi('الْعَرَبِيَّةُ','Arabe d\'abord')],['fr',bi('الْفَرَنْسِيَّةُ','Français d\'abord')]],'bis')}
  ${lbl('Difficulté','الْمُسْتَوَى')}${seg('fcLvl',[['easy',bi('سَهْلٌ','Facile · phrases courtes')],['medium',bi('مُتَوَسِّطٌ','Moyen · sans voyelles')],['hard',bi('صَعْبٌ','Difficile · mots compliqués')]],'diff bis')}
@@ -81,15 +81,17 @@ function fcFace(c,back){
  if(!back)return top+main+(c.sub?`<div class="fc-tr">${fmtPrompt(c.sub)}</div>`:'')+fcAsk(c);
  return top+main+full;
 }
+const FC_H0='Réfléchis, puis <b>touche</b> la carte ou <b>glisse-la</b> pour la retourner.';
+const FC_H1='Glisse <b>← à gauche</b> : à revoir · <b>à droite →</b> : je savais<br>Glisse <b>↑ en haut / en bas ↓</b> : retourner la carte';
 function fcShow(){
  if(FC.i>=FC.deck.length)return fcEnd();
- const c=FC.deck[FC.i];FC.flipped=false;FC.angle=0;
+ const c=FC.deck[FC.i];FC.flipped=false;FC.angle=0;FC.seen=false;FC.axis='Y';
  app.innerHTML=`<div class="bar"><i style="width:${FC.i/FC.deck.length*100}%"></i></div>
  <div class="qhead"><span>Carte ${FC.i+1} / ${FC.deck.length}</span><span class="tag">✓ ${FC.known} · ↺ ${FC.again}</span></div>
- <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte">
+ <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fc-mark fc-no">↺ À revoir</div><div class="fc-mark fc-yes">✓ Je savais</div>
   <div class="fc-in" id="fcin"><div class="fc-face fc-front fc-k${c.kind}">${fcFace(c,false)}</div><div class="fc-face fc-back" id="fcback">${fcFace(c,true)}</div></div>
  </div></div>
- <p class="hint fc-hint" id="fchint">Réfléchis, puis glisse ou touche la carte pour la retourner. Tu avais trouvé ? <b>✓ Je savais</b>. Sinon : <b>↺ À revoir</b>.</p>
+ <p class="hint fc-hint" id="fchint">${FC_H0}</p>
  <div class="actions fc-act"><button class="btn ghost" id="fcagain" type="button">↺ À revoir</button><button class="btn" id="fcok" type="button">✓ Je savais</button></div>
  <div class="actions"><button class="btn ghost" id="fcquit" type="button">Arrêter</button></div>`;
  const fc=$('#fc'),inn=$('#fcin'),back=$('#fcback');
@@ -99,25 +101,39 @@ function fcShow(){
   const t=Math.abs(Math.sin(deg*Math.PI/180));inn.style.setProperty('--shine',(t*.45).toFixed(2));inn.style.setProperty('--shine-a',(FC.axis==='Y'?(deg%360>0?90:270):(deg%360>0?180:0))+'deg')};
  const setAxis=ax=>{FC.axis=ax;back.style.transform=`rotate${ax}(180deg)`};
  const lift=()=>{if(still)return;fc.classList.remove('lift');void fc.offsetWidth;fc.classList.add('lift')};
- const settle=target=>{FC.angle=target;FC.flipped=Math.abs(Math.round(target/180))%2===1;fc.classList.toggle('flipped',FC.flipped);setRot(target,true);lift()};
+ const hint=$('#fchint');
+ const settle=target=>{FC.angle=target;FC.flipped=Math.abs(Math.round(target/180))%2===1;fc.classList.toggle('flipped',FC.flipped);setRot(target,true);lift();
+  if(FC.flipped&&!FC.seen){FC.seen=true;hint.innerHTML=FC_H1}};
+ /* changer d'axe (gauche-droite ↔ haut-bas) sans que la carte bouge : on repart de 0° ou 180° */
+ const toAxis=ax=>{if(FC.axis===ax)return;FC.angle=FC.flipped?180:0;setAxis(ax);setRot(FC.angle,false);void inn.offsetWidth};
  /* toucher simple : tourne dans le sens de l'endroit touché */
- const tapFlip=(dx,dy)=>{if(!FC.flipped&&Math.abs(FC.angle)%360===0){FC.angle=0;setAxis(Math.abs(dx)>=Math.abs(dy)?'Y':'X')}
-  const s=FC.axis==='Y'?(dx>=0?1:-1):(dy>=0?-1:1);settle(FC.angle+s*180)};
+ const tapFlip=(dx,dy)=>{toAxis(Math.abs(dx)>=Math.abs(dy)?'Y':'X');const s=FC.axis==='Y'?(dx>=0?1:-1):(dy>=0?-1:1);settle(FC.angle+s*180)};
  inn.addEventListener('transitionend',()=>{if(Math.abs(FC.angle)>=360){FC.angle=FC.angle%360;inn.classList.add('drag');inn.style.transform=`rotate${FC.axis}(${FC.angle}deg)`;void inn.offsetWidth;inn.classList.remove('drag')}inn.style.setProperty('--shine',0)});
- /* glisser : la carte suit le doigt, puis finit de se retourner (ou revient) au lâcher */
+ /* jugement : une fois la réponse vue, glisser à gauche = à revoir, à droite = je savais */
+ const marks=dx=>{fc.style.setProperty('--yes',Math.max(0,Math.min(1,dx/90)).toFixed(2));fc.style.setProperty('--no',Math.max(0,Math.min(1,-dx/90)).toFixed(2))};
+ const judge=ok=>{if(still){(ok?$('#fcok'):$('#fcagain')).click();return}
+  fc.classList.remove('lift');fc.style.transition='transform .28s ease-in,opacity .28s';fc.style.transform=`translateX(${ok?130:-130}vw) rotate(${ok?18:-18}deg)`;fc.style.opacity='0';marks(ok?90:-90);
+  setTimeout(()=>(ok?$('#fcok'):$('#fcagain')).click(),260)};
+ const spring=()=>{fc.style.transition='transform .25s';fc.style.transform='';marks(0);setTimeout(()=>{fc.style.transition=''},260)};
+ /* glisser : haut / bas = retourner (autant de fois qu'on veut) ; gauche / droite = retourner tant que la réponse n'a pas été vue, puis juger */
  let drag=null;
- fc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,t:performance.now(),ax:null,base:FC.angle,moved:false};try{fc.setPointerCapture(e.pointerId)}catch(_){}});
+ fc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,t:performance.now(),ax:null,mode:null,base:FC.angle,moved:false};try{fc.setPointerCapture(e.pointerId)}catch(_){}});
  fc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.ax){if(Math.hypot(dx,dy)<10)return;drag.ax=Math.abs(dx)>=Math.abs(dy)?'Y':'X';drag.moved=true;
-   if(!FC.flipped){FC.angle=drag.base=0;setAxis(drag.ax)}else drag.ax=FC.axis}
+  if(!drag.mode){if(Math.hypot(dx,dy)<10)return;drag.moved=true;const hz=Math.abs(dx)>=Math.abs(dy);
+   if(hz&&FC.seen){drag.mode='judge';fc.classList.remove('lift');fc.style.transition='none'}
+   else{drag.mode='flip';toAxis(hz?'Y':'X');drag.base=FC.angle}}
+  if(drag.mode==='judge'){drag.dx=dx;fc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;marks(dx);e.preventDefault();return}
   const r=fc.getBoundingClientRect();const d=FC.axis==='Y'?dx/r.width*300:-dy/r.height*300;
   drag.cur=drag.base+Math.max(-200,Math.min(200,d));setRot(drag.cur,false);e.preventDefault()});
  const end=e=>{if(!drag)return;const D_=drag;drag=null;
   if(!D_.moved){const r=fc.getBoundingClientRect();tapFlip((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);return}
-  const delta=(D_.cur??D_.base)-D_.base,fast=Math.abs(delta)/Math.max(1,performance.now()-D_.t)>.25;/* petit coup rapide (swipe) = retourne aussi */
+  const dt=Math.max(1,performance.now()-D_.t);
+  if(D_.mode==='judge'){const dx=D_.dx||0;if(Math.abs(dx)>90||(Math.abs(dx)/dt>.5&&Math.abs(dx)>30))judge(dx>0);else spring();return}
+  const delta=(D_.cur??D_.base)-D_.base,fast=Math.abs(delta)/dt>.25;/* petit coup rapide (swipe) = retourne aussi */
   settle(Math.abs(delta)>45||(fast&&Math.abs(delta)>12)?D_.base+Math.sign(delta)*180:D_.base)};
- fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',()=>{if(drag){const b=drag.base;drag=null;settle(b)}});
- fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tapFlip(.5,0)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();tapFlip(0,e.key==='ArrowUp'?-.5:.5)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();tapFlip(e.key==='ArrowLeft'?-.5:.5,0)}};
+ fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',()=>{if(!drag)return;const D_=drag;drag=null;if(D_.mode==='judge')spring();else settle(D_.base)});
+ fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tapFlip(0,.5)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();tapFlip(0,e.key==='ArrowUp'?-.5:.5)}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(FC.seen)judge(e.key==='ArrowRight');else tapFlip(e.key==='ArrowLeft'?-.5:.5,0)}};
  $('#fcok').onclick=()=>{FC.known++;FC.i++;fcShow()};
  $('#fcagain').onclick=()=>{FC.again++;FC.deck.push(c);FC.i++;fcShow()};
  $('#fcquit').onclick=()=>{FC=null;cardsView()};

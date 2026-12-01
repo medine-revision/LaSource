@@ -36,18 +36,18 @@ function show(){
  const long=q.pAr&&q.prompt.length>24;
  let body='';
  if(q.kind==='qcm')body=`<div class="opts ${q.six?'six':''}">${q.opts.map((o,i)=>`<button class="opt ${q.oAr&&o!==NONE?'ar':''}${o===NONE?' none':''}" data-i="${i}"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${esc(o===NONE?o:q.oAr?(q.keepHar?o:showAr(o)):o.split('/').join(' / '))}</span></button>`).join('')}</div>`;
- else if(q.kind==='write')body=`<form class="ans" id="f"><input type="text" id="inp" class="${q.oAr?'ar':''}" dir="${q.oAr?'rtl':'ltr'}" lang="${q.oAr?'ar':'fr'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${q.oAr&&S.kb&&isTouch?'inputmode="none"':''} placeholder="${q.oAr?'اُكْتُبْ هُنا':'Ta réponse…'}"><button class="btn">OK</button></form>
-  ${q.oAr?`<div class="kbbar"><label><input type="checkbox" id="kbon" ${S.kb?'checked':''}> Clavier arabe à l'écran</label>${isTouch?'':`<label><input type="checkbox" id="pckb" ${S.pckb?'checked':''}> Clavier du PC → arabe</label>`}</div>${kbHTML()}`:''}`;
+ else if(q.kind==='write')body=`<form class="ans" id="f"><input type="text" id="inp" class="${q.oAr?'ar':''}" dir="${q.oAr?'rtl':'ltr'}" lang="${q.oAr?'ar':'fr'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${q.oAr&&S.kb&&isTouch?'inputmode="none"':''} placeholder="${q.oAr?'اُكْتُبْ هُنا':'Ta réponse…'}"><button class="btn">${q.lvl==='hard'?'<span class="ar">تَحَقَّقْ</span>':'OK'}</button></form>
+  ${q.oAr?`<div class="kbbar"><label><input type="checkbox" id="kbon" ${S.kb?'checked':''}> ${q.lvl==='hard'?'<span class="ar">لَوْحَةُ الْمَفاتِيحِ الْعَرَبِيَّةُ</span>':'Clavier arabe à l\'écran'}</label>${isTouch?'':`<label><input type="checkbox" id="pckb" ${S.pckb?'checked':''}> ${q.lvl==='hard'?'<span class="ar">لَوْحَةُ الْحاسُوبِ ← عَرَبِيٌّ</span>':'Clavier du PC → arabe'}</label>`}</div>${kbHTML()}`:''}`;
  else body=`<div class="tiles ${q.oAr?'rtl':''}" id="dst"></div><div class="tiles pool ${q.oAr?'rtl':''}" id="src"></div><div class="actions"><button class="btn ghost" id="clr" type="button">Effacer</button><button class="btn" id="val" type="button">Valider</button></div>`;
  const tagName={w:'Mot',p:'Phrase',g:'Grammaire',f:'Forme'}[q.it.type];const lvl={qcm:'Facile · 6 choix',build:'Moyen',letters:'Moyen',write:'Difficile'}[q.kind];
  app.innerHTML=`<div class="bar"><i style="width:${pct}%"></i></div>
- <div class="qhead"><span>Question ${qi+1} / ${Q.length} · Leçon ${q.it.L}${streak>=2?` · <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>${streak}</span>`:''}</span><span class="tag">${tagName} · ${q.it.type==='g'?(q.lv||lvl).replace(' · 6 choix',''):(q.lv||lvl)}</span></div>
+ <div class="qhead"><span>${q.lvl==='hard'?`<span class="ar" dir="rtl">السُّؤالُ ${arDigits(qi+1)} / ${arDigits(Q.length)} · الدَّرْسُ ${arDigits(q.it.L)}</span>`:`Question ${qi+1} / ${Q.length} · Leçon ${q.it.L}`}${streak>=2?` · <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>${streak}</span>`:''}</span><span class="tag">${q.lvl==='hard'?`<span class="ar">${{w:'كَلِمَةٌ',p:'جُمْلَةٌ',g:'قَواعِدُ',f:'صِيغَةٌ'}[q.it.type]} · صَعْبٌ</span>`:`${tagName} · ${q.it.type==='g'?(q.lv||lvl).replace(' · 6 choix',''):(q.lv||lvl)}`}</span></div>
  <section class="qcard">${q.askAr?`<div class="ask askar" dir="rtl" lang="ar">${esc(q.askAr)}</div>${q.askFr?`<div class="askfr">${esc(q.askFr)}</div>`:''}`:`<div class="ask">${esc(q.ask)}</div>`}
  <div class="prompt ${q.pAr?'ar':''} ${long?'long':''}" ${q.pAr?'dir="rtl"':''}>${q.pAr?esc(q.keepHar?q.prompt:showAr(q.prompt)):fmtPrompt(q.prompt)}</div>
  ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.hintAr?`<div class="hintar2 ar" dir="rtl" lang="ar">${esc(q.hintAr)}</div>`:''}${q.hintFr?`<div class="hintfr">${esc(q.hintFr)}</div>`:''}${q.kind==='write'&&q.oAr?harBadge(q):''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
  ${q.pAr&&!q.cloze&&!q.it.gen?sayBtn(stripH(q.prompt)):''}
  ${body}<div id="out"></div></section>
- <div class="actions"><button class="btn ghost" id="quit">Arrêter</button></div>`;
+ <div class="actions"><button class="btn ghost" id="quit">${q.lvl==='hard'?'<span class="ar">تَوَقَّفْ</span>':'Arrêter'}</button></div>`;
  $('#quit').onclick=finish;
  requestAnimationFrame(fitOpts);
  if(q.kind==='qcm')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;const o=q.opts[+b.dataset.i];const ok=o===q.ans;app.querySelectorAll('.opt').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');done(q,ok?1:0,o)});
@@ -80,8 +80,8 @@ function done(q,res,user){
  const vowelOnly=!ok&&q.exact&&q.strict&&Object.keys(q.strict).length&&nAr(String(user||''))===nAr(q.ans);/* lettres justes, voyelle de fin fausse */
  const msg=AR?(ok?pick(AR_OK):res===.5?AR_NEAR:AR_BAD):ok?pick(['Correct !','Bravo !','Parfait !','Excellent !','Bien joué !']):res===.5?'Presque… vérifie l\'orthographe':'Pas tout à fait';
  const showSol=!ok||q.kind!=='qcm'||q.it.type==='p';
- $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b ${AR?'class="ar" dir="rtl"':''}>${esc(msg)}</b>${vowelOnly?`<div class="ex exar ar" dir="rtl">الْحُرُوفُ صَحِيحَةٌ ، وَلٰكِنَّ الْحَرَكَةَ فِي آخِرِ الْكَلِمَةِ خَطَأٌ.</div><div class="ex exfr">Les lettres sont justes, mais la voyelle de fin est fausse.</div>`:''}${showSol||q.real?`${q.real?'':AR?`<span class="muted ar" dir="rtl">${AR_ANS}</span>`:'<span class="muted">Réponse attendue :</span>'}${sol}${q.cloze?`<div class="ex ar" dir="rtl">${esc(q.cloze.full)}</div>`:''}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok?exHTML(q):''}</div>${ok?'':whyHTML(q)}
- <div class="actions">${!ok&&q.kind==='write'?'<button class="btn ghost" id="ovr">J\'avais juste</button>':''}<button class="btn" id="nx">${qi+1<Q.length?'Suivant':'Voir le résultat'}</button></div>`;
+ $('#out').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b ${AR?'class="ar" dir="rtl"':''}>${esc(msg)}</b>${vowelOnly?`<div class="ex exar ar" dir="rtl">الْحُرُوفُ صَحِيحَةٌ ، وَلٰكِنَّ الْحَرَكَةَ فِي آخِرِ الْكَلِمَةِ خَطَأٌ.</div>${q.lvl==='hard'?'':'<div class="ex exfr">Les lettres sont justes, mais la voyelle de fin est fausse.</div>'}`:''}${showSol||q.real?`${q.real?'':AR?`<span class="muted ar" dir="rtl">${AR_ANS}</span>`:'<span class="muted">Réponse attendue :</span>'}${sol}${q.cloze?`<div class="ex ar" dir="rtl">${esc(q.cloze.full)}</div>`:''}`:''}${q.oAr?sayBtn(stripH(A)):''}${ok?exHTML(q):''}</div>${ok?'':whyHTML(q)}
+ <div class="actions">${!ok&&q.kind==='write'?`<button class="btn ghost" id="ovr">${q.lvl==='hard'?'<span class="ar">كانَ جَوابِي صَحِيحًا</span>':'J\'avais juste'}</button>`:''}<button class="btn" id="nx">${q.lvl==='hard'?`<span class="ar">${qi+1<Q.length?'السُّؤالُ التّالِي':'النَّتِيجَةُ'}</span>`:qi+1<Q.length?'Suivant':'Voir le résultat'}</button></div>`;
  if(ok)score++;else errs.push({q,user});
  logMistake(q,user,ok);
  rec(q.it,ok);
@@ -110,8 +110,10 @@ function finish(){window.scrollTo(0,0);
    Grammaire stricte (q.strict) : voyelle de fin obligatoire sur les mots indiqués ; sinon les voyelles sont facultatives. */
 function harBadge(q){
  const P=q.strict?Object.keys(q.strict).map(Number):[];
- if(!P.length)return `<div class="harb off"><span class="ar" dir="rtl" lang="ar">الْحَرَكاتُ غَيْرُ مَطْلُوبَةٍ</span><span>Voyelles pas obligatoires : écris juste les lettres.</span></div>`;
+ const H=q.lvl==='hard';
+ if(!P.length)return `<div class="harb off"><span class="ar" dir="rtl" lang="ar">الْحَرَكاتُ غَيْرُ مَطْلُوبَةٍ</span>${H?'':'<span>Voyelles pas obligatoires : écris juste les lettres.</span>'}</div>`;
  const n=gWords(q.ans).length,ord=i=>i===0?'1er':(i+1)+'e';
  const where=n===1?'':P.length===n?' sur chaque mot':' sur le '+P.sort((x,y)=>x-y).map(ord).join(' et le ')+' mot (en lisant de droite à gauche)';
- return `<div class="harb on"><span class="ar" dir="rtl" lang="ar">الْحَرَكَةُ فِي آخِرِ الْكَلِمَةِ مَطْلُوبَةٌ</span><span>Voyelle de fin <b>obligatoire</b>${where}. Les autres voyelles ne sont pas obligatoires.</span></div>`;
+ const ORD=['الْأُولَى','الثّانِيَةِ','الثّالِثَةِ','الرّابِعَةِ','الْخامِسَةِ'];const whereAr=n===1?'':P.length===n?' فِي كُلِّ كَلِمَةٍ':' فِي الْكَلِمَةِ '+P.sort((x,y)=>x-y).map(i=>ORD[i]||arDigits(i+1)).join(' وَ');
+ return `<div class="harb on"><span class="ar" dir="rtl" lang="ar">الْحَرَكَةُ فِي آخِرِ الْكَلِمَةِ مَطْلُوبَةٌ${H?whereAr:''}</span>${H?'':`<span>Voyelle de fin <b>obligatoire</b>${where}. Les autres voyelles ne sont pas obligatoires.</span>`}</div>`;
 }
