@@ -3,9 +3,9 @@
    - CSS / JS / icônes (URL avec ?v=VERSION) : copie gardée d'abord (rapide, hors ligne).
    - Polices Google : gardées dans un cache à part (voyelles lisibles hors ligne).
    V est mis à jour par tools/bump_version.py → nouveau cache, l'ancien est effacé. */
-const V='2026-12-01-1443';
+const V='2026-12-01-1525';
 const CACHE='m1-'+V,FONTS='m1-fonts';
-const JS=['data/lessons','data/toc','data/summaries','data/arabic','data/grammar_bank','core/utils','core/items','core/generators','core/state','ui/theme-audio','ui/home','quiz/build','quiz/keyboard','quiz/dnd','quiz/session','ui/cours','ui/errors','ui/cards','main'];
+const JS=['data/lessons','data/toc','data/summaries','data/arabic','data/clues','data/grammar_bank','core/utils','core/items','core/generators','core/state','ui/theme-audio','ui/home','quiz/build','quiz/keyboard','quiz/dnd','quiz/session','ui/cours','ui/errors','ui/cards','main'];
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-180.png','css/style.css?v='+V].concat(JS.map(f=>'js/'+f+'.js?v='+V));
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('m1-')&&k!==CACHE&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
