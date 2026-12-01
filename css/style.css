@@ -463,3 +463,8 @@ body.noaudio [data-say]{cursor:auto}
 .fc-yes{left:14px;background:#1f9d55;opacity:var(--yes,0);transform:rotate(-8deg)}
 .fc-no{right:14px;background:#d9731a;opacity:var(--no,0);transform:rotate(8deg)}
 .fc-wrap{overflow-x:clip}
+/* bouton « Suivant » avec compte à rebours de 3 s */
+.btn.auto{position:relative;overflow:hidden}
+.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--cd,0)*100%);background:rgba(255,255,255,.75);transition:width 1s linear}
+.btn .cd{display:inline-block;min-width:1.4em;margin-inline-start:6px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.btn.auto::after{transition:none}}

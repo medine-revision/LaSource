@@ -31,7 +31,9 @@ function fitOpts(){
 }
 let fitT;window.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitOpts,120)});
 document.fonts&&document.fonts.ready.then(()=>fitOpts());
-function show(){
+let AUTO=null;/* minuteur « question suivante dans 3 s » */
+const stopAuto=()=>{if(AUTO){clearInterval(AUTO);AUTO=null}};
+function show(){stopAuto();
  answered=false;window.scrollTo(0,0);markSeen(Q[qi].it);const q=Q[qi];const pct=qi/Q.length*100;
  const long=q.pAr&&q.prompt.length>24;
  let body='';
@@ -86,21 +88,29 @@ function done(q,res,user){
  logMistake(q,user,ok);
  rec(q.it,ok);
  $('#nx').onclick=next;
+ /* Bonne réponse : on passe tout seul à la suite après 3 secondes (bouton « Rester ici » pour annuler).
+    Mauvaise réponse : pas de minuteur, pour avoir le temps de lire la correction. */
+ if(ok){const nx=$('#nx'),H=q.lvl==='hard',lab=nx.innerHTML;let n=3;
+  nx.insertAdjacentHTML('beforebegin',`<button class="btn ghost" id="pause" type="button">${H?'<span class="ar">اِنْتَظِرْ</span>':'Rester ici'}</button>`);
+  const tick=()=>{nx.innerHTML=`${lab} <span class="cd">${H?arDigits(n):n}</span>`;nx.style.setProperty('--cd',(3-n)/3)};tick();nx.classList.add('auto');
+  AUTO=setInterval(()=>{if(!document.body.contains(nx)){stopAuto();return}n--;if(n<=0){stopAuto();next()}else tick()},1000);
+  $('#pause').onclick=e=>{stopAuto();nx.innerHTML=lab;nx.classList.remove('auto');e.currentTarget.remove()}}
  const ov=$('#ovr');if(ov)ov.onclick=()=>{score++;errs.pop();logMistake(q,user,true);const s=STATS()[q.it.id];if(s){s.w--;s.r++}next()};
  const kb=$('#kb');if(kb)kb.style.display='none';
  $('#out').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
-function next(){qi++;qi<Q.length?show():finish()}
-function finish(){window.scrollTo(0,0);
+function next(){stopAuto();qi++;qi<Q.length?show():finish()}
+function finish(){stopAuto();window.scrollTo(0,0);
  const n=Math.max(1,nAns);const pct=Math.round(score/n*100);
  if(nAns){const P=CUR();P.hist.push({t:Date.now(),s:score,n:nAns,f:S.from,to:S.to,m:S.mode,d:S.diff});if(P.hist.length>150)P.hist=P.hist.slice(-150);persist()}
  const items=errs.map(e=>e.q.it);
  Q=[];
  const head=pct>=90?'Excellent, ma shā\' Allāh !':pct>=70?'Très bien !':pct>=50?'Pas mal, continue !':'Courage, ça va venir !';
  app.innerHTML=`<section class="card rescard"><svg class="ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><text x="60" y="70" text-anchor="middle" id="pc">0%</text></svg><h2>${head}</h2><p>${score} bonne${score>1?'s':''} réponse${score>1?'s':''} sur ${nAns}. ${errs.length?'Tes erreurs sont gardées dans l\'onglet « Mes erreurs ».':''}</p>
- <div class="actions"><button class="btn" id="again">Nouvelle série</button>${errs.length?'<button class="btn ghost" id="redo">Refaire mes erreurs</button>':''}</div></section>
+ <div class="actions"><button class="btn ghost" id="set">Changer les réglages</button><button class="btn" id="again">Nouvelle série</button>${errs.length?'<button class="btn ghost" id="redo">Refaire mes erreurs</button>':''}</div></section>
  ${errs.length?`<section class="card"><h2>À revoir</h2>${errs.map(({q,user})=>`<div class="err"><span class="muted">${q.it.type==='g'?fmtPrompt(q.prompt):esc(q.ask)}</span>${q.it.type!=='g'?`<span class="${q.pAr?'ar':''}">${esc(q.pAr?showAr(q.prompt):q.prompt)}</span>`:''}<span class="${q.oAr?'ar':''}" style="color:var(--ok)">${esc(q.oAr?showAr(q.real||q.ans):(q.real||q.ans))}</span>${user?`<span class="muted">Ta réponse : ${esc(user)}</span>`:''}</div>`).join('')}</section>`:''}`;
- $('#again').onclick=()=>{window.scrollTo(0,0);homeView()};
+ $('#again').onclick=()=>{window.scrollTo(0,0);start(pool())};/* relance tout de suite une série avec les mêmes réglages */
+ $('#set').onclick=()=>{window.scrollTo(0,0);homeView()};
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const pr=app.querySelector('.ring .pr');if(pr)pr.style.strokeDashoffset=326.7*(1-pct/100)}));
  {const el=$('#pc'),t0=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=t=>{const k=red?1:Math.min(1,(t-t0)/1100);el.textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  const r=$('#redo');if(r)r.onclick=()=>start(null,shuf(items));

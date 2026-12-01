@@ -105,6 +105,8 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 
 ### Cycle d'une série
 `homeView()` → clic **Commencer** → `start(pool())` → `draw()` (tirage) → `build(item)` pour chaque question → `show()` → réponse → `done(q,res,user)` (feedback + « Pourquoi ? » si erreur) → `next()` → `finish()` (anneau de score, « À revoir », « Refaire mes erreurs »). À chaque réponse, `logMistake()` ajoute la faute à « Mes erreurs » ou l'en retire si elle est réussie.
+- **Après une bonne réponse** : passage automatique à la question suivante après **3 s** (`AUTO`/`stopAuto` dans session.js, compte à rebours dans le bouton « Suivant », bouton « Rester ici » / اِنْتَظِرْ pour annuler). Après une **mauvaise** réponse : pas de minuteur (temps de lire la correction). Le minuteur s'arrête si on quitte l'écran.
+- **Fin de série** : « Nouvelle série » relance **directement** une série avec les mêmes réglages (`start(pool())`) ; « Changer les réglages » revient à l'accueil.
 
 ## 5. Les types de questions
 
@@ -162,6 +164,7 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 - `fitOpts()` s'exécute via `requestAnimationFrame` après `show()` et au redimensionnement.
 - Le contenu (traductions, règles, résumés) a été rédigé par Claude à partir du livre (PDF scanné, arabe seul) : **à faire relire par l'équipe pédagogique**. Toute correction de l'utilisateur prime.
 - **Pourquoi par leçon et pas par page** : dans le livre, le vocabulaire et la grammaire d'une leçon sont présentés au début de la leçon ; les pages suivantes sont surtout des exercices. Le contenu du site est donc rangé par leçon ; une page choisie = « jusqu'à la leçon qui contient cette page ».
+- **Jamais d'arabe dans une traduction française** (sinon un choix peut montrer la réponse) : ذاكَ = « cela/celui-là (forme courte) ».
 - Mots identiques sans voyelles (من، رجل، امام، انت) : gérés (pas utilisés comme pièges entre eux ; les deux traductions acceptées si voyelles masquées).
 - Questions générées : elles doivent avoir du **sens** (l'utilisateur a signalé « vers le sac »). Règles en place : `PREPS` (في = lieu/véhicule/contenant, عَلَى = surface, مِنْ = lieu, إِلَى = lieu/personne), `idafaOk` (`PARTS` : partie → tout, ex. porte → mosquée ; sinon objet/animal → personne), catégories `nature`, `cont`, `surf`, `skip`, `FAMILY` (pas de « deux mères »). Toute nouvelle catégorie de mot doit être rangée dans `CAT`. Vérifier un échantillon (`__gen`) après chaque changement.
 
@@ -289,5 +292,6 @@ docs/CONTENU.md         Format exact des données + comment ajouter/corriger du 
 | v44 | Cartes : explication des règles aussi en arabe (79 règles) ; phrases à trous : indice pour savoir quel mot mettre (Moyen = sens en français, Difficile = 1re / dernière lettre et nombre de lettres en arabe) |
 | v45 | Phrases à trous : plus d'indice « 1re lettre » ; à la place un indice qui **décrit** le mot (« On dort dessus », « نَنامُ عَلَيْهِ ») pour 214 mots — français en Moyen, arabe en Difficile |
 | v46 | Difficile 100 % arabe aussi pour les explications, boutons et en-têtes ; Cartes : après avoir vu la réponse, glisser à droite = je savais, à gauche = à revoir ; haut / bas = retourner la carte (à l'infini) ; gestes expliqués sous la carte |
+| v47 | Bonne réponse → question suivante après 3 s (annulable avec « Rester ici ») ; « Nouvelle série » relance directement ; ذاكَ traduit sans arabe (le choix « cela (= ذٰلِكَ) » donnait la réponse) |
 
 Ajouter une ligne ici à chaque évolution importante.

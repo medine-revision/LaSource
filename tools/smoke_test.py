@@ -53,7 +53,7 @@ async def main():
                     await pg.click('[data-sheet]'); await pg.wait_for_timeout(250)
                     await pg.click('.sheet .x'); await pg.wait_for_timeout(250)
                 await pg.click('#nx')
-            await pg.click('#again')
+            await pg.click('#set')  # « Changer les réglages » (« Nouvelle série » relance directement)
         rep = sum(1 for i, k in enumerate(seen) if k in seen[max(0, i - 40):i])
         if rep: problems.append(f'{rep} question(s) répétée(s) dans une fenêtre de 40')
         # Cartes mémoire : ouvrir, retourner, « Je savais » / « À revoir »

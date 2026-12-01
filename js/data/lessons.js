@@ -911,7 +911,7 @@ w:`لٰكِنَّ|mais
 لَوْنٌ|couleur
 قِبْلَةٌ|qibla (direction de la prière)
 نَبِيٌّ|prophète
-ذاكَ|cela (= ذٰلِكَ)
+ذاكَ|cela/celui-là (forme courte)
 أَمْ|ou (dans une question)`,
 f:`لَوْنٌ|أَلْوانٌ|couleur|pl
 كُرْسِيٌّ|كَراسِيُّ|chaise|pl
