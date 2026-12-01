@@ -44,7 +44,7 @@ function show(){
  <div class="qhead"><span>Question ${qi+1} / ${Q.length} · Leçon ${q.it.L}${streak>=2?` · <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>${streak}</span>`:''}</span><span class="tag">${tagName} · ${q.it.type==='g'?(q.lv||lvl).replace(' · 6 choix',''):(q.lv||lvl)}</span></div>
  <section class="qcard">${q.askAr?`<div class="ask askar" dir="rtl" lang="ar">${esc(q.askAr)}</div>${q.askFr?`<div class="askfr">${esc(q.askFr)}</div>`:''}`:`<div class="ask">${esc(q.ask)}</div>`}
  <div class="prompt ${q.pAr?'ar':''} ${long?'long':''}" ${q.pAr?'dir="rtl"':''}>${q.pAr?esc(q.keepHar?q.prompt:showAr(q.prompt)):fmtPrompt(q.prompt)}</div>
- ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.kind==='write'&&q.oAr?harBadge(q):''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
+ ${q.hint?`<div class="hintar ar" dir="rtl">${esc(q.hint)}</div>`:''}${q.hintAr?`<div class="hintar2 ar" dir="rtl" lang="ar">${esc(q.hintAr)}</div>`:''}${q.hintFr?`<div class="hintfr">${esc(q.hintFr)}</div>`:''}${q.kind==='write'&&q.oAr?harBadge(q):''}${q.sub?`<div class="askfr">${fmtPrompt(q.sub)}</div>`:''}
  ${q.pAr&&!q.cloze&&!q.it.gen?sayBtn(stripH(q.prompt)):''}
  ${body}<div id="out"></div></section>
  <div class="actions"><button class="btn ghost" id="quit">Arrêter</button></div>`;

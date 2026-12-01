@@ -26,7 +26,7 @@ function fcDeck(){
   for(const it of P)out.push(card(it,'p'))}
  if(what==='all'||what==='g'){
   for(const L of D){if(L.n<S.from||L.n>S.to)continue;
-   for(const [t,d,ex] of L.g||[])for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:a,frontAr:true,back:t,backAr:false,rule:d,tr:f,full:''})/* règles : voyelles TOUJOURS visibles (beaucoup de règles portent sur les terminaisons, ex. tanwīn) */}
+   (L.g||[]).forEach(([t,d,ex],gi)=>{for(const [a,f] of ex||[])if(isArOnly(a))out.push({L:L.n,kind:'g',front:a,frontAr:true,back:t,backAr:false,rule:d,ruleAr:RULE_AR[L.n+'-'+gi]||'',tr:f,full:''})})/* règles : voyelles TOUJOURS visibles (beaucoup de règles portent sur les terminaisons, ex. tanwīn) */}
   /* (les cartes « questions de grammaire » générées ont été retirées à la demande de l'utilisateur : « ça sert à rien ») */
  }
  if(hard&&what==='all'){
@@ -75,7 +75,7 @@ function fcFace(c,back){
  const FK={pl:['الْجَمْعُ ؟','le pluriel'],du:['الْمُثَنّى ؟','le duel'],fe:['الْمُؤَنَّثُ ؟','le féminin']};
  if(!back&&c.kind==='f'){const k=FK[c.fk]||FK.pl;return top+main+`<div class="fc-ask ar" dir="rtl" lang="ar">${k[0]}</div><div class="fc-tr">Trouve ${k[1]}</div>`}
  const full=back&&c.full?`<div class="fc-full ar" dir="rtl" lang="ar">${esc(c.full)}</div>`:'';
- if(back&&c.kind==='g')return top+`<div class="fc-tr">La règle · <span class="ar" lang="ar">الْقاعِدَةُ</span></div><div class="fc-main fc-rule">${fmtPrompt(txt)}</div>${full}<div class="fc-tr">« ${esc(c.tr)} »</div><div class="fc-ex">${c.rule}</div>`;
+ if(back&&c.kind==='g')return top+`<div class="fc-tr">La règle · <span class="ar" lang="ar">الْقاعِدَةُ</span></div>${c.ruleAr?`<div class="fc-exar fc-rulear ar" dir="rtl" lang="ar">${esc(c.ruleAr)}</div>`:''}<div class="fc-main fc-rule">${fmtPrompt(txt)}</div>${full}<div class="fc-ex">${c.rule}</div><div class="fc-tr">« ${esc(c.tr)} »</div>`;
  if(back&&c.kind==='q')return top+main+(c.exa?`<div class="fc-exar ar" dir="rtl" lang="ar">${esc(c.exa)}</div>`:'')+(c.exfr?`<div class="fc-tr">${fmtPrompt(c.exfr)}</div>`:'');
  if(back&&c.kind==='f')return top+main+`<div class="fc-tr">${esc(c.tr)}</div>`;
  if(!back)return top+main+(c.sub?`<div class="fc-tr">${fmtPrompt(c.sub)}</div>`:'')+fcAsk(c);

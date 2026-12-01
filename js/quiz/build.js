@@ -84,7 +84,14 @@ function clozeOf(sent,idx){/* trou sur le mot n° idx de la phrase */
  const core=m?raw.slice(m[0].length):raw;const letters=[...stripH(core).replace(/ـ/g,'')];if(letters.length<2)return null;
  const key=nAr(raw);/* le même mot répété dans la phrase est aussi caché (sinon la réponse est visible) */
  const shown=toks.map((t,i)=>i===idx||nAr(clean(t))===key?t.replace(clean(t),pre+'……'):t).join(' ');
- return {shown,core,hint:letters[0]+'ـ'+' _'.repeat(letters.length-1),full:sent.ar,fr:sent.fr,pre}}
+ const n=letters.length,first=letters[0],last=letters[n-1];
+ return {shown,core,hint:letters[0]+'ـ'+' _'.repeat(n-1),hint2:first+'ـ'+' _'.repeat(Math.max(0,n-2))+' ـ'+last,first,last,n,full:sent.ar,fr:sent.fr,pre}}
+/* Sens en français du mot caché (indice du niveau Moyen) : le mot lui-même, sinon une forme (pluriel…) connue. */
+function wordFrOf(core){const k=nAr(core).replace(/^ال/,'');
+ const ws=[...new Set(ITEMS.filter(i=>i.type==='w'&&nAr(i.ar).replace(/^ال/,'')===k).map(i=>i.fr.replace(/\//g,' / ')))];
+ if(ws.length===1)return ws[0];if(ws.length>1)return '';/* homographes (رَجُلٌ / رِجْلٌ) : pas d'indice trompeur */
+ const f=ITEMS.find(i=>i.type==='f'&&nAr(i.form).replace(/^ال/,'')===k);if(f)return KIND[f.kind].toLowerCase()+' de « '+f.fr.split('/')[0]+' »';
+ return ''}
 function cloze(it){
  if(it.type==='p'){const toks=it.ar.split(/\s+/);const isPart=k=>PARTICLES.has(k)||/^[اوف]/.test(k)&&PARTICLES.has(k.slice(1));
   const cand=toks.map((t,i)=>i).filter(i=>{const k=nAr(clean(toks[i])).replace(/^ال/,'');return k.length>=3&&!isPart(k)&&!isPart(nAr(clean(toks[i])))});
@@ -155,6 +162,9 @@ function arabicVocabQ(it,lv){
  const c=cloze(it);
  if(c){const q={it,kind:lv==='hard'?'write':'letters',cloze:c,prompt:c.shown,pAr:true,hint:c.hint,ans:c.core,target:'ar',oAr:true,lv:LVL[lv],lvl:lv,
    askAr:(lv==='hard'?AR_ASK.cloze:AR_ASK.clozeTiles)[0],askFr:lv==='medium'?AR_ASK.clozeTiles[1]:'',ask:''};
+  /* Indice pour savoir QUEL mot mettre (plusieurs mots pourraient aller) : Moyen = sens en français ; Difficile = indice en arabe. */
+  if(lv==='medium'){const m=it.type==='w'?it.fr.replace(/\//g,' / '):wordFrOf(c.core);q.hintFr=m?'Indice : le mot veut dire « '+m+' »':'Indice : la phrase veut dire « '+c.fr+' »'}
+  else{q.hint=c.hint2;q.hintAr='أَوَّلُ حَرْفٍ : '+c.first+' ، آخِرُ حَرْفٍ : '+c.last+' ، عَدَدُ الْحُرُوفِ : '+arDigits(c.n)}
   if(q.kind==='letters')q.toks=letterToks(c.core);return q}
  if(lv==='hard'){const f=formOf(it);if(f){const q={it:f,kind:'write',prompt:f.base,pAr:true,ans:f.form,target:'ar',oAr:true,lv:LVL[lv],lvl:lv,askAr:'اُكْتُبْ '+KIND_AR[f.kind],askFr:'',ask:''};return q}}
  return null;
